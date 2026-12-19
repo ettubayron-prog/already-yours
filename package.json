@@ -8,6 +8,7 @@
     "start": "next start",
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts",
+    "spot-check:pick": "tsx scripts/pick-sample.ts",
     "prebuild": "npm run validate"
   },
   "dependencies": {
