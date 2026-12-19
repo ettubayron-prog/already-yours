@@ -164,7 +164,7 @@ export const PERKS: Perk[] = [
     ],
     "cost": "free",
     "blurb": "Free Bloomberg terminal access",
-    "tag": "City College only",
+    "tag": "At City College",
     "eligibility": [
       "Current City College students, faculty and staff",
       "2-hour sessions",
@@ -177,7 +177,7 @@ export const PERKS: Perk[] = [
       "Group room: email bloomberg@ccny.cuny.edu"
     ],
     "sourceUrl": "https://www.ccny.cuny.edu/colinpowellschool/bloomberg-lab",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-19"
   },
   {
     "id": "fair-fares-half-price-transit",
@@ -1319,13 +1319,14 @@ export const PERKS: Perk[] = [
     "name": "Technology loan desk",
     "category": "Other",
     "colleges": [
-      "baruch"
+      "baruch",
+      "professional-studies"
     ],
     "cost": "free",
     "blurb": "Borrow laptops, iPads, cameras",
-    "tag": "Baruch only",
+    "tag": "Baruch and SPS",
     "eligibility": [
-      "Enrolled Baruch students with ID (some items Baruch only)",
+      "Enrolled Baruch students with ID; CUNY SPS students can borrow some laptops (same-day, on campus)",
       "Late fees per day: $15 laptops and cameras, $5 graphing calculators and headphones, $1 other"
     ],
     "summary": "Also chargers and calculators; same-day to semester loans.",
@@ -1334,7 +1335,7 @@ export const PERKS: Perk[] = [
       "Check desk hours first"
     ],
     "sourceUrl": "https://library.baruch.cuny.edu/students/borrowing-library-materials/technology-loan-service/",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-19"
   },
   {
     "id": "github-student-developer-pack",
