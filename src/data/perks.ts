@@ -8,7 +8,7 @@ export const PERKS: Perk[] = [
     "colleges": "all",
     "eligibility": "CUNY students, faculty, and staff. CUNY lists it under a university-wide license.",
     "summary": "Free video courses on software, creative skills, and business through CUNY's LinkedIn Learning license.",
-    "howToClaim": "Go to linkedin.com/learning and choose the single sign-on option. Sign in with your CUNY Login (firstname.lastname##@login.cuny.edu).",
+    "howToClaim": "Use the Log into LinkedIn link on CUNY's Technology Services page and sign in with your CUNY Login.",
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/cis/technology-services/",
     "lastVerified": "2026-12-18"
   },
@@ -17,9 +17,9 @@ export const PERKS: Perk[] = [
     "name": "Adobe Express",
     "category": "Software",
     "colleges": "all",
-    "eligibility": "Listed by CUNY as free for all CUNY students. Full Adobe Creative Cloud is a different thing and is limited to classes that need it.",
+    "eligibility": "All CUNY students.",
     "summary": "Free access to Adobe Express, a tool for making videos, presentations, flyers, and graphics.",
-    "howToClaim": "Open new.express.adobe.com. Sign in with your CUNY Login.",
+    "howToClaim": "Use the Log into Adobe Express link on CUNY's Technology Services page.",
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/cis/technology-services/",
     "lastVerified": "2026-12-18"
   },
@@ -32,7 +32,7 @@ export const PERKS: Perk[] = [
     ],
     "eligibility": "BMCC students. CUNY's own pages say Microsoft 365 is free at participating colleges, so other campuses may differ.",
     "summary": "BMCC students can use Microsoft 365 apps such as Word, Excel, PowerPoint, and Copilot at no cost.",
-    "howToClaim": "Open the Office 365 link on BMCC's Software for Students page. Sign in with your BMCC or CUNY Login account and install the apps.",
+    "howToClaim": "Use the Office 365 link on BMCC's Software for Students page.",
     "sourceUrl": "https://www.bmcc.cuny.edu/academics/digitaleducation/student-support/software-for-students/",
     "lastVerified": "2026-12-18"
   },
@@ -43,7 +43,7 @@ export const PERKS: Perk[] = [
     "colleges": "all",
     "eligibility": "CUNY students, faculty, and staff, using CUNY Login. Your campus may have extra licenses.",
     "summary": "Free download of Maplesoft (Maple) math and technical computing software for CUNY students.",
-    "howToClaim": "Open the CUNY site licenses page and click the Maplesoft link. Sign in with your CUNY Login and download.",
+    "howToClaim": "Download Maplesoft from CUNY's Site Licenses page, signing in with your CUNY Login.",
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/cis/technology-services/cuny-site-licenses/",
     "lastVerified": "2026-12-18"
   },
@@ -54,9 +54,9 @@ export const PERKS: Perk[] = [
     "colleges": [
       "bmcc"
     ],
-    "eligibility": "Only offered for certain hard Gateway courses, so check whether yours has an SI leader.",
-    "summary": "Free weekly review sessions led by a student who did well in the course, where you compare notes and prep for tests.",
-    "howToClaim": "Ask your professor or the Learning Resource Center whether your course has Supplemental Instruction. Call the LRC at (212) 220-1383 for session times.",
+    "eligibility": "Offered only for selected difficult (Gateway) courses at BMCC.",
+    "summary": "Free peer-led review sessions outside class for difficult Gateway courses, led by a student who did well in the course.",
+    "howToClaim": "The page does not say how to sign up. Contact the Learning Resource Center at (212) 220-1383 or lrc@bmcc.cuny.edu.",
     "sourceUrl": "https://www.bmcc.cuny.edu/students/lrc/si/",
     "lastVerified": "2026-12-18"
   },
@@ -67,7 +67,7 @@ export const PERKS: Perk[] = [
     "colleges": "all",
     "eligibility": "CUNY students, faculty, and staff with a CUNY email ending in cuny.edu or cuny.tv. The pass lasts 52 weeks and can be renewed. It excludes print delivery, Premium Crosswords, and the Games app, and gives limited access to articles from 1923 to 1980.",
     "summary": "A free NYTimes.com and app subscription paid for by the CUNY libraries (normally $17 a month).",
-    "howToClaim": "Open the CUNY library guide (source link) and follow its link to the New York Times registration page. Create an account with your CUNY email and click the verification link within 15 minutes. Register again after a year to renew.",
+    "howToClaim": "Open the NYT registration page from the CUNY library guide and click Create Account with your CUNY email. If that email is already on an NYT account, first change that account's email to a personal one. A confirmation email should arrive within 15 minutes (check spam). Click the verification link to start your 52-week pass. Register again after it ends to renew.",
     "sourceUrl": "https://guides.cuny.edu/NYTimesDigitalToolkit",
     "lastVerified": "2026-12-18"
   },
@@ -78,7 +78,7 @@ export const PERKS: Perk[] = [
     "colleges": "all",
     "eligibility": "Anyone with a CUNY email address.",
     "summary": "A free CUNY-wide network where you can join course sites and groups, and build your own site.",
-    "howToClaim": "Go to commons.gc.cuny.edu and click Register. Sign up with your CUNY email.",
+    "howToClaim": "Register for a free account on the CUNY Academic Commons using your CUNY email address.",
     "sourceUrl": "https://guides.cuny.edu/digital-toolkit/exhibits/cuny-academic-commons",
     "lastVerified": "2026-12-18"
   },
@@ -111,9 +111,9 @@ export const PERKS: Perk[] = [
     "name": "Fair Fares NYC: half-price subway and bus",
     "category": "Transit",
     "colleges": "all",
-    "eligibility": "Open to NYC residents ages 18 to 64 whose household income is under the program limit (2026: $31,920 for a household of 1). Not available if you already get full carfare from DSS/HRA or a reduced fare through another NYC program.",
-    "summary": "Fair Fares takes 50% off subway and eligible bus fares, including the Staten Island Railway. It also takes 50% off Access-A-Ride trips.",
-    "howToClaim": "Check your eligibility and apply online at nyc.gov/accessfairfares. Upload any needed documents in the ACCESS HRA mobile app, or call 311 for help.",
+    "eligibility": "For New York City residents with low incomes. Answer the questions on the Fair Fares page to check if you qualify. The page does not list the exact income limit or age range.",
+    "summary": "Fair Fares NYC gives a 50% discount on subway and eligible bus fares, including the Staten Island Railway, Roosevelt Island Tram and Hudson Rail Link. It also takes 50% off Access-A-Ride trips when the Fair Fares and Access-A-Ride accounts are linked.",
+    "howToClaim": "1. Answer the eligibility questions on the Fair Fares NYC page. 2. Apply online. 3. Use the ACCESS HRA Mobile App to submit any needed documents. 4. Call 311 or visit a location if you need help.",
     "sourceUrl": "https://www.nyc.gov/site/fairfares/index.page",
     "lastVerified": "2026-12-18"
   },
@@ -157,9 +157,9 @@ export const PERKS: Perk[] = [
     "name": "Whitney Museum: free for ages 25 and under, plus free nights",
     "category": "Museums & culture",
     "colleges": "all",
-    "eligibility": "Free for visitors ages 25 and under. Free Friday Nights (5 to 10 pm) and the second Sunday of each month are free for all ages. Advance tickets are recommended.",
+    "eligibility": "Free every day for visitors ages 25 and under. Free Friday Nights (5 to 10 pm) and Free Second Sundays are also free admission. Advance tickets are recommended.",
     "summary": "Visitors 25 and under get in free, and anyone can visit free on Friday nights and the second Sunday of each month.",
-    "howToClaim": "Reserve a timed ticket on whitney.org. Bring ID that shows your age.",
+    "howToClaim": "Book tickets online in advance or at the Museum.",
     "sourceUrl": "https://whitney.org/visit",
     "lastVerified": "2026-12-18"
   },
@@ -179,9 +179,9 @@ export const PERKS: Perk[] = [
     "name": "American Museum of Natural History: pay what you wish for NY residents",
     "category": "Museums & culture",
     "colleges": "all",
-    "eligibility": "New York State residents with ID. The pay-what-you-wish price covers general admission only. Students from outside NY pay the posted student rate.",
+    "eligibility": "New York State residents, with ID. The amount you pay is up to you for General Admission only. Visitors from outside NY State pay standard pricing.",
     "summary": "New York State residents choose what to pay for general admission. The museum also lists a separate student ticket price.",
-    "howToClaim": "Choose the New York State Resident pay-what-you-wish option when booking on amnh.org. Bring ID showing a NY State address.",
+    "howToClaim": "Get tickets in advance on amnh.org and choose the New York State Resident Pay What You Wish option. Bring ID.",
     "sourceUrl": "https://www.amnh.org/plan-your-visit",
     "lastVerified": "2026-12-18"
   },
@@ -344,9 +344,9 @@ export const PERKS: Perk[] = [
     "name": "Free campus counseling",
     "category": "Health",
     "colleges": "all",
-    "eligibility": "Currently enrolled full-time or part-time students. You use the center at your own campus; centers cannot take students from other campuses (Macaulay students can use Macaulay's or their home campus). Only short-term counseling is free; referrals outside CUNY carry that agency's fees, and you pay for any medication.",
-    "summary": "Short-term counseling at your college's counseling center costs nothing. Topics include stress, anxiety, depression and relationships, and some centers also run groups and workshops.",
-    "howToClaim": "1. Contact your own college's Counseling Center by phone or in person. 2. Book an appointment (walk-in times exist for emergencies). 3. Pick online, in-person or hybrid if your campus offers it.",
+    "eligibility": "Available to all CUNY students. Services are free and confidential. Use your own campus counseling center.",
+    "summary": "Free, confidential counseling at your campus counseling center. Topics include stress, anxiety, depression, relationships, school performance, the transition to college and eating concerns.",
+    "howToClaim": "1. Contact your campus counseling center from the list on the CUNY Mental Health Services page. 2. Schedule an appointment by phone or in person. Each center has walk-in times for emergencies.",
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/student-affairs/programs-services/counseling/",
     "lastVerified": "2026-12-18"
   },
@@ -369,8 +369,8 @@ export const PERKS: Perk[] = [
       "york"
     ],
     "eligibility": "York College students. The page does not list further conditions.",
-    "summary": "York students get free online therapy, virtual urgent care for minor illnesses, on-demand wellness content, and a 24/7 crisis phone line.",
-    "howToClaim": "1. Create a profile at app.uwill.com. 2. Choose a therapist and a time that works. 3. In a crisis, call 833.646.1526.",
+    "summary": "York students get free teletherapy, virtual urgent care (Umed), on-demand wellness programs, and a direct 24/7 crisis phone line.",
+    "howToClaim": "1. Create a profile with Uwill. 2. Choose a therapist based on your preferences, including availability, issue, gender, language and ethnicity. 3. Choose a time that fits your schedule; day, night and weekend times are available. 4. In a crisis, call 833.646.1526 any time.",
     "sourceUrl": "https://www.york.cuny.edu/counseling-center/uwill",
     "lastVerified": "2026-12-18"
   },
@@ -465,7 +465,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "baruch"
     ],
-    "eligibility": "Any currently enrolled CUNY student with a valid CUNY ID. Appointment only; closed on college holidays. Items are limited and available while supplies last. Fall 2026 hours on the page: Tuesday 1 to 3 pm, Wednesday 11 am to 2 pm. Check the page for spring hours.",
+    "eligibility": "Any currently enrolled CUNY student, from any CUNY college. Appointment only, and closed on college holidays and campus closures. Bring a valid CUNY student ID. Items are available while supplies last, and many items have a limit per student. The page lists Fall 2026 hours (Tuesday 1 to 3 pm, Wednesday 11 am to 2 pm) and no spring hours yet, so check the page for current hours.",
     "summary": "Free groceries at Baruch. Students from other CUNY colleges are welcome too.",
     "howToClaim": "1. Fill out the online appointment form with your preferred time. 2. Bring your valid CUNY student ID.",
     "sourceUrl": "https://studentaffairs.baruch.cuny.edu/dean-of-students/bearcat-food-pantry/",
@@ -491,9 +491,9 @@ export const PERKS: Perk[] = [
     "colleges": [
       "city-tech"
     ],
-    "eligibility": "Active CUNY students enrolled in classes (in summer, enrolled for the following fall). Limit of one visit per week.",
+    "eligibility": "Active CUNY students enrolled in classes (in summer, enrolled for the following fall). One pantry visit per week. Follows the CUNY holiday closure calendar. Check the page for the winter schedule.",
     "summary": "Free food for City Tech students and their families.",
-    "howToClaim": "1. Fill out the intake form (once a semester). 2. Book an appointment through the Calendly link on the page, or walk in during open hours. 3. Bring your CUNY ID.",
+    "howToClaim": "1. Fill out the intake form (once a semester). 2. Book an appointment through the Calendly link on the page (appointments are Monday to Thursday). During Winter Sessions no appointment is needed and walk-ins are welcome during open hours. 3. Bring your CUNY ID to check in.",
     "sourceUrl": "https://www.citytech.cuny.edu/student-life/food-pantry.aspx",
     "lastVerified": "2026-12-18"
   },
@@ -543,9 +543,9 @@ export const PERKS: Perk[] = [
     "colleges": [
       "queensborough"
     ],
-    "eligibility": "Limit of 8 items per visit. The page does not state who qualifies beyond being for Queensborough students.",
-    "summary": "Free food items in Room A-119 of the Administration building, open most weekdays this semester.",
-    "howToClaim": "1. Go to A-119 during open hours and bring your own bag. 2. If it is closed, ask for a prepackaged bag at the library reference desk.",
+    "eligibility": "For Queensborough students. Limit of 8 items per visit. Open only on days when classes or exams meet, and volunteers may occasionally miss shifts. The page does not state who qualifies beyond being for Queensborough students.",
+    "summary": "Free food items in Room A-119 of the Administration building. Fall 2026 hours run Monday to Friday on days when classes or exams meet.",
+    "howToClaim": "1. Go to A-119 during open hours and bring your own bag. 2. If the pantry is closed, pick up a prepackaged bag behind the reference desk in the library during library hours, or contact the Advocacy Resource Center in library room 440.",
     "sourceUrl": "https://www.qcc.cuny.edu/foodPantry/index.html",
     "lastVerified": "2026-12-18"
   },
@@ -567,9 +567,9 @@ export const PERKS: Perk[] = [
     "colleges": [
       "lehman"
     ],
-    "eligibility": "Lehman students with a documented emergency. Awards cannot exceed your unmet need, and cannot cover tuition, fees, residence hall costs, mortgages, car loans, insurance, or credit card bills. Applications stay open until funds run out.",
-    "summary": "Money for unexpected costs like lost income, illness in the family, an accident, or lost childcare. Up to $1,250 per semester plus an OMNY card from the Petrie fund, or up to $950 per semester from the Student Affairs fund.",
-    "howToClaim": "Fill out the pre-screening form on the page to check eligibility. Apply through the link for the grant you want and upload bills, leases or letters with a short statement of need. Review can take up to a month.",
+    "eligibility": "Lehman students with an emergency expense. These are not cash grants: students do not receive funds directly, and you must document your need. Awards cannot exceed your unmet need as set by Financial Aid, and cannot pay tuition and fees, residence hall costs, mortgages, car loans, insurance, or credit card bills. Applications opened September 18, 2026 and stay open until the listed deadlines or until funds run out.",
+    "summary": "Help with unexpected costs like loss of property or income, illness or death in the immediate family, an accident or crime, or loss of childcare. Up to $1,250 per semester plus an OMNY card (Petrie fund), or up to $950 per semester (Student Affairs fund). Paid toward your expense, not to you.",
+    "howToClaim": "Complete the Basic Needs Support Grant Pre-Screening Form on the page, or apply through the link under the grant you want. Submit supporting documentation and a short statement of need. Review by committee can take up to one month.",
     "sourceUrl": "https://www.lehman.edu/emergency-grants/",
     "lastVerified": "2026-12-18"
   },
@@ -630,9 +630,9 @@ export const PERKS: Perk[] = [
     "name": "CUNY Reconnect",
     "category": "Money & careers",
     "colleges": "all",
-    "eligibility": "NYC Reconnect is at senior colleges for students 24 and over, with limited grants awarded at each college's discretion. NYS Reconnect is for ages 25 to 55 in an approved high-demand associate degree at community or comprehensive colleges, with no prior postsecondary degree (the page says this changes in Spring 2027), and requires NY residency or in-state tuition eligibility and the FAFSA.",
+    "eligibility": "NYC Reconnect: senior colleges, students 24 and over; grants are limited and awarded at each college's discretion. NYS Reconnect (NYS Opportunity Promise Scholarship): community and comprehensive colleges, ages 25-55 as of January 1 of the semester you apply, no prior postsecondary degree (from Spring 2027, students with prior degrees are eligible; a prior degree is also allowed for nursing), NY resident or eligible for in-state tuition, matriculated in an approved high-demand associate degree program, at least 6 credits per semester and 12 per academic year, and you must file the FAFSA and apply for NYS TAP or the NYS DREAM Act if eligible.",
     "summary": "Help for adults returning to finish a degree. NYS Reconnect covers tuition, fees and books. NYC Reconnect offers grants for small balances, past balances that block re-enrollment, and unexpected hardship.",
-    "howToClaim": "Use the Apply Now link on the CUNY Reconnect page. File the FAFSA, and apply for TAP if you may qualify. Contact a Reconnect navigator through the page for help with re-enrolling.",
+    "howToClaim": "For NYS Reconnect, no application is needed: students are automatically reviewed and awarded if they meet the criteria. File the FAFSA, and apply for TAP or the DREAM Act if you may be eligible. For NYC Reconnect grants and help re-enrolling, use the Get Help or Virtual Consultation options on the Reconnect page to reach a Reconnect Navigator.",
     "sourceUrl": "https://www.cuny.edu/reconnect/",
     "lastVerified": "2026-12-18"
   },
@@ -642,8 +642,8 @@ export const PERKS: Perk[] = [
     "category": "Money & careers",
     "colleges": "all",
     "eligibility": "Ages 18 to 24, currently enrolled CUNY undergraduate with a 2.0+ GPA, no prior paid internship during college, and eligible to work in the US. Summer 2026 applications are closed. The page says to check back in Spring 2027 for Summer 2027.",
-    "summary": "A paid summer internship at an NYC nonprofit or government office. It pays $20 an hour for about 19 hours a week over 8 weeks, including one week of training.",
-    "howToClaim": "Watch for the Summer 2027 application in Spring 2027. Questions go to css.careerlaunch@qc.cuny.edu or 718-570-0566. You can also ask your campus career center.",
+    "summary": "A paid summer internship at a nonprofit or government office in NYC. It pays $20 an hour before taxes for 19 hours a week over 8 weeks (early July to mid August), including one week of training.",
+    "howToClaim": "Check back in Spring 2027 for the Summer 2027 application. Questions: css.careerlaunch@qc.cuny.edu, 718-570-0566, or Queens College Frese Hall, Room 102.",
     "sourceUrl": "https://www.qc.cuny.edu/academics/ee/?p=17832",
     "lastVerified": "2026-12-18"
   },
@@ -715,9 +715,9 @@ export const PERKS: Perk[] = [
     "name": "CUNY Citizenship Now! free immigration legal help",
     "category": "Other",
     "colleges": "all",
-    "eligibility": "Open to CUNY students and non-students. Full-time locations are by appointment only, some council-sponsored sites are virtual only, and the BMCC site is for immigration consultations and CUNY students only.",
-    "summary": "Free, confidential help with citizenship, family petitions, TPS and DACA. Events also offer application help and a fee waiver station.",
-    "howToClaim": "Email citizenshipnowinfo@cuny.edu, or call 212-652-2071 for council-sponsored locations. Full-time site phone numbers are listed on the page. This describes the service only and is not legal advice.",
+    "eligibility": "Open to CUNY students and non-students. Hours are Monday to Friday, 9 am to 5 pm. Full-time sites are by appointment only. Some council-sponsored sites are virtual appointments only. The BMCC site is for immigration consultations and CUNY students only.",
+    "summary": "Free, confidential immigration legal help for citizenship, family-based petitions, TPS and DACA. Staff help you prepare and file your own case.",
+    "howToClaim": "Email citizenshipnowinfo@cuny.edu, or use the Request a Callback page on the site. For council-sponsored locations, call 212-652-2071 to make an appointment. Full-time and other part-time sites list their own phone numbers on the page.",
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/communications-marketing/citizenship-now/about/",
     "lastVerified": "2026-12-18"
   },
@@ -728,9 +728,9 @@ export const PERKS: Perk[] = [
     "colleges": [
       "bmcc"
     ],
-    "eligibility": "Students only, registered for the current semester, one device each. Supplies are limited. Return it at the end of the semester or if you leave BMCC. Reservation only.",
+    "eligibility": "Students only, registered for the current semester, with proof of registration. One device each. Supplies are limited. Reservation only. Return it at the end of the semester or if you leave BMCC. A laptop not picked up within 5 business days is released.",
     "summary": "Borrow a laptop for the semester. The page lists no fee.",
-    "howToClaim": "Reserve one at bmcc.webcheckout.net with your CUNY login. Wait for the ready email, then pick it up at 199 Chambers Street, Room S-135, Tuesday to Thursday, 9:30 am to 4:30 pm.",
+    "howToClaim": "Reserve one at bmcc.webcheckout.net with your CUNY login. Wait for the ready email, then pick it up within 5 business days at 199 Chambers Street, Room S-135, Tuesday to Thursday, 9:30 am to 4:30 pm. Bring proof of registration. The page's contact block lists Room S-141, so confirm the room with loaner@bmcc.cuny.edu.",
     "sourceUrl": "https://www.bmcc.cuny.edu/irt/it/student-laptop-loaner",
     "lastVerified": "2026-12-18"
   },
@@ -742,7 +742,7 @@ export const PERKS: Perk[] = [
       "city-tech"
     ],
     "eligibility": "Currently enrolled City Tech students who do not have access to a computer or internet. The request form on the page was labeled Fall 2026, so check that it is open for the spring term.",
-    "summary": "Borrow an iPad for as long as you are enrolled. The page also links to Chromebook and mobile hotspot loans.",
+    "summary": "Borrow an iPad for as long as you are enrolled. The page also has help guides for Chromebook and mobile hotspot loaners.",
     "howToClaim": "Fill out the Device Request Form at citytech.cuny.edu/loaner. Questions go to StudentHelpDesk@citytech.cuny.edu or 718-260-4900.",
     "sourceUrl": "https://www.citytech.cuny.edu/device-loan",
     "lastVerified": "2026-12-18"
