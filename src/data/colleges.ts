@@ -1,0 +1,31 @@
+// Verified 2026-12-18 against https://www.cuny.edu/homepage/includes/colleges/ (26 colleges and schools).
+export const COLLEGES = [
+  { id: "baruch", name: "Baruch College" },
+  { id: "brooklyn", name: "Brooklyn College" },
+  { id: "city", name: "The City College of New York" },
+  { id: "hunter", name: "Hunter College" },
+  { id: "john-jay", name: "John Jay College of Criminal Justice" },
+  { id: "lehman", name: "Lehman College" },
+  { id: "medgar-evers", name: "Medgar Evers College" },
+  { id: "city-tech", name: "New York City College of Technology" },
+  { id: "csi", name: "College of Staten Island" },
+  { id: "queens", name: "Queens College" },
+  { id: "york", name: "York College" },
+  { id: "bmcc", name: "Borough of Manhattan Community College" },
+  { id: "bronx", name: "Bronx Community College" },
+  { id: "guttman", name: "Guttman Community College" },
+  { id: "hostos", name: "Hostos Community College" },
+  { id: "kingsborough", name: "Kingsborough Community College" },
+  { id: "laguardia", name: "LaGuardia Community College" },
+  { id: "queensborough", name: "Queensborough Community College" },
+  { id: "graduate-center", name: "CUNY Graduate Center" },
+  { id: "law", name: "CUNY School of Law" },
+  { id: "journalism", name: "Craig Newmark Graduate School of Journalism" },
+  { id: "public-health", name: "CUNY School of Public Health" },
+  { id: "labor-urban-studies", name: "CUNY School of Labor and Urban Studies" },
+  { id: "professional-studies", name: "School of Professional Studies" },
+  { id: "macaulay", name: "Macaulay Honors College" },
+  { id: "school-of-medicine", name: "School of Medicine" },
+] as const;
+
+export type CollegeId = (typeof COLLEGES)[number]["id"];

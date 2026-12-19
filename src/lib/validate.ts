@@ -1,0 +1,41 @@
+import { COLLEGES } from "../data/colleges";
+import { CATEGORIES, type Perk } from "./types";
+import { isRealUrl } from "./config";
+
+const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const isDate = (d: unknown): d is string =>
+  typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d)) && new Date(d).toISOString().startsWith(d);
+const blank = (s: unknown) => typeof s !== "string" || s.trim() === "";
+
+export function validatePerks(
+  perks: Perk[],
+  portfolioUrl: string,
+  today: string = new Date().toISOString().slice(0, 10),
+): string[] {
+  const errors: string[] = [];
+  const seen = new Set<string>();
+  const collegeIds = new Set<string>(COLLEGES.map((c) => c.id));
+
+  for (const p of perks) {
+    const e = (msg: string) => errors.push(`${p.id}: ${msg}`);
+    if (seen.has(p.id)) e("duplicate id");
+    seen.add(p.id);
+    if (!ID_RE.test(p.id)) e("id must be lowercase letters, digits and single hyphens");
+    if (blank(p.name)) e("name is empty");
+    if (!(CATEGORIES as readonly string[]).includes(p.category)) e(`unknown category "${p.category}"`);
+    if (p.colleges !== "all") {
+      for (const c of p.colleges) if (!collegeIds.has(c)) e(`unknown college id "${c}"`);
+    }
+    if (blank(p.summary)) e("summary is empty");
+    if (blank(p.howToClaim)) e("howToClaim is empty");
+    if (p.eligibility !== undefined && blank(p.eligibility)) e("eligibility is empty (omit it instead)");
+    if (!p.sourceUrl?.startsWith("https://")) e("sourceUrl must start with https://");
+    if (!isDate(p.lastVerified)) e(`lastVerified "${p.lastVerified}" is not a valid YYYY-MM-DD date`);
+    if (p.expires !== undefined) {
+      if (!isDate(p.expires)) e(`expires "${p.expires}" is not a valid YYYY-MM-DD date`);
+      else if (p.expires < today) e(`expired on ${p.expires}`);
+    }
+  }
+  if (!isRealUrl(portfolioUrl)) errors.push("PORTFOLIO_URL is still a placeholder; set a real https:// URL in src/lib/config.ts");
+  return errors;
+}

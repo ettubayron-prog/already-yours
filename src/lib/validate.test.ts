@@ -1,0 +1,75 @@
+import { describe, expect, it } from "vitest";
+import { validatePerks } from "./validate";
+import type { Perk } from "./types";
+
+const TODAY = "2026-12-18";
+const ok = (o: Partial<Perk> = {}): Perk => ({
+  id: "adobe-cc",
+  name: "Adobe",
+  category: "Software",
+  colleges: "all",
+  summary: "Free apps.",
+  howToClaim: "Sign in.",
+  sourceUrl: "https://www.cuny.edu/",
+  lastVerified: "2026-12-01",
+  ...o,
+});
+const v = (perks: Perk[], url = "https://example.com") => validatePerks(perks, url, TODAY);
+const bad = (o: object) => ok(o as Partial<Perk>);
+
+describe("validatePerks", () => {
+  it("accepts a valid perk", () => expect(v([ok()])).toEqual([]));
+  it("rejects duplicate ids", () => {
+    const e = v([ok(), ok()]);
+    expect(e.length).toBe(1);
+    expect(e[0]).toContain("adobe-cc");
+  });
+  it("rejects ids with spaces, capitals or slashes", () => {
+    for (const id of ["Adobe CC", "a/b", "Adobe", "a--b", ""]) {
+      const e = v([ok({ id })]);
+      expect(e.length, id).toBeGreaterThan(0);
+    }
+  });
+  it("rejects unknown category", () => {
+    const e = v([bad({ category: "Nope" })]);
+    expect(e[0]).toContain("adobe-cc");
+  });
+  it("rejects unknown college id", () => {
+    const e = v([bad({ colleges: ["bmcc", "mars"] })]);
+    expect(e[0]).toContain("mars");
+  });
+  it("rejects http source url", () => {
+    const e = v([ok({ sourceUrl: "http://www.cuny.edu/" })]);
+    expect(e[0]).toContain("adobe-cc");
+  });
+  it("rejects malformed date and impossible dates", () => {
+    expect(v([ok({ lastVerified: "12/18/2026" })]).length).toBe(1);
+    expect(v([ok({ lastVerified: "2026-02-31" })]).length).toBe(1);
+  });
+  it("rejects empty summary or howToClaim", () => {
+    expect(v([ok({ summary: " " })]).length).toBe(1);
+    expect(v([ok({ howToClaim: "" })]).length).toBe(1);
+  });
+  it("accepts a perk with eligibility and a future expires", () =>
+    expect(v([ok({ eligibility: "Full-time only.", expires: "2027-01-01" })])).toEqual([]));
+  it("rejects empty-string eligibility", () => {
+    const e = v([ok({ eligibility: "" })]);
+    expect(e[0]).toContain("adobe-cc");
+  });
+  it("rejects malformed expires", () => {
+    expect(v([ok({ expires: "soon" })]).length).toBe(1);
+    expect(v([ok({ expires: "2026-13-01" })]).length).toBe(1);
+  });
+  it("rejects expires before today", () => {
+    const e = v([ok({ expires: "2026-12-17" })]);
+    expect(e.length).toBe(1);
+    expect(e[0]).toContain("adobe-cc");
+  });
+  it("accepts expires equal to today", () => expect(v([ok({ expires: TODAY })])).toEqual([]));
+  it("rejects placeholder PORTFOLIO_URL", () => {
+    const e = v([ok()], "PORTFOLIO_URL");
+    expect(e.length).toBe(1);
+    expect(e[0]).toContain("PORTFOLIO_URL");
+  });
+  it("accepts real portfolio url", () => expect(v([ok()], "https://example.com")).toEqual([]));
+});
