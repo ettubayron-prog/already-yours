@@ -20,10 +20,12 @@ export type Perk = {
   category: Category;
   colleges: "all" | CollegeId[];
   openToAll?: boolean; // city or museum offer, not provided by CUNY
-  eligibility?: string; // conditions stated by the source (full-time only, NYC residents, ...)
+  blurb: string; // card text, 6 words max
+  tag?: string; // the one short condition shown on the card
+  eligibility?: string[]; // conditions stated by the source, one short bullet each
   expires?: string; // YYYY-MM-DD, only when the source states an end date
-  summary: string;
-  howToClaim: string;
+  summary: string; // one line
+  howToClaim: string[];
   sourceUrl: string; // https only
   lastVerified: string; // YYYY-MM-DD, the day the source page was opened
 };

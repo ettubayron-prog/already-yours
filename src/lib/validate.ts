@@ -27,8 +27,10 @@ export function validatePerks(
       for (const c of p.colleges) if (!collegeIds.has(c)) e(`unknown college id "${c}"`);
     }
     if (blank(p.summary)) e("summary is empty");
-    if (blank(p.howToClaim)) e("howToClaim is empty");
-    if (p.eligibility !== undefined && blank(p.eligibility)) e("eligibility is empty (omit it instead)");
+    if (blank(p.blurb) || p.blurb.trim().split(/\s+/).length > 6) e("blurb must be 1 to 6 words");
+    if (p.tag !== undefined && blank(p.tag)) e("tag is empty (omit it instead)");
+    if (!p.howToClaim.length || p.howToClaim.some(blank)) e("howToClaim is empty");
+    if (p.eligibility && (!p.eligibility.length || p.eligibility.some(blank))) e("eligibility is empty (omit it instead)");
     if (!p.sourceUrl?.startsWith("https://")) e("sourceUrl must start with https://");
     if (!isDate(p.lastVerified)) e(`lastVerified "${p.lastVerified}" is not a valid YYYY-MM-DD date`);
     if (p.expires !== undefined) {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { collegeNames, OpenTag } from "@/components/PerkCard";
+import { STYLE } from "@/components/categories";
 import SuggestButton from "@/components/SuggestButton";
 import { PERKS } from "@/data/perks";
 
@@ -28,42 +28,38 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-blue-700 underline">
         Back to all perks
       </Link>
-      <header>
-        <p className="text-sm font-semibold text-blue-700">{perk.category}</p>
+      <header className="space-y-1">
+        <p className={`inline-block rounded px-2 text-sm font-semibold ${STYLE[perk.category].color}`}>
+          <span aria-hidden>{STYLE[perk.category].icon} </span>
+          {perk.category}
+        </p>
         <h1 className="text-2xl font-bold">{perk.name}</h1>
-        {perk.openToAll && <OpenTag />}
+        <p>{perk.summary}</p>
       </header>
-      <p>{perk.summary}</p>
-      {perk.eligibility && (
-        <section>
-          <h2 className="font-bold">Eligibility</h2>
-          <p>{perk.eligibility}</p>
-        </section>
-      )}
-      {perk.expires && (
-        <section>
-          <h2 className="font-bold">Expires</h2>
-          <p>{perk.expires}</p>
-        </section>
-      )}
-      <section>
-        <h2 className="font-bold">How to claim</h2>
-        <p>{perk.howToClaim}</p>
-      </section>
-      {!perk.openToAll && (
-        <section>
-          <h2 className="font-bold">Colleges</h2>
-          <p>{collegeNames(perk)}</p>
-        </section>
-      )}
-      <p>
-        <a href={perk.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-blue-700 underline">
-          Source
-        </a>
-        <br />
-        Last verified: {perk.lastVerified}
+      {/* Plain <a>: a full load makes /go count as its own page view. */}
+      <a href={`/go/${perk.id}`} className="flex min-h-14 items-center justify-center rounded-xl bg-blue-700 text-lg font-bold text-white">
+        Get it
+      </a>
+      {perk.eligibility && <Bullets title="Who can get it" items={perk.eligibility} />}
+      <Bullets title="How to claim" items={perk.howToClaim} />
+      <p className="text-sm text-gray-700">
+        {perk.expires && <>Expires {perk.expires}. </>}
+        Verified {perk.lastVerified}
       </p>
       <SuggestButton />
     </main>
+  );
+}
+
+function Bullets({ title, items }: { title: string; items: string[] }) {
+  return (
+    <section>
+      <h2 className="font-bold">{title}</h2>
+      <ul className="list-disc space-y-1 pl-5 wrap-break-word">
+        {items.map((i) => (
+          <li key={i}>{i}</li>
+        ))}
+      </ul>
+    </section>
   );
 }

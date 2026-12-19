@@ -3,18 +3,20 @@
 import { useState } from "react";
 import { COLLEGES } from "@/data/colleges";
 import { PERKS } from "@/data/perks";
-import { filterPerks } from "@/lib/filter";
+import { filterPerks, sortPerks } from "@/lib/filter";
 import { CATEGORIES, type Category, type CollegeId } from "@/lib/types";
+import { STYLE } from "./categories";
 import PerkCard from "./PerkCard";
 import SuggestButton from "./SuggestButton";
 
+const SORTED = sortPerks(PERKS);
 const control = "min-h-11 w-full rounded-lg border-2 border-gray-500 bg-white px-3 text-base";
 
 export default function PerkList() {
   const [text, setText] = useState("");
   const [category, setCategory] = useState<Category | "">("");
   const [college, setCollege] = useState<CollegeId | "">("");
-  const results = filterPerks(PERKS, { text, category, college });
+  const results = filterPerks(SORTED, { text, category, college });
 
   return (
     <section className="space-y-3">
@@ -26,12 +28,19 @@ export default function PerkList() {
         onChange={(e) => setText(e.target.value)}
         className={control}
       />
-      <select aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value as Category | "")} className={control}>
-        <option value="">All categories</option>
-        {CATEGORIES.map((c) => (
-          <option key={c} value={c}>{c}</option>
+      <div role="group" aria-label="Category" className="-mx-4 flex gap-2 overflow-x-auto px-4">
+        {(["", ...CATEGORIES] as const).map((c) => (
+          <button
+            key={c}
+            type="button"
+            aria-pressed={category === c}
+            onClick={() => setCategory(c)}
+            className={`min-h-11 shrink-0 rounded-full border-2 px-3 text-sm font-semibold ${category === c ? "border-blue-700 bg-blue-700 text-white" : `border-transparent ${c ? STYLE[c].color : "bg-gray-100"}`}`}
+          >
+            {c || "All"}
+          </button>
         ))}
-      </select>
+      </div>
       <select aria-label="College" value={college} onChange={(e) => setCollege(e.target.value as CollegeId | "")} className={control}>
         <option value="">All colleges</option>
         {COLLEGES.map((c) => (
@@ -47,7 +56,7 @@ export default function PerkList() {
           <SuggestButton />
         </div>
       ) : (
-        <ul className="space-y-3">
+        <ul className="space-y-2">
           {results.map((p) => (
             <PerkCard key={p.id} perk={p} />
           ))}

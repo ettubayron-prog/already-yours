@@ -9,7 +9,8 @@ const ok = (o: Partial<Perk> = {}): Perk => ({
   category: "Software",
   colleges: "all",
   summary: "Free apps.",
-  howToClaim: "Sign in.",
+  blurb: "Free apps",
+  howToClaim: ["Sign in."],
   sourceUrl: "https://www.cuny.edu/",
   lastVerified: "2026-12-01",
   ...o,
@@ -48,12 +49,15 @@ describe("validatePerks", () => {
   });
   it("rejects empty summary or howToClaim", () => {
     expect(v([ok({ summary: " " })]).length).toBe(1);
-    expect(v([ok({ howToClaim: "" })]).length).toBe(1);
+    expect(v([ok({ howToClaim: [] })]).length).toBe(1);
+  });
+  it("rejects card blurbs over 6 words", () => {
+    expect(v([ok({ blurb: "one two three four five six seven" })]).length).toBe(1);
   });
   it("accepts a perk with eligibility and a future expires", () =>
-    expect(v([ok({ eligibility: "Full-time only.", expires: "2027-01-01" })])).toEqual([]));
+    expect(v([ok({ eligibility: ["Full-time only."], expires: "2027-01-01" })])).toEqual([]));
   it("rejects empty-string eligibility", () => {
-    const e = v([ok({ eligibility: "" })]);
+    const e = v([ok({ eligibility: [""] })]);
     expect(e[0]).toContain("adobe-cc");
   });
   it("rejects malformed expires", () => {

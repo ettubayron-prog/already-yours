@@ -1,12 +1,16 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://cuny-perks.vercel.app"),
   title: "CUNY Perks",
-  description: "Free and discounted perks for CUNY students, searchable by college and category.",
+  description: "Free things you get as a CUNY student. Verified, updated monthly.",
+  appleWebApp: { title: "CUNY Perks" },
 };
+
+export const viewport: Viewport = { themeColor: "#1d4ed8" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

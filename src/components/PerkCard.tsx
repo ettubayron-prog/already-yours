@@ -1,27 +1,21 @@
 import Link from "next/link";
-import { COLLEGES } from "@/data/colleges";
 import type { Perk } from "@/lib/types";
-
-export function collegeNames(p: Perk): string {
-  if (p.colleges === "all") return "All CUNY";
-  return p.colleges.map((id) => COLLEGES.find((c) => c.id === id)?.name ?? id).join(", ");
-}
-
-export function OpenTag() {
-  return <p className="mt-2 inline-block rounded border border-blue-700 px-2 py-1 text-sm font-semibold text-blue-700">Open to all NYC</p>;
-}
+import { STYLE } from "./categories";
 
 export default function PerkCard({ perk }: { perk: Perk }) {
+  const { icon, color } = STYLE[perk.category];
   return (
-    <li className="rounded-lg border border-gray-400 p-4">
-      <p className="text-sm font-semibold text-blue-700">{perk.category}</p>
-      <h2 className="text-lg font-bold">{perk.name}</h2>
-      <p className="mt-1">{perk.summary}</p>
-      {perk.openToAll ? <OpenTag /> : <p className="mt-2 text-sm">Colleges: {collegeNames(perk)}</p>}
-      {perk.eligibility && <p className="mt-1 text-sm">Eligibility: {perk.eligibility}</p>}
-      {perk.expires && <p className="mt-1 text-sm font-semibold">Expires {perk.expires}</p>}
-      <Link href={`/perks/${perk.id}`} className="mt-2 inline-flex min-h-11 items-center font-semibold text-blue-700 underline">
-        Details
+    <li>
+      <Link href={`/perks/${perk.id}`} className="flex min-h-11 items-center gap-3 rounded-xl border border-gray-300 p-3">
+        <span aria-hidden className={`flex size-12 shrink-0 items-center justify-center rounded-lg text-2xl ${color}`}>
+          {icon}
+        </span>
+        <span className="min-w-0">
+          <span className="sr-only">{perk.category}: </span>
+          <span className="block font-bold leading-tight">{perk.name}</span>
+          <span className="block text-sm text-gray-700">{perk.blurb}</span>
+          {perk.tag && <span className="mt-1 inline-block rounded bg-gray-100 px-2 text-xs font-semibold text-gray-800">{perk.tag}</span>}
+        </span>
       </Link>
     </li>
   );

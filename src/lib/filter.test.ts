@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { filterPerks } from "./filter";
+import { filterPerks, sortPerks } from "./filter";
 import type { Perk } from "./types";
 
-const base = { howToClaim: "x", sourceUrl: "https://example.com", lastVerified: "2026-12-18" };
+const base = { howToClaim: ["x"], blurb: "x", sourceUrl: "https://example.com", lastVerified: "2026-12-18" };
 const all: Perk = { ...base, id: "adobe", name: "Adobe Creative Cloud", category: "Software", colleges: "all", summary: "Free design apps." };
 const bm: Perk = { ...base, id: "metro", name: "Transit discount", category: "Transit", colleges: ["bmcc"], summary: "Cheaper rides." };
 const ba: Perk = { ...base, id: "gym", name: "Campus gym", category: "Health", colleges: ["baruch"], summary: "Free membership." };
@@ -28,4 +28,9 @@ describe("filterPerks", () => {
     expect(filterPerks(perks, q({ category: "Transit", college: "baruch" }))).toEqual([]);
     expect(filterPerks(perks, q({ category: "Software", college: "bmcc", text: "nope" }))).toEqual([]);
   });
+});
+
+describe("sortPerks", () => {
+  it("puts top picks first, then other All-CUNY, then college-only", () =>
+    expect(sortPerks([bm, all, { ...all, id: "nyt-digital-pass" }]).map((p) => p.id)).toEqual(["nyt-digital-pass", "adobe", "metro"]));
 });

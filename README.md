@@ -16,7 +16,7 @@ npm test        # unit tests
 
 ## Add a perk
 
-Perks live in `src/data/perks.ts`. Each entry has 8 required fields:
+Perks live in `src/data/perks.ts`. Each entry has 9 required fields:
 
 | Field | Notes |
 | --- | --- |
@@ -24,16 +24,18 @@ Perks live in `src/data/perks.ts`. Each entry has 8 required fields:
 | `name` | Short name. |
 | `category` | One of the categories in `src/lib/types.ts`. |
 | `colleges` | `"all"` or a list of college ids from `src/data/colleges.ts`. |
-| `summary` | What the student gets. |
-| `howToClaim` | The steps, taken from the official page. |
+| `blurb` | Card text, 6 words max. |
+| `summary` | What the student gets, one line. |
+| `howToClaim` | List of short steps, taken from the official page. |
 | `sourceUrl` | The official page. Must start with `https://`. |
 | `lastVerified` | `YYYY-MM-DD`, the day you opened the page. |
 
-And 3 optional fields:
+And 4 optional fields:
 
-- `eligibility`: every condition the page states (full-time only, NYC residents, limited spots). Leave it out if the page states none. Do not leave it as an empty string.
+- `tag`: the one short condition shown on the card ("BMCC only", "Full-time only").
+- `eligibility`: list of every condition the page states (full-time only, NYC residents, limited spots), one bullet each. Leave it out if the page states none.
 - `expires`: `YYYY-MM-DD`, only when the page states an end date.
-- `openToAll`: `true` for city or museum offers that CUNY does not provide. The card and page show an "Open to all NYC" tag.
+- `openToAll`: `true` for city or museum offers that CUNY does not provide.
 
 Example:
 
@@ -43,10 +45,12 @@ Example:
   name: "Example museum free entry",
   category: "Museums & culture",
   colleges: ["bmcc"],
-  eligibility: "Show a valid BMCC ID. Limited to 2 visits per term.",
+  blurb: "Free museum entry",
+  tag: "BMCC only",
+  eligibility: ["Valid BMCC ID", "2 visits per term"],
   expires: "2027-05-31",
   summary: "Free entry to the museum for BMCC students.",
-  howToClaim: "Show your BMCC ID at the front desk.",
+  howToClaim: ["Show your BMCC ID at the front desk"],
   sourceUrl: "https://example.org/students",
   lastVerified: "2026-12-18",
 }
@@ -70,10 +74,10 @@ Both are in `src/lib/config.ts` and start as placeholder strings.
 It runs before every build (`prebuild`) and exits with an error if any perk has:
 
 - a duplicate `id`, or an `id` that is not lowercase letters, digits and single hyphens
-- an empty `name`, `summary` or `howToClaim`
+- an empty `name`, `summary` or `howToClaim`, or a `blurb` over 6 words
 - an unknown `category`
 - an unknown college id in `colleges`
-- an empty `eligibility` string
+- an empty `eligibility` or `tag`
 - a `sourceUrl` that does not start with `https://`
 - a `lastVerified` that is not a valid `YYYY-MM-DD` date
 - an `expires` that is not a valid date, or is earlier than today (a perk that expires today still passes)
