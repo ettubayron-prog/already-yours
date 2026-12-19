@@ -26,6 +26,6 @@
 - [ ] Run `npm run validate`.
 - [ ] Run `npm run spot-check:pick` and verify the sample in a browser.
 - [ ] Check Vercel Analytics for visitors and top pages.
-- [ ] Commit and push.
+- [ ] Commit and push to `main`, then run `npx vercel --prod` to publish the changes.
 
 The list of unverified candidates (perks not added because no official page confirmed them) lives in a private file outside this repo. Ask the owner for it.
