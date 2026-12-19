@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CUNY Perks
 
-## Getting Started
+A mobile-first site that lists the free perks CUNY students can get (software, transit, museums, health, food, money help and more), with search and filters, so students do not have to dig through dozens of college pages.
 
-First, run the development server:
+Accuracy rule: a perk is listed only if an official page confirms it. Every entry links to that page and shows the day it was last checked. If no official page confirms a perk, it stays off the site.
+
+This site is not affiliated with CUNY and uses no CUNY logos.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm test        # unit tests
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Add a perk
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Perks live in `src/data/perks.ts`. Each entry has 8 required fields:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Field | Notes |
+| --- | --- |
+| `id` | Lowercase letters, digits and single hyphens. Must be unique. |
+| `name` | Short name. |
+| `category` | One of the categories in `src/lib/types.ts`. |
+| `colleges` | `"all"` or a list of college ids from `src/data/colleges.ts`. |
+| `summary` | What the student gets. |
+| `howToClaim` | The steps, taken from the official page. |
+| `sourceUrl` | The official page. Must start with `https://`. |
+| `lastVerified` | `YYYY-MM-DD`, the day you opened the page. |
 
-## Learn More
+And 2 optional fields:
 
-To learn more about Next.js, take a look at the following resources:
+- `eligibility`: every condition the page states (full-time only, NYC residents, limited spots). Leave it out if the page states none. Do not leave it as an empty string.
+- `expires`: `YYYY-MM-DD`, only when the page states an end date.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Example:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```ts
+{
+  id: "example-museum-pass",
+  name: "Example museum free entry",
+  category: "Museums & culture",
+  colleges: ["bmcc"],
+  eligibility: "Show a valid BMCC ID. Limited to 2 visits per term.",
+  expires: "2027-05-31",
+  summary: "Free entry to the museum for BMCC students.",
+  howToClaim: "Show your BMCC ID at the front desk.",
+  sourceUrl: "https://example.org/students",
+  lastVerified: "2026-12-18",
+}
+```
 
-## Deploy on Vercel
+Rules:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Set `colleges` to `"all"` only when the official page says the perk is CUNY-wide. If it is confirmed for some colleges only, list just those.
+- Claim steps must come from the page. Never guess them.
+- If the page is vague about who is eligible or which colleges, do not add the perk.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## FORM_URL and PORTFOLIO_URL
+
+Both are in `src/lib/config.ts` and start as placeholder strings.
+
+- `FORM_URL`: the Google Form for suggestions. While it is still the placeholder, every "Suggest a perk" button is hidden. Set it to an `https://` URL when the form exists.
+- `PORTFOLIO_URL`: the owner's portfolio link for the footer. While it is the placeholder, `npm run validate` fails, and so does `npm run build`, on purpose. Set a real `https://` URL before deploying.
+
+## What `npm run validate` checks
+
+It runs before every build (`prebuild`) and exits with an error if any perk has:
+
+- a duplicate `id`, or an `id` that is not lowercase letters, digits and single hyphens
+- an empty `name`, `summary` or `howToClaim`
+- an unknown `category`
+- an unknown college id in `colleges`
+- an empty `eligibility` string
+- a `sourceUrl` that does not start with `https://`
+- a `lastVerified` that is not a valid `YYYY-MM-DD` date
+- an `expires` that is not a valid date, or is earlier than today (a perk that expires today still passes)
+
+It also fails if `PORTFOLIO_URL` is not an `https://` URL.
+
+## Random spot-check
+
+Before a deploy, check a random sample against the official pages:
+
+```bash
+npm run spot-check:pick
+```
+
+This prints a random sample of at least 10 perks (30% of the list) as JSON. Open each `sourceUrl` in a browser and compare it with the entry: what is offered, who is eligible, `eligibility`, `expires`, how to claim, which colleges, and that the page still loads. Never trust a summarizer for this; read the page. Fix or remove anything that does not match.
+
+For the monthly routine, see `docs/monthly-update-checklist.md`.
