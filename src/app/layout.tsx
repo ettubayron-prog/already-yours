@@ -6,7 +6,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://cuny-perks.vercel.app"),
   title: "CUNY Perks",
-  description: "Free things you get as a CUNY student. Verified, updated monthly.",
+  description: "Perks and discounts for CUNY students. Verified, updated monthly.",
   appleWebApp: { title: "CUNY Perks" },
 };
 

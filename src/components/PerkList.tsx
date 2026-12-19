@@ -28,7 +28,7 @@ export default function PerkList() {
         onChange={(e) => setText(e.target.value)}
         className={control}
       />
-      <div role="group" aria-label="Category" className="-mx-4 flex gap-2 overflow-x-auto px-4">
+      <div role="group" aria-label="Category" className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {(["", ...CATEGORIES] as const).map((c) => (
           <button
             key={c}

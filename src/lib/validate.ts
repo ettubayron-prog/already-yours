@@ -28,6 +28,8 @@ export function validatePerks(
     }
     if (blank(p.summary)) e("summary is empty");
     if (blank(p.blurb) || p.blurb.trim().split(/\s+/).length > 6) e("blurb must be 1 to 6 words");
+    if (p.cost !== "free" && p.cost !== "discount") e("cost must be free or discount");
+    if (p.replaces && !perks.some((o) => o.id === p.replaces)) e(`replaces unknown perk "${p.replaces}"`);
     if (p.tag !== undefined && blank(p.tag)) e("tag is empty (omit it instead)");
     if (!p.howToClaim.length || p.howToClaim.some(blank)) e("howToClaim is empty");
     if (p.eligibility && (!p.eligibility.length || p.eligibility.some(blank))) e("eligibility is empty (omit it instead)");

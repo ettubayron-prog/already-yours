@@ -1,23 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 const KEY = "install-tip-dismissed";
 
+// True only on an iPhone browser that has not installed or dismissed; false during prerender.
+function wantsTip(): boolean {
+  if (!/iPhone|iPod/.test(navigator.userAgent)) return false;
+  if ((navigator as Navigator & { standalone?: boolean }).standalone) return false;
+  try {
+    return localStorage.getItem(KEY) === null;
+  } catch {
+    return true; // storage blocked: show the tip
+  }
+}
+const subscribe = () => () => {};
+
 export default function InstallTip() {
-  const [show, setShow] = useState(false);
+  const wanted = useSyncExternalStore(subscribe, wantsTip, () => false);
+  const [dismissed, setDismissed] = useState(false);
 
-  useEffect(() => {
-    const ios = /iPhone|iPod/.test(navigator.userAgent);
-    const installed = (navigator as Navigator & { standalone?: boolean }).standalone;
-    let dismissed = false;
-    try {
-      dismissed = localStorage.getItem(KEY) !== null;
-    } catch {} // storage blocked: show the tip
-    setShow(ios && !installed && !dismissed);
-  }, []);
-
-  if (!show) return null;
+  if (!wanted || dismissed) return null;
   return (
     <div className="flex items-center gap-2 rounded-xl bg-blue-50 pl-3 text-sm">
       <p className="flex-1 py-2">
@@ -27,7 +30,7 @@ export default function InstallTip() {
         type="button"
         aria-label="Dismiss"
         onClick={() => {
-          setShow(false);
+          setDismissed(true);
           try {
             localStorage.setItem(KEY, "1");
           } catch {}

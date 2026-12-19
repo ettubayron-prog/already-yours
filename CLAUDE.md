@@ -1,0 +1,8 @@
+@AGENTS.md
+
+## Lessons
+- Eligibility labels ("X only") must cite a source: the perk's `sourceUrl` has to state the restriction.
+- "Offered at one campus" is not "only for that campus". Set `anyCuny: true` when any CUNY student can use it.
+- Do not call a discount or pay-what-you-wish offer "free". Set `cost`.
+- A renamed perk id needs redirects for `/perks/` and `/go/` in `vercel.json` (static export ignores Next redirects).
+- Check for a university-wide license before listing software as one college's perk.

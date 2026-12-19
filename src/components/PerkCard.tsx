@@ -14,7 +14,12 @@ export default function PerkCard({ perk }: { perk: Perk }) {
           <span className="sr-only">{perk.category}: </span>
           <span className="block font-bold leading-tight">{perk.name}</span>
           <span className="block text-sm text-gray-700">{perk.blurb}</span>
-          {perk.tag && <span className="mt-1 inline-block rounded bg-gray-100 px-2 text-xs font-semibold text-gray-800">{perk.tag}</span>}
+          <span className="mt-1 flex flex-wrap gap-1 text-xs font-semibold">
+            <span className={`rounded px-2 ${perk.cost === "free" ? "bg-green-700 text-white" : "border border-gray-500 text-gray-800"}`}>
+              {perk.cost === "free" ? "Free" : "Discount"}
+            </span>
+            {perk.tag && <span className="rounded bg-gray-100 px-2 text-gray-800">{perk.tag}</span>}
+          </span>
         </span>
       </Link>
     </li>

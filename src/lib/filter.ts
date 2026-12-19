@@ -1,34 +1,24 @@
-import type { Category, CollegeId, Perk } from "./types";
+import { CATEGORIES, type Category, type CollegeId, type Perk } from "./types";
 
 export function filterPerks(
   perks: Perk[],
   q: { text: string; category: Category | ""; college: CollegeId | "" },
 ): Perk[] {
+  const { college } = q;
+  const mine = (p: Perk) => !!college && p.colleges !== "all" && p.colleges.includes(college);
+  const replaced = new Set(perks.filter(mine).map((p) => p.replaces));
   const text = q.text.trim().toLowerCase();
   return perks.filter(
     (p) =>
       (!q.category || p.category === q.category) &&
-      (!q.college || p.colleges === "all" || p.colleges.includes(q.college)) &&
+      (!college || p.colleges === "all" || p.anyCuny || mine(p)) &&
+      !replaced.has(p.id) &&
       (!text || `${p.name} ${p.blurb} ${p.summary} ${p.category}`.toLowerCase().includes(text)),
   );
 }
 
-// Hand-picked most useful All-CUNY perks, shown first.
-const TOP = [
-  "nyt-digital-pass",
-  "fair-fares-half-price-transit",
-  "linkedin-learning",
-  "adobe-express",
-  "cuny-campus-counseling",
-  "cuny-resource-centers",
-  "met-museum-pay-what-you-wish",
-  "911-museum-free-cuny",
-  "cuny-reconnect",
-  "cuny-snap-help",
-];
-const rank = (p: Perk) => {
-  const top = TOP.indexOf(p.id);
-  return top >= 0 ? top : TOP.length + (p.colleges === "all" ? 0 : 1);
-};
+// Category order from CATEGORIES, then alphabetical by name.
+export const sortPerks = (perks: Perk[]): Perk[] =>
+  [...perks].sort((a, b) => CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category) || a.name.localeCompare(b.name, "en"));
 
-export const sortPerks = (perks: Perk[]): Perk[] => [...perks].sort((a, b) => rank(a) - rank(b));
+export const lastChecked = (perks: Perk[]): string => perks.map((p) => p.lastVerified).sort().at(-1) ?? "";

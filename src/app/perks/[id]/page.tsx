@@ -46,7 +46,10 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
         {perk.expires && <>Expires {perk.expires}. </>}
         Verified {perk.lastVerified}
       </p>
-      <SuggestButton />
+      <p className="flex flex-wrap gap-2">
+        <SuggestButton />
+        <SuggestButton label="Report a problem" />
+      </p>
     </main>
   );
 }

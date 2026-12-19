@@ -1,5 +1,7 @@
-// FORM_URL is a placeholder until the Google Form exists; the suggest button stays hidden until then.
-export const FORM_URL = "FORM_URL";
+// TODO: paste the Google Form URL; the suggest and report links stay hidden while this is empty.
+export const SUGGEST_FORM_URL: string = "";
 export const PORTFOLIO_URL = "https://bayroncruz.vercel.app";
+
+export const REPO_URL = "https://github.com/ettubayron-prog/cuny-perks";
 
 export const isRealUrl = (u: string): boolean => u.startsWith("https://");

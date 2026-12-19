@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { filterPerks, sortPerks } from "./filter";
+import { PERKS } from "../data/perks";
+import { filterPerks, lastChecked, sortPerks } from "./filter";
 import type { Perk } from "./types";
 
-const base = { howToClaim: ["x"], blurb: "x", sourceUrl: "https://example.com", lastVerified: "2026-12-18" };
+const base = { howToClaim: ["x"], blurb: "x", cost: "free" as const, sourceUrl: "https://example.com", lastVerified: "2026-12-18" };
 const all: Perk = { ...base, id: "adobe", name: "Adobe Creative Cloud", category: "Software", colleges: "all", summary: "Free design apps." };
 const bm: Perk = { ...base, id: "metro", name: "Transit discount", category: "Transit", colleges: ["bmcc"], summary: "Cheaper rides." };
 const ba: Perk = { ...base, id: "gym", name: "Campus gym", category: "Health", colleges: ["baruch"], summary: "Free membership." };
@@ -30,7 +31,31 @@ describe("filterPerks", () => {
   });
 });
 
-describe("sortPerks", () => {
-  it("puts top picks first, then other All-CUNY, then college-only", () =>
-    expect(sortPerks([bm, all, { ...all, id: "nyt-digital-pass" }]).map((p) => p.id)).toEqual(["nyt-digital-pass", "adobe", "metro"]));
+describe("BMCC selected (real data)", () => {
+  const ids = filterPerks(PERKS, q({ college: "bmcc" })).map((p) => p.id);
+  it("includes other-campus perks open to any CUNY student", () => {
+    for (const id of [
+      "baruch-bearcat-food-pantry",
+      "ccny-bennys-food-pantry",
+      "city-tech-nest-food-pantry",
+      "york-hungry-for-knowledge-pantry",
+      "brooklyn-college-food-pantry",
+      "hostos-financial-empowerment-center",
+    ])
+      expect(ids).toContain(id);
+  });
+  it("excludes perks restricted to another college", () => expect(ids).not.toContain("lehman-food-bank"));
+  it("shows one counseling entry: BMCC's", () => {
+    expect(ids).toContain("bmcc-counseling");
+    expect(ids).not.toContain("cuny-campus-counseling");
+  });
+  it("keeps general counseling for a college with no entry of its own", () =>
+    expect(filterPerks(PERKS, q({ college: "lehman" })).map((p) => p.id)).toContain("cuny-campus-counseling"));
+});
+
+describe("sortPerks and lastChecked", () => {
+  it("sorts by category order, then name", () =>
+    expect(sortPerks([bm, ba, all]).map((p) => p.id)).toEqual(["adobe", "gym", "metro"]));
+  it("returns the most recent verified date", () =>
+    expect(lastChecked([all, { ...bm, lastVerified: "2027-01-02" }])).toBe("2027-01-02"));
 });

@@ -16,7 +16,7 @@ npm test        # unit tests
 
 ## Add a perk
 
-Perks live in `src/data/perks.ts`. Each entry has 9 required fields:
+Perks live in `src/data/perks.ts`. Each entry has 10 required fields:
 
 | Field | Notes |
 | --- | --- |
@@ -24,14 +24,17 @@ Perks live in `src/data/perks.ts`. Each entry has 9 required fields:
 | `name` | Short name. |
 | `category` | One of the categories in `src/lib/types.ts`. |
 | `colleges` | `"all"` or a list of college ids from `src/data/colleges.ts`. |
+| `cost` | `"free"` or `"discount"`. Pay-what-you-wish counts as a discount. |
 | `blurb` | Card text, 6 words max. |
 | `summary` | What the student gets, one line. |
 | `howToClaim` | List of short steps, taken from the official page. |
 | `sourceUrl` | The official page. Must start with `https://`. |
 | `lastVerified` | `YYYY-MM-DD`, the day you opened the page. |
 
-And 4 optional fields:
+And 6 optional fields:
 
+- `anyCuny`: `true` when a campus perk is open to any CUNY student, so the college filter keeps it.
+- `replaces`: id of a general perk to hide when this college is selected (campus counseling).
 - `tag`: the one short condition shown on the card ("BMCC only", "Full-time only").
 - `eligibility`: list of every condition the page states (full-time only, NYC residents, limited spots), one bullet each. Leave it out if the page states none.
 - `expires`: `YYYY-MM-DD`, only when the page states an end date.
@@ -45,6 +48,7 @@ Example:
   name: "Example museum free entry",
   category: "Museums & culture",
   colleges: ["bmcc"],
+  cost: "free",
   blurb: "Free museum entry",
   tag: "BMCC only",
   eligibility: ["Valid BMCC ID", "2 visits per term"],
@@ -62,11 +66,11 @@ Rules:
 - Claim steps must come from the page. Never guess them.
 - If the page is vague about who is eligible or which colleges, do not add the perk.
 
-## FORM_URL and PORTFOLIO_URL
+## SUGGEST_FORM_URL and PORTFOLIO_URL
 
-Both are in `src/lib/config.ts` and start as placeholder strings.
+Both are in `src/lib/config.ts`.
 
-- `FORM_URL`: the Google Form for suggestions. While it is still the placeholder, every "Suggest a perk" button is hidden. Set it to an `https://` URL when the form exists.
+- `SUGGEST_FORM_URL`: the Google Form. While it is empty, "Suggest a perk" and "Report a problem" are hidden.
 - `PORTFOLIO_URL`: the portfolio link in the footer. It must be a real `https://` URL, or `npm run validate` and `npm run build` fail on purpose.
 
 ## What `npm run validate` checks

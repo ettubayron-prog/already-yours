@@ -17,8 +17,8 @@
 
 ## Suggestions
 
-- [ ] Once `FORM_URL` is set, read new suggestions from the Google Form. Verify each one on an official page before adding it.
-- [ ] Set `FORM_URL` in `src/lib/config.ts` when the form exists.
+- [ ] Once `SUGGEST_FORM_URL` is set, read new suggestions from the Google Form. Verify each one on an official page before adding it.
+- [ ] Set `SUGGEST_FORM_URL` in `src/lib/config.ts` when the form exists.
 
 ## Check and ship
 

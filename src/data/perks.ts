@@ -6,6 +6,7 @@ export const PERKS: Perk[] = [
     "name": "LinkedIn Learning",
     "category": "Software",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free video courses",
     "eligibility": [
       "CUNY students, faculty and staff"
@@ -23,6 +24,7 @@ export const PERKS: Perk[] = [
     "name": "Adobe Express",
     "category": "Software",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free design and video tool",
     "eligibility": [
       "All CUNY students"
@@ -36,31 +38,31 @@ export const PERKS: Perk[] = [
     "lastVerified": "2026-12-18"
   },
   {
-    "id": "microsoft-365-bmcc",
+    "id": "microsoft-365",
     "name": "Microsoft 365",
     "category": "Software",
-    "colleges": [
-      "bmcc"
-    ],
+    "colleges": "all",
+    "cost": "free",
     "blurb": "Free Word, Excel, PowerPoint",
-    "tag": "BMCC only",
     "eligibility": [
-      "BMCC students",
-      "Other participating colleges may offer it too"
+      "Active CUNY students",
+      "Confirm participation with your college"
     ],
     "summary": "Word, Excel, PowerPoint and Copilot at no cost.",
     "howToClaim": [
-      "Open BMCC's Software for Students page",
-      "Use the Office 365 link"
+      "Open CUNY's Microsoft 365 page",
+      "Use Log Into Microsoft 365",
+      "Trouble signing in? Contact your college Help Desk"
     ],
-    "sourceUrl": "https://www.bmcc.cuny.edu/academics/digitaleducation/student-support/software-for-students/",
-    "lastVerified": "2026-12-18"
+    "sourceUrl": "https://www.cuny.edu/about/administration/offices/cis/technology-services/microsoft-office-365-for-education/",
+    "lastVerified": "2026-12-19"
   },
   {
     "id": "maplesoft",
     "name": "Maplesoft",
     "category": "Software",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free Maple math software",
     "eligibility": [
       "CUNY students, faculty and staff with CUNY Login",
@@ -81,6 +83,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "bmcc"
     ],
+    "cost": "free",
     "blurb": "Free peer-led review sessions",
     "tag": "BMCC only",
     "eligibility": [
@@ -99,6 +102,7 @@ export const PERKS: Perk[] = [
     "name": "New York Times",
     "category": "Research & academic",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free NYT subscription",
     "eligibility": [
       "Students, faculty and staff with a cuny.edu or cuny.tv email",
@@ -121,6 +125,7 @@ export const PERKS: Perk[] = [
     "name": "CUNY Academic Commons",
     "category": "Research & academic",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free website and groups",
     "eligibility": [
       "Anyone with a CUNY email"
@@ -137,6 +142,7 @@ export const PERKS: Perk[] = [
     "name": "Library databases",
     "category": "Research & academic",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free articles, books, research",
     "eligibility": [
       "Currently enrolled students, faculty and staff"
@@ -156,6 +162,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "city"
     ],
+    "cost": "free",
     "blurb": "Free Bloomberg terminal access",
     "tag": "City College only",
     "eligibility": [
@@ -177,6 +184,7 @@ export const PERKS: Perk[] = [
     "name": "Fair Fares NYC",
     "category": "Transit",
     "colleges": "all",
+    "cost": "discount",
     "openToAll": true,
     "blurb": "Half-price subway and bus",
     "tag": "Low-income NYC",
@@ -201,6 +209,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "baruch"
     ],
+    "cost": "discount",
     "blurb": "25% off monthly passes",
     "tag": "Full-time Baruch only",
     "eligibility": [
@@ -219,6 +228,7 @@ export const PERKS: Perk[] = [
     "name": "The Met",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "discount",
     "openToAll": true,
     "blurb": "Pay what you wish",
     "tag": "NY/NJ/CT students",
@@ -241,6 +251,7 @@ export const PERKS: Perk[] = [
     "name": "Whitney Museum",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students, faculty and staff",
@@ -258,6 +269,7 @@ export const PERKS: Perk[] = [
     "name": "Whitney: 25 and under",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "free",
     "openToAll": true,
     "blurb": "Free entry, plus free nights",
     "tag": "Open to all NYC",
@@ -277,6 +289,7 @@ export const PERKS: Perk[] = [
     "name": "Guggenheim",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "discount",
     "openToAll": true,
     "blurb": "$19 ticket, or pay-what-you-wish",
     "tag": "Open to all NYC",
@@ -297,6 +310,7 @@ export const PERKS: Perk[] = [
     "name": "Natural History Museum",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "discount",
     "openToAll": true,
     "blurb": "Pay what you wish",
     "tag": "NY residents",
@@ -318,6 +332,7 @@ export const PERKS: Perk[] = [
     "name": "El Museo del Barrio",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students, faculty and staff",
@@ -335,6 +350,7 @@ export const PERKS: Perk[] = [
     "name": "Intrepid Museum",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free sea, air, space museum",
     "eligibility": [
       "CUNY students, faculty and staff",
@@ -352,6 +368,7 @@ export const PERKS: Perk[] = [
     "name": "The Jewish Museum",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students",
@@ -370,6 +387,7 @@ export const PERKS: Perk[] = [
     "name": "Museum of the City of New York",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students, faculty and staff",
@@ -387,6 +405,7 @@ export const PERKS: Perk[] = [
     "name": "Museum of Jewish Heritage",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students",
@@ -404,6 +423,7 @@ export const PERKS: Perk[] = [
     "name": "9/11 Memorial Museum",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free museum entry anytime",
     "eligibility": [
       "CUNY students with valid school ID",
@@ -422,6 +442,7 @@ export const PERKS: Perk[] = [
     "name": "Poster House",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students",
@@ -440,6 +461,7 @@ export const PERKS: Perk[] = [
     "name": "The Shed",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free art exhibitions",
     "eligibility": [
       "CUNY students with valid CUNY ID",
@@ -458,6 +480,7 @@ export const PERKS: Perk[] = [
     "name": "Leslie-Lohman Museum",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free entry plus one guest",
     "eligibility": [
       "CUNY students plus one guest",
@@ -475,6 +498,7 @@ export const PERKS: Perk[] = [
     "name": "The Frick Collection",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Two free tickets",
     "eligibility": [
       "CUNY students and faculty with valid school ID",
@@ -493,6 +517,7 @@ export const PERKS: Perk[] = [
     "name": "Tibetan Art Museum",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students",
@@ -511,6 +536,7 @@ export const PERKS: Perk[] = [
     "name": "TDF theater membership",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "discount",
     "blurb": "Discounted theater tickets",
     "eligibility": [
       "The entire CUNY community"
@@ -527,6 +553,7 @@ export const PERKS: Perk[] = [
     "name": "Kaufman Music Center",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "discount",
     "blurb": "Free and discounted concerts",
     "eligibility": [
       "CUNY students and faculty, plus one guest",
@@ -545,6 +572,7 @@ export const PERKS: Perk[] = [
     "name": "New Victory and Duke theaters",
     "category": "Museums & culture",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free theater tickets",
     "eligibility": [
       "CUNY students",
@@ -563,6 +591,7 @@ export const PERKS: Perk[] = [
     "name": "Campus counseling",
     "category": "Health",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free confidential counseling",
     "eligibility": [
       "Enrolled full-time or part-time, at your own campus (Macaulay: either)",
@@ -582,6 +611,7 @@ export const PERKS: Perk[] = [
     "name": "Crisis text line",
     "category": "Health",
     "colleges": "all",
+    "cost": "free",
     "blurb": "24/7 crisis support by text",
     "eligibility": [
       "CUNY students"
@@ -601,6 +631,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "york"
     ],
+    "cost": "free",
     "blurb": "Free online therapy",
     "tag": "York only",
     "eligibility": [
@@ -622,6 +653,8 @@ export const PERKS: Perk[] = [
     "colleges": [
       "bmcc"
     ],
+    "replaces": "cuny-campus-counseling",
+    "cost": "free",
     "blurb": "Free confidential counseling",
     "tag": "BMCC only",
     "eligibility": [
@@ -643,6 +676,8 @@ export const PERKS: Perk[] = [
     "colleges": [
       "queens"
     ],
+    "replaces": "cuny-campus-counseling",
+    "cost": "free",
     "blurb": "Free confidential counseling",
     "tag": "Queens College only",
     "eligibility": [
@@ -664,6 +699,8 @@ export const PERKS: Perk[] = [
     "colleges": [
       "kingsborough"
     ],
+    "replaces": "cuny-campus-counseling",
+    "cost": "free",
     "blurb": "Free confidential counseling",
     "tag": "Kingsborough only",
     "eligibility": [
@@ -682,6 +719,7 @@ export const PERKS: Perk[] = [
     "name": "SNAP help",
     "category": "Food",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Help getting food benefits",
     "tag": "Eligibility rules apply",
     "eligibility": [
@@ -726,6 +764,8 @@ export const PERKS: Perk[] = [
       "city",
       "york"
     ],
+    "anyCuny": true,
+    "cost": "free",
     "blurb": "Benefits help and food pantries",
     "tag": "Check your campus",
     "eligibility": [
@@ -748,6 +788,8 @@ export const PERKS: Perk[] = [
     "colleges": [
       "baruch"
     ],
+    "anyCuny": true,
+    "cost": "free",
     "blurb": "Free groceries at Baruch",
     "tag": "Any CUNY student",
     "eligibility": [
@@ -771,6 +813,8 @@ export const PERKS: Perk[] = [
     "colleges": [
       "city"
     ],
+    "anyCuny": true,
+    "cost": "free",
     "blurb": "Free food at City College",
     "tag": "Any CUNY student",
     "eligibility": [
@@ -792,6 +836,8 @@ export const PERKS: Perk[] = [
     "colleges": [
       "city-tech"
     ],
+    "anyCuny": true,
+    "cost": "free",
     "blurb": "Free food at City Tech",
     "tag": "Any CUNY student",
     "eligibility": [
@@ -815,6 +861,8 @@ export const PERKS: Perk[] = [
     "colleges": [
       "york"
     ],
+    "anyCuny": true,
+    "cost": "free",
     "blurb": "Free food at York",
     "tag": "Any CUNY student",
     "eligibility": [
@@ -837,6 +885,8 @@ export const PERKS: Perk[] = [
     "colleges": [
       "brooklyn"
     ],
+    "anyCuny": true,
+    "cost": "free",
     "blurb": "Free groceries, walk-ins welcome",
     "tag": "Any CUNY student",
     "eligibility": [
@@ -858,6 +908,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "lehman"
     ],
+    "cost": "free",
     "blurb": "Free grocery bags and snacks",
     "tag": "Lehman only",
     "eligibility": [
@@ -878,6 +929,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "queensborough"
     ],
+    "cost": "free",
     "blurb": "Free food at Queensborough",
     "tag": "Queensborough only",
     "eligibility": [
@@ -898,6 +950,7 @@ export const PERKS: Perk[] = [
     "name": "NYC Free Tax Prep",
     "category": "Money & careers",
     "colleges": "all",
+    "cost": "free",
     "openToAll": true,
     "blurb": "Free tax return filing",
     "tag": "Income limits",
@@ -921,6 +974,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "lehman"
     ],
+    "cost": "free",
     "blurb": "Up to $1,250 for emergencies",
     "tag": "Lehman only",
     "eligibility": [
@@ -946,6 +1000,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "york"
     ],
+    "cost": "free",
     "blurb": "Up to $1,500 cash grant",
     "tag": "York only",
     "eligibility": [
@@ -969,6 +1024,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "queens"
     ],
+    "cost": "free",
     "blurb": "Emergency bills paid, no repayment",
     "tag": "Queens College only",
     "eligibility": [
@@ -994,6 +1050,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "medgar-evers"
     ],
+    "cost": "free",
     "blurb": "Up to $3,000 emergency grant",
     "tag": "Medgar Evers only",
     "eligibility": [
@@ -1019,6 +1076,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "law"
     ],
+    "cost": "free",
     "blurb": "Up to $3,000, no repayment",
     "tag": "CUNY Law only",
     "eligibility": [
@@ -1040,6 +1098,7 @@ export const PERKS: Perk[] = [
     "name": "CUNY Reconnect",
     "category": "Money & careers",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Money to finish your degree",
     "tag": "Returning adults",
     "eligibility": [
@@ -1064,6 +1123,7 @@ export const PERKS: Perk[] = [
     "name": "CUNY Career Launch",
     "category": "Money & careers",
     "colleges": "all",
+    "cost": "free",
     "blurb": "$20/hour paid summer internship",
     "tag": "Reopens spring 2027",
     "eligibility": [
@@ -1084,6 +1144,7 @@ export const PERKS: Perk[] = [
     "name": "CUNY Spring Forward",
     "category": "Money & careers",
     "colleges": "all",
+    "cost": "free",
     "blurb": "$20/hour paid spring internship",
     "tag": "Closed for now",
     "eligibility": [
@@ -1104,6 +1165,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "york"
     ],
+    "cost": "free",
     "blurb": "Jobs, internships and coaching",
     "tag": "York only",
     "eligibility": [
@@ -1125,6 +1187,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "hostos"
     ],
+    "cost": "free",
     "blurb": "Free interview clothes",
     "tag": "Hostos only",
     "eligibility": [
@@ -1145,6 +1208,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "lehman"
     ],
+    "cost": "free",
     "blurb": "Professional clothes, no listed price",
     "tag": "Lehman only",
     "eligibility": [
@@ -1167,6 +1231,8 @@ export const PERKS: Perk[] = [
     "colleges": [
       "hostos"
     ],
+    "anyCuny": true,
+    "cost": "free",
     "blurb": "Free one-on-one money help",
     "tag": "Ages 18+",
     "eligibility": [
@@ -1185,6 +1251,7 @@ export const PERKS: Perk[] = [
     "name": "CUNY Citizenship Now!",
     "category": "Other",
     "colleges": "all",
+    "cost": "free",
     "blurb": "Free immigration legal help",
     "eligibility": [
       "CUNY students and non-students",
@@ -1206,6 +1273,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "bmcc"
     ],
+    "cost": "free",
     "blurb": "Borrow a laptop all semester",
     "tag": "BMCC only",
     "eligibility": [
@@ -1230,6 +1298,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "city-tech"
     ],
+    "cost": "free",
     "blurb": "Borrow an iPad",
     "tag": "City Tech only",
     "eligibility": [
@@ -1252,6 +1321,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "baruch"
     ],
+    "cost": "free",
     "blurb": "Borrow laptops, iPads, cameras",
     "tag": "Baruch only",
     "eligibility": [
@@ -1265,5 +1335,23 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://library.baruch.cuny.edu/students/borrowing-library-materials/technology-loan-service/",
     "lastVerified": "2026-12-18"
+  },
+  {
+    "id": "github-student-developer-pack",
+    "name": "GitHub Student Developer Pack",
+    "category": "Software",
+    "colleges": "all",
+    "cost": "free",
+    "blurb": "Free developer tools and offers",
+    "eligibility": [
+      "CUNY students with a student email"
+    ],
+    "summary": "Developer tools and partner offers for students.",
+    "howToClaim": [
+      "Verify your student email on GitHub",
+      "Apply through GitHub Education"
+    ],
+    "sourceUrl": "https://education.github.com/pack",
+    "lastVerified": "2026-12-19"
   }
 ];

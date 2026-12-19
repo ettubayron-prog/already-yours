@@ -1,13 +1,14 @@
 import type { CollegeId } from "@/data/colleges";
 
+// This order is both the chip order and the default sort order of the list.
 export const CATEGORIES = [
-  "Software",
-  "Transit",
-  "Museums & culture",
-  "Health",
-  "Food",
-  "Research & academic",
   "Money & careers",
+  "Food",
+  "Software",
+  "Health",
+  "Transit",
+  "Research & academic",
+  "Museums & culture",
   "Other",
 ] as const;
 
@@ -19,6 +20,9 @@ export type Perk = {
   name: string;
   category: Category;
   colleges: "all" | CollegeId[];
+  anyCuny?: boolean; // based at one campus but open to any CUNY student
+  replaces?: string; // id of a general perk hidden when this college is selected
+  cost: "free" | "discount";
   openToAll?: boolean; // city or museum offer, not provided by CUNY
   blurb: string; // card text, 6 words max
   tag?: string; // the one short condition shown on the card

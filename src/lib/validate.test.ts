@@ -10,6 +10,7 @@ const ok = (o: Partial<Perk> = {}): Perk => ({
   colleges: "all",
   summary: "Free apps.",
   blurb: "Free apps",
+  cost: "free",
   howToClaim: ["Sign in."],
   sourceUrl: "https://www.cuny.edu/",
   lastVerified: "2026-12-01",
