@@ -8,7 +8,7 @@ export const PERKS: Perk[] = [
     "colleges": "all",
     "eligibility": "CUNY students, faculty, and staff. CUNY lists it under a university-wide license.",
     "summary": "Free video courses on software, creative skills, and business through CUNY's LinkedIn Learning license.",
-    "howToClaim": "Use the Log into LinkedIn link on CUNY's Technology Services page and sign in with your CUNY Login.",
+    "howToClaim": "Use the Log into LinkedIn link on CUNY's Technology Services page.",
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/cis/technology-services/",
     "lastVerified": "2026-12-18"
   },
@@ -43,8 +43,8 @@ export const PERKS: Perk[] = [
     "colleges": "all",
     "eligibility": "CUNY students, faculty, and staff, using CUNY Login. Your campus may have extra licenses.",
     "summary": "Free download of Maplesoft (Maple) math and technical computing software for CUNY students.",
-    "howToClaim": "Download Maplesoft from CUNY's Site Licenses page, signing in with your CUNY Login.",
-    "sourceUrl": "https://www.cuny.edu/about/administration/offices/cis/technology-services/cuny-site-licenses/",
+    "howToClaim": "Use the Log into Maplesoft link on CUNY's Technology Services page.",
+    "sourceUrl": "https://www.cuny.edu/about/administration/offices/cis/technology-services/",
     "lastVerified": "2026-12-18"
   },
   {
@@ -349,8 +349,8 @@ export const PERKS: Perk[] = [
     "name": "Free campus counseling",
     "category": "Health",
     "colleges": "all",
-    "eligibility": "Available to all CUNY students. Services are free and confidential. Use your own campus counseling center.",
-    "summary": "Free, confidential counseling at your campus counseling center. Topics include stress, anxiety, depression, relationships, school performance, the transition to college and eating concerns.",
+    "eligibility": "All currently enrolled full-time and part-time CUNY students, at the counseling center of your own campus (Macaulay students can use Macaulay or their campus). Short-term counseling is free; you pay for medications and for services from outside agencies you are referred to. Counseling is confidential, with legal limits.",
+    "summary": "Free short-term, confidential counseling at your campus counseling center. Topics include stress, anxiety, depression, relationships, school performance, the transition to college and eating concerns.",
     "howToClaim": "1. Contact your campus counseling center from the list on the CUNY Mental Health Services page. 2. Schedule an appointment by phone or in person. Each center has walk-in times for emergencies.",
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/student-affairs/programs-services/counseling/",
     "lastVerified": "2026-12-18"
@@ -497,7 +497,7 @@ export const PERKS: Perk[] = [
       "city-tech"
     ],
     "eligibility": "Active CUNY students enrolled in classes (in summer, enrolled for the following fall). One pantry visit per week. Follows the CUNY holiday closure calendar. Check the page for the winter schedule.",
-    "summary": "Free food for City Tech students and their families.",
+    "summary": "Free food at City Tech's N.E.S.T. pantry for students and their families, open to all active CUNY students.",
     "howToClaim": "1. Fill out the intake form (once a semester). 2. Book an appointment through the Calendly link on the page (appointments are Monday to Thursday). During Winter Sessions no appointment is needed and walk-ins are welcome during open hours. 3. Bring your CUNY ID to check in.",
     "sourceUrl": "https://www.citytech.cuny.edu/student-life/food-pantry.aspx",
     "lastVerified": "2026-12-18"
@@ -636,7 +636,7 @@ export const PERKS: Perk[] = [
     "name": "CUNY Reconnect",
     "category": "Money & careers",
     "colleges": "all",
-    "eligibility": "NYC Reconnect: senior colleges, students 24 and over; grants are limited and awarded at each college's discretion. NYS Reconnect (NYS Opportunity Promise Scholarship): community and comprehensive colleges, ages 25-55 as of January 1 of the semester you apply, no prior postsecondary degree (from Spring 2027, students with prior degrees are eligible; a prior degree is also allowed for nursing), NY resident or eligible for in-state tuition, matriculated in an approved high-demand associate degree program, at least 6 credits per semester and 12 per academic year, and you must file the FAFSA and apply for NYS TAP or the NYS DREAM Act if eligible.",
+    "eligibility": "NYC Reconnect: age 24 or older, New York City resident, high school diploma or GED, previously attended college without finishing a degree or a newly enrolling adult learner, enrolled in a degree program at a participating CUNY college (Baruch, Brooklyn, City College, Hunter, John Jay, Lehman, Queens, York, SLU, SPS, School of Public Health), and keeping Satisfactory Academic Progress. Grants are limited and awarded at each college's discretion. NYS Reconnect (NYS Opportunity Promise Scholarship): ages 25-55 as of January 1 of the semester you apply, NY resident or eligible for in-state tuition, approved high-demand associate degree program at a participating college (BMCC, Bronx, Hostos, Kingsborough, Guttman, LaGuardia, Queensborough, College of Staten Island, Medgar Evers, City Tech), at least 6 credits per semester and 12 per academic year, Satisfactory Academic Progress, and finish within 10 semesters. No prior degree (nursing excepted; from Spring 2027, students with prior degrees are eligible). You must file the FAFSA and apply for NYS TAP or the NYS DREAM Act if eligible.",
     "summary": "Help for adults returning to finish a degree. NYS Reconnect covers tuition, fees and books. NYC Reconnect offers grants for small balances, past balances that block re-enrollment, and unexpected hardship.",
     "howToClaim": "For NYS Reconnect, no application is needed: students are automatically reviewed and awarded if they meet the criteria. File the FAFSA, and apply for TAP or the DREAM Act if you may be eligible. For NYC Reconnect grants and help re-enrolling, use the Get Help or Virtual Consultation options on the Reconnect page to reach a Reconnect Navigator.",
     "sourceUrl": "https://www.cuny.edu/reconnect/",
@@ -747,7 +747,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "city-tech"
     ],
-    "eligibility": "Currently enrolled City Tech students who do not have access to a computer or internet. The request form on the page was labeled Fall 2026, so check that it is open for the spring term.",
+    "eligibility": "Currently enrolled City Tech students who do not have access to a computer or internet. Pickup needs a valid City Tech ID card. The request form on the page was labeled Fall 2026, so check that it is open for the spring term.",
     "summary": "Borrow an iPad for as long as you are enrolled. The page also has help guides for Chromebook and mobile hotspot loaners.",
     "howToClaim": "Fill out the Device Request Form at citytech.cuny.edu/loaner. Questions go to StudentHelpDesk@citytech.cuny.edu or 718-260-4900.",
     "sourceUrl": "https://www.citytech.cuny.edu/device-loan",
