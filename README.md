@@ -29,10 +29,11 @@ Perks live in `src/data/perks.ts`. Each entry has 8 required fields:
 | `sourceUrl` | The official page. Must start with `https://`. |
 | `lastVerified` | `YYYY-MM-DD`, the day you opened the page. |
 
-And 2 optional fields:
+And 3 optional fields:
 
 - `eligibility`: every condition the page states (full-time only, NYC residents, limited spots). Leave it out if the page states none. Do not leave it as an empty string.
 - `expires`: `YYYY-MM-DD`, only when the page states an end date.
+- `openToAll`: `true` for city or museum offers that CUNY does not provide. The card and page show an "Open to all NYC" tag.
 
 Example:
 
@@ -62,7 +63,7 @@ Rules:
 Both are in `src/lib/config.ts` and start as placeholder strings.
 
 - `FORM_URL`: the Google Form for suggestions. While it is still the placeholder, every "Suggest a perk" button is hidden. Set it to an `https://` URL when the form exists.
-- `PORTFOLIO_URL`: the owner's portfolio link for the footer. While it is the placeholder, `npm run validate` fails, and so does `npm run build`, on purpose. Set a real `https://` URL before deploying.
+- `PORTFOLIO_URL`: the portfolio link in the footer. It must be a real `https://` URL, or `npm run validate` and `npm run build` fail on purpose.
 
 ## What `npm run validate` checks
 

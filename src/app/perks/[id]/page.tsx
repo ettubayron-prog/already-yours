@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { collegeNames } from "@/components/PerkCard";
+import { collegeNames, OpenTag } from "@/components/PerkCard";
 import SuggestButton from "@/components/SuggestButton";
 import { PERKS } from "@/data/perks";
 
@@ -31,6 +31,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       <header>
         <p className="text-sm font-semibold text-blue-700">{perk.category}</p>
         <h1 className="text-2xl font-bold">{perk.name}</h1>
+        {perk.openToAll && <OpenTag />}
       </header>
       <p>{perk.summary}</p>
       {perk.eligibility && (
@@ -49,10 +50,12 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
         <h2 className="font-bold">How to claim</h2>
         <p>{perk.howToClaim}</p>
       </section>
-      <section>
-        <h2 className="font-bold">Colleges</h2>
-        <p>{collegeNames(perk)}</p>
-      </section>
+      {!perk.openToAll && (
+        <section>
+          <h2 className="font-bold">Colleges</h2>
+          <p>{collegeNames(perk)}</p>
+        </section>
+      )}
       <p>
         <a href={perk.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-blue-700 underline">
           Source

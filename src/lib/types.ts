@@ -19,6 +19,7 @@ export type Perk = {
   name: string;
   category: Category;
   colleges: "all" | CollegeId[];
+  openToAll?: boolean; // city or museum offer, not provided by CUNY
   eligibility?: string; // conditions stated by the source (full-time only, NYC residents, ...)
   expires?: string; // YYYY-MM-DD, only when the source states an end date
   summary: string;
