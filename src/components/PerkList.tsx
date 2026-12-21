@@ -16,7 +16,9 @@ export default function PerkList() {
   const [text, setText] = useState("");
   const [category, setCategory] = useState<Category | "">("");
   const [college, setCollege] = useState<CollegeId | "">("");
-  const results = filterPerks(SORTED, { text, category, college });
+  const matches = filterPerks(SORTED, { text, category, college });
+  const results = matches.filter((p) => !p.closed);
+  const closed = matches.filter((p) => p.closed);
 
   return (
     <section className="space-y-3">
@@ -50,7 +52,7 @@ export default function PerkList() {
       <p aria-live="polite" className="font-semibold">
         {results.length} {results.length === 1 ? "perk" : "perks"}
       </p>
-      {results.length === 0 ? (
+      {matches.length === 0 ? (
         <div className="space-y-3">
           <p>No perks match. Try a different word or filter.</p>
           <SuggestButton />
@@ -61,6 +63,16 @@ export default function PerkList() {
             <PerkCard key={p.id} perk={p} />
           ))}
         </ul>
+      )}
+      {closed.length > 0 && (
+        <details>
+          <summary className="min-h-11 cursor-pointer content-center font-semibold">Coming back soon ({closed.length})</summary>
+          <ul className="space-y-2">
+            {closed.map((p) => (
+              <PerkCard key={p.id} perk={p} />
+            ))}
+          </ul>
+        </details>
       )}
     </section>
   );

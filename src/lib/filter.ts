@@ -17,8 +17,10 @@ export function filterPerks(
   );
 }
 
-// Category order from CATEGORIES, then alphabetical by name.
+export const openToAllCuny = (p: Perk): boolean => p.colleges === "all" || !!p.anyCuny;
+
+// Perks any CUNY student can get first, then category order from CATEGORIES, then name.
 export const sortPerks = (perks: Perk[]): Perk[] =>
-  [...perks].sort((a, b) => CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category) || a.name.localeCompare(b.name, "en"));
+  [...perks].sort((a, b) => Number(openToAllCuny(b)) - Number(openToAllCuny(a)) || CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category) || a.name.localeCompare(b.name, "en"));
 
 export const lastChecked = (perks: Perk[]): string => perks.map((p) => p.lastVerified).sort().at(-1) ?? "";

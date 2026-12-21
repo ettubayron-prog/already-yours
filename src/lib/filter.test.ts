@@ -54,8 +54,10 @@ describe("BMCC selected (real data)", () => {
 });
 
 describe("sortPerks and lastChecked", () => {
-  it("sorts by category order, then name", () =>
-    expect(sortPerks([bm, ba, all]).map((p) => p.id)).toEqual(["adobe", "gym", "metro"]));
+  it("puts perks open to all CUNY students before college-specific ones", () => {
+    const pantry: Perk = { ...ba, id: "pantry", name: "Pantry", category: "Other", anyCuny: true };
+    expect(sortPerks([bm, ba, pantry, all]).map((p) => p.id)).toEqual(["adobe", "pantry", "gym", "metro"]);
+  });
   it("returns the most recent verified date", () =>
     expect(lastChecked([all, { ...bm, lastVerified: "2027-01-02" }])).toBe("2027-01-02"));
 });

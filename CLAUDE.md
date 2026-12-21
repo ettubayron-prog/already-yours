@@ -6,3 +6,5 @@
 - Do not call a discount or pay-what-you-wish offer "free". Set `cost`.
 - A renamed perk id needs redirects for `/perks/` and `/go/` in `vercel.json` (static export ignores Next redirects).
 - Check for a university-wide license before listing software as one college's perk.
+- Closed or reopening programs get `closed: true` and are not counted in "N perks".
+- Money you apply for is `cost: "grant"`, a paid internship is `"paid"`. Neither is "Free".

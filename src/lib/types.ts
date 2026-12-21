@@ -22,7 +22,8 @@ export type Perk = {
   colleges: "all" | CollegeId[];
   anyCuny?: boolean; // based at one campus but open to any CUNY student
   replaces?: string; // id of a general perk hidden when this college is selected
-  cost: "free" | "discount";
+  cost: "free" | "discount" | "paid" | "grant";
+  closed?: boolean; // closed or reopening later: listed under "Coming back soon"
   openToAll?: boolean; // city or museum offer, not provided by CUNY
   blurb: string; // card text, 6 words max
   tag?: string; // the one short condition shown on the card

@@ -174,10 +174,34 @@ export const PERKS: Perk[] = [
     "howToClaim": [
       "Walk into the City TECH Center, NAC Cohen Library, 1st floor",
       "Use an open terminal in the lobby, no reservation",
-      "Group room: email bloomberg@ccny.cuny.edu"
+      "Group room: email bloomberg@ccny.cuny.edu",
+      "Earn Bloomberg Market Concepts (BMC) on these terminals"
     ],
     "sourceUrl": "https://www.ccny.cuny.edu/colinpowellschool/bloomberg-lab",
-    "lastVerified": "2026-12-19"
+    "lastVerified": "2026-12-20"
+  },
+  {
+    "id": "lehman-bloomberg-lab",
+    "name": "Lehman Bloomberg Lab",
+    "category": "Research & academic",
+    "colleges": [
+      "lehman"
+    ],
+    "cost": "free",
+    "blurb": "Free Bloomberg certifications",
+    "tag": "Lehman only",
+    "eligibility": [
+      "Lehman students, faculty and staff",
+      "Finance and Business School students have priority when busy"
+    ],
+    "summary": "Bloomberg terminals plus Bloomberg Market Concepts and other certifications, free.",
+    "howToClaim": [
+      "Go to room 226A, Leonard Lief Library, during open lab hours",
+      "Create a Bloomberg account",
+      "On a terminal, run BCER and sign up for BMC with your Lehman email"
+    ],
+    "sourceUrl": "https://www.lehman.cuny.edu/academics/business/bloomberg-lab/",
+    "lastVerified": "2026-12-20"
   },
   {
     "id": "fair-fares-half-price-transit",
@@ -974,7 +998,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "lehman"
     ],
-    "cost": "free",
+    "cost": "grant",
     "blurb": "Up to $1,250 for emergencies",
     "tag": "Lehman only",
     "eligibility": [
@@ -1000,7 +1024,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "york"
     ],
-    "cost": "free",
+    "cost": "grant",
     "blurb": "Up to $1,500 cash grant",
     "tag": "York only",
     "eligibility": [
@@ -1024,7 +1048,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "queens"
     ],
-    "cost": "free",
+    "cost": "grant",
     "blurb": "Emergency bills paid, no repayment",
     "tag": "Queens College only",
     "eligibility": [
@@ -1050,7 +1074,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "medgar-evers"
     ],
-    "cost": "free",
+    "cost": "grant",
     "blurb": "Up to $3,000 emergency grant",
     "tag": "Medgar Evers only",
     "eligibility": [
@@ -1076,7 +1100,7 @@ export const PERKS: Perk[] = [
     "colleges": [
       "law"
     ],
-    "cost": "free",
+    "cost": "grant",
     "blurb": "Up to $3,000, no repayment",
     "tag": "CUNY Law only",
     "eligibility": [
@@ -1098,7 +1122,7 @@ export const PERKS: Perk[] = [
     "name": "CUNY Reconnect",
     "category": "Money & careers",
     "colleges": "all",
-    "cost": "free",
+    "cost": "grant",
     "blurb": "Money to finish your degree",
     "tag": "Returning adults",
     "eligibility": [
@@ -1123,7 +1147,8 @@ export const PERKS: Perk[] = [
     "name": "CUNY Career Launch",
     "category": "Money & careers",
     "colleges": "all",
-    "cost": "free",
+    "cost": "paid",
+    "closed": true,
     "blurb": "$20/hour paid summer internship",
     "tag": "Reopens spring 2027",
     "eligibility": [
@@ -1144,7 +1169,8 @@ export const PERKS: Perk[] = [
     "name": "CUNY Spring Forward",
     "category": "Money & careers",
     "colleges": "all",
-    "cost": "free",
+    "cost": "paid",
+    "closed": true,
     "blurb": "$20/hour paid spring internship",
     "tag": "Closed for now",
     "eligibility": [

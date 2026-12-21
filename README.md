@@ -24,15 +24,16 @@ Perks live in `src/data/perks.ts`. Each entry has 10 required fields:
 | `name` | Short name. |
 | `category` | One of the categories in `src/lib/types.ts`. |
 | `colleges` | `"all"` or a list of college ids from `src/data/colleges.ts`. |
-| `cost` | `"free"` or `"discount"`. Pay-what-you-wish counts as a discount. |
+| `cost` | `"free"`, `"discount"`, `"paid"` (paid internship) or `"grant"` (money you apply for). Pay-what-you-wish counts as a discount. |
 | `blurb` | Card text, 6 words max. |
 | `summary` | What the student gets, one line. |
 | `howToClaim` | List of short steps, taken from the official page. |
 | `sourceUrl` | The official page. Must start with `https://`. |
 | `lastVerified` | `YYYY-MM-DD`, the day you opened the page. |
 
-And 6 optional fields:
+And 7 optional fields:
 
+- `closed`: `true` while a program is closed or reopening; it moves to "Coming back soon".
 - `anyCuny`: `true` when a campus perk is open to any CUNY student, so the college filter keeps it.
 - `replaces`: id of a general perk to hide when this college is selected (campus counseling).
 - `tag`: the one short condition shown on the card ("BMCC only", "Full-time only").

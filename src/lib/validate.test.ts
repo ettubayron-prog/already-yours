@@ -57,6 +57,9 @@ describe("validatePerks", () => {
   });
   it("accepts a perk with eligibility and a future expires", () =>
     expect(v([ok({ eligibility: ["Full-time only."], expires: "2027-01-01" })])).toEqual([]));
+  it("accepts paid and grant costs", () =>
+    expect(v([ok({ cost: "paid" }), ok({ id: "b", cost: "grant" })])).toEqual([]));
+  it("rejects an unknown cost", () => expect(v([bad({ cost: "cheap" })])[0]).toContain("cost"));
   it("rejects empty-string eligibility", () => {
     const e = v([ok({ eligibility: [""] })]);
     expect(e[0]).toContain("adobe-cc");
