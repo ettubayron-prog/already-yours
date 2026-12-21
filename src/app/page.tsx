@@ -11,7 +11,7 @@ export default function Home() {
     <main className="mx-auto w-full max-w-2xl space-y-4 px-4 py-6">
       <header className="space-y-1">
         <Headline />
-        <p className="text-gray-700">Your CUNY ID already pays for these.</p>
+        <p className="text-gray-700">Your CUNY ID unlocks a lot of these. Check what you&apos;re missing.</p>
         <p className="text-sm text-gray-700">Updated {shortDate(lastChecked(PERKS))}</p>
       </header>
       <PerkList>

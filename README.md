@@ -1,5 +1,7 @@
 # CUNY Perks
 
+[![CI](https://github.com/ettubayron-prog/cuny-perks/actions/workflows/ci.yml/badge.svg)](https://github.com/ettubayron-prog/cuny-perks/actions/workflows/ci.yml)
+
 A mobile-first site that lists the free perks CUNY students can get (software, transit, museums, health, food, money help and more), with search and filters, so students do not have to dig through dozens of college pages.
 
 Accuracy rule: a perk is listed only if an official page confirms it. Every entry links to that page and shows the day it was last checked. If no official page confirms a perk, it stays off the site.
