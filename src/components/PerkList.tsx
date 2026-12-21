@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { track } from "@vercel/analytics";
+import { useEffect, useState } from "react";
 import { COLLEGES } from "@/data/colleges";
 import { PERKS } from "@/data/perks";
 import { filterPerks, sortPerks } from "@/lib/filter";
@@ -8,7 +9,7 @@ import { CATEGORIES, type Category } from "@/lib/types";
 import { STYLE } from "./categories";
 import PerkCard from "./PerkCard";
 import { useCollege } from "./usePersonal";
-import { write } from "@/lib/personal";
+import { cleanQuery, write } from "@/lib/personal";
 import SuggestButton from "./SuggestButton";
 
 const SORTED = sortPerks(PERKS);
@@ -20,6 +21,13 @@ export default function PerkList() {
   const choice = useCollege();
   const college = choice === "all" ? "" : choice;
   const matches = filterPerks(SORTED, { text, category, college });
+  const query = matches.length === 0 ? cleanQuery(text) : "";
+  // Wait for typing to stop, so one search is one event.
+  useEffect(() => {
+    if (!query) return;
+    const timer = setTimeout(() => track("search_no_results", { query }), 1000);
+    return () => clearTimeout(timer);
+  }, [query]);
   const results = matches.filter((p) => !p.closed);
   const closed = matches.filter((p) => p.closed);
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { STYLE } from "@/components/categories";
 import ClaimedCheckbox from "@/components/ClaimedCheckbox";
+import GetIt from "@/components/GetIt";
 import MoreLikeThis from "@/components/MoreLikeThis";
 import ShareButton from "@/components/ShareButton";
 import SuggestButton from "@/components/SuggestButton";
@@ -45,11 +46,8 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
         <p className="text-4xl font-extrabold text-blue-800">{perk.value}</p>
         <p>{perk.summary}</p>
       </header>
-      {/* Plain <a>: a full load makes /go count as its own page view. */}
-      <a href={`/go/${perk.id}`} className="flex min-h-14 items-center justify-center rounded-xl bg-blue-700 text-lg font-bold text-white">
-        Get it
-      </a>
-      <ShareButton text={shareText(perk)} url={`${SITE_URL}/perks/${perk.id}`} />
+      <GetIt id={perk.id} />
+      <ShareButton perk={perk.id} text={shareText(perk)} url={`${SITE_URL}/perks/${perk.id}`} />
       <ClaimedCheckbox id={perk.id} name={perk.name} />
       {perk.eligibility && <Bullets title="Who can get it" items={perk.eligibility} />}
       <Bullets title="How to claim" items={perk.howToClaim} />

@@ -1,11 +1,13 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { useState } from "react";
 
-export default function ShareButton({ text, url }: { text: string; url: string }) {
+export default function ShareButton({ perk, text, url }: { perk: string; text: string; url: string }) {
   const [toast, setToast] = useState("");
 
   async function share() {
+    track("share_click", { perk });
     // Phones get the share sheet; desktops copy the link.
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
       await navigator.share({ text: `${text}:`, url }).catch(() => {}); // closing the sheet rejects
