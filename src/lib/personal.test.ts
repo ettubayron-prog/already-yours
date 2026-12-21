@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { collegeLabel, parseClaimed, parseCollege, progress, read, toggleClaimed, write } from "./personal";
+import { collegeLabel, moreLikeThis, parseClaimed, parseCollege, progress, read, shareText, toggleClaimed, write } from "./personal";
 import type { Perk } from "./types";
 
 const p = (id: string, o: Partial<Perk> = {}): Perk => ({
@@ -30,6 +30,19 @@ describe("college memory", () => {
     expect(parseCollege("all")).toBe("all");
     expect(collegeLabel("bmcc")).toBe("BMCC");
     expect(collegeLabel("all")).toBe("CUNY");
+  });
+});
+
+describe("sharing", () => {
+  it("says who can get it", () => {
+    expect(shareText(p("Microsoft 365"))).toBe("You can get Microsoft 365 free as a CUNY student");
+    expect(shareText(p("Pantry", { colleges: ["lehman"] }))).toBe("You can get Pantry free as a Lehman student");
+    expect(shareText(p("Fair Fares", { cost: "discount", value: "Half price" }))).toBe("Fair Fares (Half price) for CUNY students");
+  });
+  it("suggests only same-category perks the visitor can get", () => {
+    const ids = (c: "" | "bmcc") => moreLikeThis([...perks, p("e")], p("a"), c).map((x) => x.id);
+    expect(ids("")).toEqual(["e"]);
+    expect(ids("bmcc")).toEqual(["e", "b"]);
   });
 });
 

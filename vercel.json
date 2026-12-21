@@ -1,6 +1,34 @@
 {
   "redirects": [
-    { "source": "/perks/microsoft-365-bmcc", "destination": "/perks/microsoft-365", "permanent": true },
-    { "source": "/go/microsoft-365-bmcc", "destination": "/go/microsoft-365", "permanent": true }
+    {
+      "source": "/perks/microsoft-365-bmcc",
+      "destination": "/perks/microsoft-365",
+      "permanent": true
+    },
+    {
+      "source": "/go/microsoft-365-bmcc",
+      "destination": "/go/microsoft-365",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/:path*/opengraph-image",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/png"
+        }
+      ]
+    },
+    {
+      "source": "/:path*/twitter-image",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/png"
+        }
+      ]
+    }
   ]
 }

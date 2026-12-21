@@ -3,9 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { STYLE } from "@/components/categories";
 import ClaimedCheckbox from "@/components/ClaimedCheckbox";
+import MoreLikeThis from "@/components/MoreLikeThis";
+import ShareButton from "@/components/ShareButton";
 import SuggestButton from "@/components/SuggestButton";
 import { PERKS } from "@/data/perks";
+import { SITE_URL } from "@/lib/config";
 import { shortDate } from "@/lib/filter";
+import { shareText } from "@/lib/personal";
 
 // Pattern from node_modules/next/dist/docs/app/api-reference/file-conventions/dynamic-routes.md (params is a Promise)
 // and .../route-segment-config/dynamicParams.md (false => 404 for ids not in generateStaticParams).
@@ -19,7 +23,7 @@ const find = (id: string) => PERKS.find((p) => p.id === id);
 
 export async function generateMetadata({ params }: PageProps<"/perks/[id]">): Promise<Metadata> {
   const perk = find((await params).id);
-  return { title: perk ? `${perk.name} | CUNY Perks` : "CUNY Perks" };
+  return perk ? { title: `${perk.name} | CUNY Perks`, description: perk.summary } : { title: "CUNY Perks" };
 }
 
 export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
@@ -45,6 +49,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       <a href={`/go/${perk.id}`} className="flex min-h-14 items-center justify-center rounded-xl bg-blue-700 text-lg font-bold text-white">
         Get it
       </a>
+      <ShareButton text={shareText(perk)} url={`${SITE_URL}/perks/${perk.id}`} />
       <ClaimedCheckbox id={perk.id} name={perk.name} />
       {perk.eligibility && <Bullets title="Who can get it" items={perk.eligibility} />}
       <Bullets title="How to claim" items={perk.howToClaim} />
@@ -56,6 +61,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
         <SuggestButton />
         <SuggestButton label="Report a problem" />
       </p>
+      <MoreLikeThis id={perk.id} />
     </main>
   );
 }

@@ -1,5 +1,5 @@
 import { COLLEGES, type CollegeId } from "../data/colleges";
-import { filterPerks } from "./filter";
+import { filterPerks, openToAllCuny, sortPerks } from "./filter";
 import type { Perk } from "./types";
 
 // Saved only in this browser. The in-memory copy keeps the site working when storage is blocked.
@@ -42,12 +42,24 @@ export const toggleClaimed = (raw: string, id: string): string => {
 
 // The open perks a student of this college can get.
 export const available = (perks: Perk[], college: Choice): Perk[] =>
-  filterPerks(perks, { text: "", category: "", college: college === "all" ? "" : college }).filter((p) => !p.closed);
+  filterPerks(sortPerks(perks), { text: "", category: "", college: college === "all" ? "" : college }).filter((p) => !p.closed);
 
 export function progress(perks: Perk[], college: Choice, claimed: string[]) {
   const mine = available(perks, college);
   return { done: mine.filter((p) => claimed.includes(p.id)).length, total: mine.length };
 }
+
+export function shareText(p: Perk): string {
+  const school = collegeLabel(p.colleges === "all" || p.anyCuny ? "all" : p.colleges[0]);
+  if (p.cost === "free" && !p.closed) return `You can get ${p.name} free as a ${school} student`;
+  return `${p.name} (${p.value}) for ${school} students`;
+}
+
+// Same category, only perks this visitor can get.
+export const moreLikeThis = (perks: Perk[], perk: Perk, college: Choice): Perk[] =>
+  available(perks, college)
+    .filter((p) => p.id !== perk.id && p.category === perk.category && (college === "all" || college === "" ? openToAllCuny(p) : true))
+    .slice(0, 3);
 
 export const collegeLabel = (college: Choice): string =>
   COLLEGES.find((c) => c.id === college)?.short ?? "CUNY";

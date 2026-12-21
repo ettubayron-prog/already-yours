@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import Footer from "@/components/Footer";
+import { SITE_URL } from "@/lib/config";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cuny-perks.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: "CUNY Perks",
   description: "Perks and discounts for CUNY students. Verified, updated monthly.",
   appleWebApp: { title: "CUNY Perks" },
