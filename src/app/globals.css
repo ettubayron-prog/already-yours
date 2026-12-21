@@ -59,3 +59,23 @@ input:checked + .check path {
     opacity: 0;
   }
 }
+
+/* Clearing the search: the typed text fades and blurs, not the box. */
+.blur-away {
+  animation: blur-away 250ms ease-out forwards;
+}
+
+@keyframes blur-away {
+  from {
+    color: #111827;
+    text-shadow: 0 0 0 #111827;
+  }
+  50% {
+    color: transparent;
+    text-shadow: 0 0 5px #111827;
+  }
+  to {
+    color: transparent;
+    text-shadow: 0 0 10px transparent;
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { track } from "@vercel/analytics";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { COLLEGES } from "@/data/colleges";
 import { PERKS } from "@/data/perks";
 import { filterPerks, sortPerks } from "@/lib/filter";
@@ -19,6 +19,17 @@ const control = "min-h-11 w-full rounded-lg border-2 border-gray-500 bg-white px
 export default function PerkList({ children }: { children?: React.ReactNode }) {
   const [text, setText] = useState("");
   const [category, setCategory] = useState<Category | "">("");
+  const [clearing, setClearing] = useState(false);
+  const search = useRef<HTMLInputElement>(null);
+  function done() {
+    setText("");
+    setClearing(false);
+  }
+  function clear() {
+    search.current?.focus();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) done();
+    else setClearing(true);
+  }
   const choice = useCollege();
   const college = choice === "all" ? "" : choice;
   const matches = filterPerks(SORTED, { text, category, college });
@@ -34,14 +45,26 @@ export default function PerkList({ children }: { children?: React.ReactNode }) {
 
   return (
     <section className="space-y-3">
-      <input
-        type="search"
-        aria-label="Search perks"
-        placeholder="Search perks"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        className={control}
-      />
+      <div className="relative">
+        <input
+          ref={search}
+          type="search"
+          aria-label="Search perks"
+          placeholder="Search perks"
+          value={text}
+          onChange={(e) => {
+            setClearing(false);
+            setText(e.target.value);
+          }}
+          onAnimationEnd={done}
+          className={`${control} pr-12 [&::-webkit-search-cancel-button]:appearance-none ${clearing ? "blur-away" : ""}`}
+        />
+        {text && (
+          <button type="button" aria-label="Clear search" onClick={clear} className="absolute inset-y-0 right-0 w-11 text-2xl text-gray-700">
+            ×
+          </button>
+        )}
+      </div>
       {!text.trim() && children}
       <div role="group" aria-label="Category" className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {(["", ...CATEGORIES] as const).map((c) => (
