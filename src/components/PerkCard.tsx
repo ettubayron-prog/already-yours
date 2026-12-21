@@ -22,7 +22,16 @@ export default function PerkCard({ perk, big, claimable }: { perk: Perk; big?: b
         </span>
         <span className="min-w-0 flex-1">
           <span className="sr-only">{perk.category}: </span>
-          <span className={`block font-extrabold leading-tight ${big ? "text-3xl" : "text-xl"}`}>{perk.value}</span>
+          <span className={`block font-extrabold leading-tight ${big ? "text-3xl" : "text-xl"}`}>
+            {big && perk.price && (
+              <>
+                <span className="sr-only">Normally </span>
+                <s className="mr-2 text-xl font-semibold opacity-80 sm:block">{perk.price}</s>
+                <span className="sr-only">, now </span>
+              </>
+            )}
+            {perk.value}
+          </span>
           <span className="block font-bold leading-tight">{perk.name}</span>
           <span className={`block text-sm ${big ? "" : "text-gray-700"}`}>{perk.blurb}</span>
           {(label !== perk.value || perk.tag) && (

@@ -23,6 +23,10 @@ const bad = (o: object) => ok(o as Partial<Perk>);
 
 describe("validatePerks", () => {
   it("accepts a valid perk", () => expect(v([ok()])).toEqual([]));
+  it("rejects a price with no source", () => {
+    expect(v([ok({ price: "$5" })])[0]).toContain("priceSource");
+    expect(v([ok({ price: "$5", priceSource: "https://example.com" })])).toEqual([]);
+  });
   it("rejects duplicate ids", () => {
     const e = v([ok(), ok({ emoji: "💵" })]);
     expect(e.length).toBe(1);

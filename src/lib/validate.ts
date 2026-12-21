@@ -37,6 +37,8 @@ export function validatePerks(
     if (!p.howToClaim.length || p.howToClaim.some(blank)) e("howToClaim is empty");
     if (p.eligibility && (!p.eligibility.length || p.eligibility.some(blank))) e("eligibility is empty (omit it instead)");
     if (!p.sourceUrl?.startsWith("https://")) e("sourceUrl must start with https://");
+    if (p.priceSource !== undefined && !p.priceSource.startsWith("https://")) e("priceSource must start with https://");
+    if (p.price !== undefined && !p.priceSource) e("price needs a priceSource");
     if (!isDate(p.lastVerified)) e(`lastVerified "${p.lastVerified}" is not a valid YYYY-MM-DD date`);
     if (p.expires !== undefined) {
       if (!isDate(p.expires)) e(`expires "${p.expires}" is not a valid YYYY-MM-DD date`);

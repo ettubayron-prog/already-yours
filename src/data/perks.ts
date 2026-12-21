@@ -46,6 +46,8 @@ export const PERKS: Perk[] = [
   },
   {
     "id": "microsoft-365",
+    "priceSource": "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products",
+    "price": "$99.99/yr",
     "name": "Microsoft 365",
     "category": "Software",
     "colleges": "all",
@@ -114,6 +116,8 @@ export const PERKS: Perk[] = [
   },
   {
     "id": "nyt-digital-pass",
+    "priceSource": "https://guides.cuny.edu/NYTimesDigitalToolkit",
+    "price": "$17/mo",
     "name": "New York Times",
     "category": "Research & academic",
     "colleges": "all",
@@ -426,6 +430,8 @@ export const PERKS: Perk[] = [
   },
   {
     "id": "intrepid-free-cuny",
+    "priceSource": "https://intrepidmuseum.org/plan-your-visit/visitor-information/tickets",
+    "price": "$38",
     "name": "Intrepid Museum",
     "category": "Museums & culture",
     "colleges": "all",

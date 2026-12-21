@@ -26,6 +26,8 @@ export type Perk = {
   cost: "free" | "discount" | "paid" | "grant";
   closed?: boolean; // closed or reopening later: listed under "Coming back soon"
   value: string; // shown large on the card, taken from the verified description
+  price?: string; // normal public price, shown struck through on featured cards
+  priceSource?: string; // https page that states price or valueUsd
   emoji: string; // unique per perk
   keywords?: string; // comma-separated words students search for
   featured?: boolean; // big card at the top of the home page
