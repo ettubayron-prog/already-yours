@@ -46,6 +46,7 @@ export const PERKS: Perk[] = [
   },
   {
     "id": "microsoft-365",
+    "valueUsd": 99.99,
     "priceSource": "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products",
     "price": "$99.99/yr",
     "name": "Microsoft 365",
@@ -116,6 +117,7 @@ export const PERKS: Perk[] = [
   },
   {
     "id": "nyt-digital-pass",
+    "valueUsd": 17,
     "priceSource": "https://guides.cuny.edu/NYTimesDigitalToolkit",
     "price": "$17/mo",
     "name": "New York Times",
@@ -336,6 +338,8 @@ export const PERKS: Perk[] = [
   },
   {
     "id": "whitney-free-25-and-under",
+    "priceSource": "https://whitney.org/visit",
+    "valueUsd": 24,
     "limited": true,
     "name": "Whitney: 25 and under",
     "category": "Museums & culture",
@@ -430,6 +434,7 @@ export const PERKS: Perk[] = [
   },
   {
     "id": "intrepid-free-cuny",
+    "valueUsd": 38,
     "priceSource": "https://intrepidmuseum.org/plan-your-visit/visitor-information/tickets",
     "price": "$38",
     "name": "Intrepid Museum",

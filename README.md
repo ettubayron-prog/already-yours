@@ -36,6 +36,7 @@ Perks live in `src/data/perks.ts`. Each entry has 12 required fields:
 And 7 optional fields:
 
 - `price` and `priceSource`: the normal public price, struck through on featured cards, and the page that states it.
+- `valueUsd`: dollar figure exactly as the source states it (needs `priceSource`); feeds "You've unlocked about $X".
 - `limited`: `true` when only some students qualify (age, income, returning adults); it sorts after the rest.
 - `keywords`: comma-separated words a student might type ("metrocard, omny").
 - `featured` / `startHere`: top of the home page; only for perks open to every student.

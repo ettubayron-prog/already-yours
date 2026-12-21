@@ -11,3 +11,51 @@ body {
   outline: 3px solid #1d4ed8;
   outline-offset: 2px;
 }
+
+/* The check draws itself; with reduced motion it just appears. */
+.check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+input:checked + .check path {
+  stroke-dashoffset: 0;
+}
+
+.confetti {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .check path {
+    transition: stroke-dashoffset 250ms ease-out;
+  }
+  .confetti {
+    display: block;
+    position: absolute;
+    inset: 50%;
+    pointer-events: none;
+  }
+  .confetti i {
+    position: absolute;
+    width: 5px;
+    height: 8px;
+    background: #15803d;
+    animation: confetti 380ms ease-out forwards;
+  }
+  .confetti i:nth-child(3n) {
+    background: #1d4ed8;
+  }
+  .confetti i:nth-child(3n + 1) {
+    background: #d97706;
+  }
+}
+
+@keyframes confetti {
+  from {
+    transform: rotate(var(--a)) translateY(0);
+  }
+  to {
+    transform: rotate(var(--a)) translateY(-28px);
+    opacity: 0;
+  }
+}

@@ -49,6 +49,10 @@ export function progress(perks: Perk[], college: Choice, claimed: string[]) {
   return { done: mine.filter((p) => claimed.includes(p.id)).length, total: mine.length };
 }
 
+// Dollar total of claimed perks that have a sourced value.
+export const unlockedUsd = (perks: Perk[], claimed: string[]): number =>
+  Math.round(perks.reduce((sum, p) => sum + (claimed.includes(p.id) ? (p.valueUsd ?? 0) : 0), 0));
+
 // What we send for a search with no results: no digits or emails, 40 characters at most.
 export const cleanQuery = (q: string): string =>
   q.toLowerCase().replace(/\S*@\S*/g, "").replace(/\d+/g, "").replace(/\s+/g, " ").trim().slice(0, 40);

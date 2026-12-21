@@ -28,6 +28,7 @@ export type Perk = {
   value: string; // shown large on the card, taken from the verified description
   price?: string; // normal public price, shown struck through on featured cards
   priceSource?: string; // https page that states price or valueUsd
+  valueUsd?: number; // dollar figure exactly as the source states it; feeds the "unlocked" total
   emoji: string; // unique per perk
   keywords?: string; // comma-separated words students search for
   featured?: boolean; // big card at the top of the home page

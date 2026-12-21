@@ -1,5 +1,6 @@
+import { PERKS } from "../data/perks";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanQuery, collegeLabel, moreLikeThis, parseClaimed, parseCollege, progress, read, shareText, toggleClaimed, write } from "./personal";
+import { cleanQuery, collegeLabel, moreLikeThis, parseClaimed, parseCollege, progress, read, shareText, toggleClaimed, unlockedUsd, write } from "./personal";
 import type { Perk } from "./types";
 
 const p = (id: string, o: Partial<Perk> = {}): Perk => ({
@@ -63,4 +64,10 @@ describe("claimed progress", () => {
     expect(progress(perks, "bmcc", ["a", "c", "d"])).toEqual({ done: 1, total: 2 });
     expect(progress(perks, "all", ["a", "c", "d"])).toEqual({ done: 2, total: 3 });
   });
+});
+
+describe("unlockedUsd (real data)", () => {
+  it("adds only claimed perks that have a value", () =>
+    expect(unlockedUsd(PERKS, ["microsoft-365", "nyt-digital-pass", "adobe-express"])).toBe(117));
+  it("is 0 with nothing claimed", () => expect(unlockedUsd(PERKS, [])).toBe(0));
 });
