@@ -20,6 +20,7 @@ export type Perk = {
   name: string;
   category: Category;
   colleges: "all" | CollegeId[];
+  limited?: boolean; // only some students qualify (age, income, returning adults): sorts after the rest
   anyCuny?: boolean; // based at one campus but open to any CUNY student
   replaces?: string; // id of a general perk hidden when this college is selected
   cost: "free" | "discount" | "paid" | "grant";

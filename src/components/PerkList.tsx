@@ -15,7 +15,8 @@ import SuggestButton from "./SuggestButton";
 const SORTED = sortPerks(PERKS);
 const control = "min-h-11 w-full rounded-lg border-2 border-gray-500 bg-white px-3 text-base";
 
-export default function PerkList() {
+// children: the highlights under the search box, hidden while searching so results stay on screen.
+export default function PerkList({ children }: { children?: React.ReactNode }) {
   const [text, setText] = useState("");
   const [category, setCategory] = useState<Category | "">("");
   const choice = useCollege();
@@ -41,6 +42,7 @@ export default function PerkList() {
         onChange={(e) => setText(e.target.value)}
         className={control}
       />
+      {!text.trim() && children}
       <div role="group" aria-label="Category" className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {(["", ...CATEGORIES] as const).map((c) => (
           <button

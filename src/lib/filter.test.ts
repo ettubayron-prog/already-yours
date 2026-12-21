@@ -58,6 +58,10 @@ describe("sortPerks and lastChecked", () => {
     const pantry: Perk = { ...ba, id: "pantry", name: "Pantry", category: "Other", anyCuny: true };
     expect(sortPerks([bm, ba, pantry, all]).map((p) => p.id)).toEqual(["adobe", "pantry", "gym", "metro"]);
   });
+  it("puts limited perks after the ones anyone can use, still before campus perks", () => {
+    const adults: Perk = { ...all, id: "adults", name: "A first by name", limited: true };
+    expect(sortPerks([bm, adults, all]).map((p) => p.id)).toEqual(["adobe", "adults", "metro"]);
+  });
   it("formats dates as Dec 19 without a timezone shift", () => expect(shortDate("2026-12-19")).toBe("Dec 19"));
   it("returns the most recent verified date", () =>
     expect(lastChecked([all, { ...bm, lastVerified: "2027-01-02" }])).toBe("2027-01-02"));

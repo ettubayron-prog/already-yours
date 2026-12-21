@@ -19,9 +19,10 @@ export function filterPerks(
 
 export const openToAllCuny = (p: Perk): boolean => p.colleges === "all" || !!p.anyCuny;
 
-// Perks any CUNY student can get first, then category order from CATEGORIES, then name.
+// Perks any CUNY student can use first (limited ones after them), then campus perks; then category order and name.
+const rank = (p: Perk) => (!openToAllCuny(p) ? 2 : p.limited ? 1 : 0);
 export const sortPerks = (perks: Perk[]): Perk[] =>
-  [...perks].sort((a, b) => Number(openToAllCuny(b)) - Number(openToAllCuny(a)) || CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category) || a.name.localeCompare(b.name, "en"));
+  [...perks].sort((a, b) => rank(a) - rank(b) || CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category) || a.name.localeCompare(b.name, "en"));
 
 // "2026-12-19" -> "Dec 19"
 export const shortDate = (iso: string): string =>

@@ -54,7 +54,7 @@ export const PERKS: Perk[] = [
     "emoji": "📊",
     "keywords": "office, word, excel, powerpoint",
     "featured": true,
-    "blurb": "Free Word, Excel, PowerPoint",
+    "blurb": "Word, Excel, PowerPoint",
     "eligibility": [
       "Active CUNY students",
       "Confirm participation with your college"
@@ -122,7 +122,7 @@ export const PERKS: Perk[] = [
     "emoji": "📰",
     "keywords": "news, newspaper",
     "featured": true,
-    "blurb": "Free NYT subscription",
+    "blurb": "NYT subscription",
     "eligibility": [
       "Students, faculty and staff with a cuny.edu or cuny.tv email",
       "Lasts 52 weeks, renewable",
@@ -233,6 +233,7 @@ export const PERKS: Perk[] = [
   },
   {
     "id": "fair-fares-half-price-transit",
+    "limited": true,
     "name": "Fair Fares NYC",
     "category": "Transit",
     "colleges": "all",
@@ -331,6 +332,7 @@ export const PERKS: Perk[] = [
   },
   {
     "id": "whitney-free-25-and-under",
+    "limited": true,
     "name": "Whitney: 25 and under",
     "category": "Museums & culture",
     "colleges": "all",
@@ -432,7 +434,7 @@ export const PERKS: Perk[] = [
     "emoji": "🚀",
     "keywords": "date, things to do, weekend",
     "featured": true,
-    "blurb": "Free sea, air, space museum",
+    "blurb": "Sea, air, space museum",
     "eligibility": [
       "CUNY students, faculty and staff",
       "Daily, 10 am–5 pm"
@@ -853,6 +855,7 @@ export const PERKS: Perk[] = [
   },
   {
     "id": "cuny-snap-help",
+    "limited": true,
     "name": "SNAP help",
     "category": "Food",
     "colleges": "all",
@@ -1111,6 +1114,7 @@ export const PERKS: Perk[] = [
   },
   {
     "id": "nyc-free-tax-prep",
+    "limited": true,
     "name": "NYC Free Tax Prep",
     "category": "Money & careers",
     "colleges": "all",
@@ -1277,6 +1281,7 @@ export const PERKS: Perk[] = [
   },
   {
     "id": "cuny-reconnect",
+    "limited": true,
     "name": "CUNY Reconnect",
     "category": "Money & careers",
     "colleges": "all",
@@ -1305,6 +1310,7 @@ export const PERKS: Perk[] = [
   },
   {
     "id": "cuny-career-launch",
+    "limited": true,
     "name": "CUNY Career Launch",
     "category": "Money & careers",
     "colleges": "all",
@@ -1428,6 +1434,7 @@ export const PERKS: Perk[] = [
   },
   {
     "id": "hostos-financial-empowerment-center",
+    "limited": true,
     "name": "Financial counseling",
     "category": "Money & careers",
     "colleges": [

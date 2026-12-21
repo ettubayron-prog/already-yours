@@ -13,9 +13,10 @@ export default function Home() {
         <p className="text-gray-700">Your CUNY ID unlocks a lot of these. Check what you&apos;re missing.</p>
         <p className="text-sm text-gray-700">Updated {shortDate(lastChecked(PERKS))}</p>
       </header>
-      <Highlights />
-      <InstallTip />
-      <PerkList />
+      <PerkList>
+        <Highlights />
+        <InstallTip />
+      </PerkList>
     </main>
   );
 }
