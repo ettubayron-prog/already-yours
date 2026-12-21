@@ -79,6 +79,10 @@ Rules:
 - Claim steps must come from the page. Never guess them.
 - If the page is vague about who is eligible or which colleges, do not add the perk.
 
+## Press screenshots
+
+`.github/workflows/screenshots.yml` takes two screenshots of the live site once a day (or from the Actions tab) and commits them to `public/press/` when they change. Run `git pull` before you push. They show a new version only after `npx vercel --prod`.
+
 ## SUGGEST_FORM_URL and PORTFOLIO_URL
 
 Both are in `src/lib/config.ts`.
