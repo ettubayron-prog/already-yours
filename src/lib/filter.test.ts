@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { PERKS } from "../data/perks";
-import { filterPerks, lastChecked, shortDate, sortPerks } from "./filter";
+import { filterPerks, isNew, lastChecked, shortDate, sortPerks } from "./filter";
 import type { Perk } from "./types";
 
-const base = { howToClaim: ["x"], blurb: "x", cost: "free" as const, value: "Free", emoji: "x", sourceUrl: "https://example.com", lastVerified: "2026-12-18" };
+const base = { howToClaim: ["x"], blurb: "x", cost: "free" as const, value: "Free", emoji: "x", sourceUrl: "https://example.com", lastVerified: "2026-12-18", addedOn: "2026-12-18" };
 const all: Perk = { ...base, id: "adobe", name: "Adobe Creative Cloud", category: "Software", colleges: "all", summary: "Free design apps." };
 const bm: Perk = { ...base, id: "metro", name: "Transit discount", category: "Transit", colleges: ["bmcc"], summary: "Cheaper rides." };
 const ba: Perk = { ...base, id: "gym", name: "Campus gym", category: "Health", colleges: ["baruch"], summary: "Free membership." };
@@ -61,6 +61,12 @@ describe("sortPerks and lastChecked", () => {
   it("puts limited perks after the ones anyone can use, still before campus perks", () => {
     const adults: Perk = { ...all, id: "adults", name: "A first by name", limited: true };
     expect(sortPerks([bm, adults, all]).map((p) => p.id)).toEqual(["adobe", "adults", "metro"]);
+  });
+  it("marks a perk new for 30 days, never the launch batch", () => {
+    const added = { ...all, addedOn: "2026-12-20" };
+    expect(isNew(added, "2027-01-19")).toBe(true);
+    expect(isNew(added, "2027-01-20")).toBe(false);
+    expect(isNew(all, "2026-12-19")).toBe(false);
   });
   it("formats dates as Dec 19 without a timezone shift", () => expect(shortDate("2026-12-19")).toBe("Dec 19"));
   it("returns the most recent verified date", () =>

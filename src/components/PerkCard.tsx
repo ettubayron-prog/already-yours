@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Perk } from "@/lib/types";
 import { STYLE } from "./categories";
 import ClaimedCheckbox from "./ClaimedCheckbox";
+import NewBadge from "./NewBadge";
 
 const COST: Record<Perk["cost"], [label: string, style: string]> = {
   free: ["Free", "bg-green-700 text-white"],
@@ -32,7 +33,10 @@ export default function PerkCard({ perk, big, claimable }: { perk: Perk; big?: b
             )}
             {perk.value}
           </span>
-          <span className="block font-bold leading-tight">{perk.name}</span>
+          <span className="block font-bold leading-tight">
+            {perk.name}
+            <NewBadge perk={perk} />
+          </span>
           <span className={`block text-sm ${big ? "" : "text-gray-700"}`}>{perk.blurb}</span>
           {(label !== perk.value || perk.tag) && (
             <span className="mt-1 flex flex-wrap gap-1 text-xs font-semibold">

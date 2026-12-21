@@ -24,6 +24,13 @@ const rank = (p: Perk) => (!openToAllCuny(p) ? 2 : p.limited ? 1 : 0);
 export const sortPerks = (perks: Perk[]): Perk[] =>
   [...perks].sort((a, b) => rank(a) - rank(b) || CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category) || a.name.localeCompare(b.name, "en"));
 
+// The list launched with everything added on this day, so none of that counts as new.
+const LAUNCH = "2026-12-18";
+export const isNew = (p: Perk, today: string): boolean => {
+  const days = (Date.parse(today) - Date.parse(p.addedOn)) / 86_400_000;
+  return p.addedOn > LAUNCH && days >= 0 && days <= 30;
+};
+
 // "2026-12-19" -> "Dec 19"
 export const shortDate = (iso: string): string =>
   new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });

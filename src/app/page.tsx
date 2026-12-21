@@ -1,5 +1,6 @@
 import Headline from "@/components/Headline";
 import Highlights from "@/components/Highlights";
+import NewThisMonth from "@/components/NewThisMonth";
 import InstallTip from "@/components/InstallTip";
 import PerkList from "@/components/PerkList";
 import { PERKS } from "@/data/perks";
@@ -15,6 +16,7 @@ export default function Home() {
       </header>
       <PerkList>
         <Highlights />
+        <NewThisMonth />
         <InstallTip />
       </PerkList>
     </main>

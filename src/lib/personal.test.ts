@@ -5,7 +5,7 @@ import type { Perk } from "./types";
 
 const p = (id: string, o: Partial<Perk> = {}): Perk => ({
   id, name: id, category: "Other", colleges: "all", cost: "free", value: "Free", emoji: id, blurb: "x", summary: "x",
-  howToClaim: ["x"], sourceUrl: "https://example.com", lastVerified: "2026-12-20", ...o,
+  howToClaim: ["x"], sourceUrl: "https://example.com", lastVerified: "2026-12-20", addedOn: "2026-12-18", ...o,
 });
 const perks = [p("a"), p("b", { colleges: ["bmcc"] }), p("c", { colleges: ["york"] }), p("d", { closed: true })];
 

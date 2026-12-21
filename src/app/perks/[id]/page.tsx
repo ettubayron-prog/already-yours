@@ -48,6 +48,14 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       </header>
       <GetIt id={perk.id} />
       <ShareButton perk={perk.id} text={shareText(perk)} url={`${SITE_URL}/perks/${perk.id}`} />
+      {perk.remind && (
+        <div className="space-y-1">
+          <a href={`/remind/${perk.id}.ics`} download className="flex min-h-14 w-full items-center justify-center rounded-xl border-2 border-blue-700 text-lg font-bold text-blue-700">
+            Remind me
+          </a>
+          <p className="text-sm text-gray-700">Adds a calendar note on {shortDate(perk.remind)}, {perk.remind.slice(0, 4)} to check if applications opened.</p>
+        </div>
+      )}
       <ClaimedCheckbox id={perk.id} name={perk.name} />
       {perk.eligibility && <Bullets title="Who can get it" items={perk.eligibility} />}
       <Bullets title="How to claim" items={perk.howToClaim} />

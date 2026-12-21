@@ -16,7 +16,7 @@ npm test        # unit tests
 
 ## Add a perk
 
-Perks live in `src/data/perks.ts`. Each entry has 12 required fields:
+Perks live in `src/data/perks.ts`. Each entry has 13 required fields:
 
 | Field | Notes |
 | --- | --- |
@@ -31,13 +31,15 @@ Perks live in `src/data/perks.ts`. Each entry has 12 required fields:
 | `summary` | What the student gets, one line. |
 | `howToClaim` | List of short steps, taken from the official page. |
 | `sourceUrl` | The official page. Must start with `https://`. |
+| `addedOn` | `YYYY-MM-DD`, the day the perk entered the list. Drives the "New" badge for 30 days. |
 | `lastVerified` | `YYYY-MM-DD`, the day you opened the page. |
 
-And 7 optional fields:
+And these optional fields:
 
 - `price` and `priceSource`: the normal public price, struck through on featured cards, and the page that states it.
 - `valueUsd`: dollar figure exactly as the source states it (needs `priceSource`); feeds "You've unlocked about $X".
 - `limited`: `true` when only some students qualify (age, income, returning adults); it sorts after the rest.
+- `remind`: `YYYY-MM-DD` to check back, only when the page names a month or season. Adds a "Remind me" button.
 - `keywords`: comma-separated words a student might type ("metrocard, omny").
 - `featured` / `startHere`: top of the home page; only for perks open to every student.
 - `closed`: `true` while a program is closed or reopening; it moves to "Coming back soon".
@@ -66,6 +68,7 @@ Example:
   summary: "Free entry to the museum for BMCC students.",
   howToClaim: ["Show your BMCC ID at the front desk"],
   sourceUrl: "https://example.org/students",
+  addedOn: "2026-12-18",
   lastVerified: "2026-12-18",
 }
 ```

@@ -41,5 +41,7 @@ export type Perk = {
   summary: string; // one line
   howToClaim: string[];
   sourceUrl: string; // https only
+  addedOn: string; // YYYY-MM-DD, the day the perk entered this list
+  remind?: string; // YYYY-MM-DD to check back, from a month or season the source names
   lastVerified: string; // YYYY-MM-DD, the day the source page was opened
 };

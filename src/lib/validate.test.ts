@@ -16,6 +16,7 @@ const ok = (o: Partial<Perk> = {}): Perk => ({
   howToClaim: ["Sign in."],
   sourceUrl: "https://www.cuny.edu/",
   lastVerified: "2026-12-01",
+  addedOn: "2026-12-01",
   ...o,
 });
 const v = (perks: Perk[], url = "https://example.com") => validatePerks(perks, url, TODAY);
