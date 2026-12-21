@@ -4,9 +4,11 @@ import { useState } from "react";
 import { COLLEGES } from "@/data/colleges";
 import { PERKS } from "@/data/perks";
 import { filterPerks, sortPerks } from "@/lib/filter";
-import { CATEGORIES, type Category, type CollegeId } from "@/lib/types";
+import { CATEGORIES, type Category } from "@/lib/types";
 import { STYLE } from "./categories";
 import PerkCard from "./PerkCard";
+import { useCollege } from "./usePersonal";
+import { write } from "@/lib/personal";
 import SuggestButton from "./SuggestButton";
 
 const SORTED = sortPerks(PERKS);
@@ -15,7 +17,8 @@ const control = "min-h-11 w-full rounded-lg border-2 border-gray-500 bg-white px
 export default function PerkList() {
   const [text, setText] = useState("");
   const [category, setCategory] = useState<Category | "">("");
-  const [college, setCollege] = useState<CollegeId | "">("");
+  const choice = useCollege();
+  const college = choice === "all" ? "" : choice;
   const matches = filterPerks(SORTED, { text, category, college });
   const results = matches.filter((p) => !p.closed);
   const closed = matches.filter((p) => p.closed);
@@ -43,7 +46,7 @@ export default function PerkList() {
           </button>
         ))}
       </div>
-      <select aria-label="College" value={college} onChange={(e) => setCollege(e.target.value as CollegeId | "")} className={control}>
+      <select aria-label="College" value={college} onChange={(e) => write("college", e.target.value || "all")} className={control}>
         <option value="">All colleges</option>
         {COLLEGES.map((c) => (
           <option key={c.id} value={c.id}>{c.name}</option>
@@ -60,7 +63,7 @@ export default function PerkList() {
       ) : (
         <ul className="space-y-2">
           {results.map((p) => (
-            <PerkCard key={p.id} perk={p} />
+            <PerkCard key={p.id} perk={p} claimable />
           ))}
         </ul>
       )}
@@ -69,7 +72,7 @@ export default function PerkList() {
           <summary className="min-h-11 cursor-pointer content-center font-semibold">Coming back soon ({closed.length})</summary>
           <ul className="space-y-2">
             {closed.map((p) => (
-              <PerkCard key={p.id} perk={p} />
+              <PerkCard key={p.id} perk={p} claimable />
             ))}
           </ul>
         </details>

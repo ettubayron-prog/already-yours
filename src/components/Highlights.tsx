@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { PERKS } from "@/data/perks";
 import { STYLE } from "./categories";
+import CollegePrompt from "./CollegePrompt";
 import PerkCard from "./PerkCard";
+import Progress from "./Progress";
 
 export default function Highlights() {
   return (
@@ -11,6 +13,8 @@ export default function Highlights() {
           <PerkCard key={p.id} perk={p} big />
         ))}
       </ul>
+      <CollegePrompt />
+      <Progress />
       <section className="space-y-2">
         <h2 className="text-lg font-bold">Start here</h2>
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">

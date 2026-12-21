@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { STYLE } from "@/components/categories";
+import ClaimedCheckbox from "@/components/ClaimedCheckbox";
 import SuggestButton from "@/components/SuggestButton";
 import { PERKS } from "@/data/perks";
 import { shortDate } from "@/lib/filter";
@@ -44,6 +45,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       <a href={`/go/${perk.id}`} className="flex min-h-14 items-center justify-center rounded-xl bg-blue-700 text-lg font-bold text-white">
         Get it
       </a>
+      <ClaimedCheckbox id={perk.id} name={perk.name} />
       {perk.eligibility && <Bullets title="Who can get it" items={perk.eligibility} />}
       <Bullets title="How to claim" items={perk.howToClaim} />
       <p className="text-sm text-gray-700">

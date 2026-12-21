@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Perk } from "@/lib/types";
 import { STYLE } from "./categories";
+import ClaimedCheckbox from "./ClaimedCheckbox";
 
 const COST: Record<Perk["cost"], [label: string, style: string]> = {
   free: ["Free", "bg-green-700 text-white"],
@@ -10,12 +11,12 @@ const COST: Record<Perk["cost"], [label: string, style: string]> = {
 };
 
 // big: the featured cards at the top of the home page.
-export default function PerkCard({ perk, big }: { perk: Perk; big?: boolean }) {
+export default function PerkCard({ perk, big, claimable }: { perk: Perk; big?: boolean; claimable?: boolean }) {
   const { color } = STYLE[perk.category];
   const [label, style] = COST[perk.cost];
   return (
-    <li>
-      <Link href={`/perks/${perk.id}`} className={`flex min-h-16 items-center gap-3 rounded-2xl border-2 p-3 ${big ? `${color} border-transparent` : "border-gray-300"}`}>
+    <li className="flex items-stretch gap-1">
+      <Link href={`/perks/${perk.id}`} className={`flex min-w-0 flex-1 min-h-16 items-center gap-3 rounded-2xl border-2 p-3 ${big ? `${color} border-transparent` : "border-gray-300"}`}>
         <span aria-hidden className={`flex shrink-0 items-center justify-center rounded-xl ${big ? "size-14 bg-white text-3xl" : `size-12 text-2xl ${color}`}`}>
           {perk.emoji}
         </span>
@@ -32,6 +33,7 @@ export default function PerkCard({ perk, big }: { perk: Perk; big?: boolean }) {
           )}
         </span>
       </Link>
+      {claimable && <ClaimedCheckbox id={perk.id} name={perk.name} compact />}
     </li>
   );
 }
