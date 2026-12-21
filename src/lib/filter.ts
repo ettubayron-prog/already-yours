@@ -13,7 +13,7 @@ export function filterPerks(
       (!q.category || p.category === q.category) &&
       (!college || p.colleges === "all" || p.anyCuny || mine(p)) &&
       !replaced.has(p.id) &&
-      (!text || `${p.name} ${p.blurb} ${p.summary} ${p.category}`.toLowerCase().includes(text)),
+      (!text || `${p.name} ${p.blurb} ${p.summary} ${p.category} ${p.keywords ?? ""}`.toLowerCase().includes(text)),
   );
 }
 

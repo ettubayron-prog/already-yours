@@ -26,6 +26,7 @@ export type Perk = {
   closed?: boolean; // closed or reopening later: listed under "Coming back soon"
   value: string; // shown large on the card, taken from the verified description
   emoji: string; // unique per perk
+  keywords?: string; // comma-separated words students search for
   featured?: boolean; // big card at the top of the home page
   startHere?: boolean; // "Start here" row; must be open to every CUNY student
   openToAll?: boolean; // city or museum offer, not provided by CUNY

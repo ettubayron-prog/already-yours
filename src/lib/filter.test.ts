@@ -62,3 +62,18 @@ describe("sortPerks and lastChecked", () => {
   it("returns the most recent verified date", () =>
     expect(lastChecked([all, { ...bm, lastVerified: "2027-01-02" }])).toBe("2027-01-02"));
 });
+
+describe("keyword search (real data)", () => {
+  const find = (text: string) => filterPerks(PERKS, q({ text })).map((p) => p.id);
+  it.each([
+    ["metrocard", "fair-fares-half-price-transit"],
+    ["omny", "fair-fares-half-price-transit"],
+    ["excel", "microsoft-365"],
+    ["office", "microsoft-365"],
+    ["hungry", "brooklyn-college-food-pantry"],
+    ["groceries", "lehman-food-bank"],
+    ["tablet", "bmcc-student-laptop-loaner"],
+    ["things to do", "intrepid-free-cuny"],
+    ["date", "frick-free-tickets-cuny"],
+  ])("%s finds %s", (text, id) => expect(find(text)).toContain(id));
+});

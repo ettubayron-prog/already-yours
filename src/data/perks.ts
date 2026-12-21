@@ -9,6 +9,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🎓",
+    "keywords": "courses, certificate",
     "startHere": true,
     "blurb": "Free video courses",
     "eligibility": [
@@ -51,6 +52,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "📊",
+    "keywords": "office, word, excel, powerpoint",
     "featured": true,
     "blurb": "Free Word, Excel, PowerPoint",
     "eligibility": [
@@ -118,6 +120,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "📰",
+    "keywords": "news, newspaper",
     "featured": true,
     "blurb": "Free NYT subscription",
     "eligibility": [
@@ -163,6 +166,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "📚",
+    "keywords": "articles, research, journals",
     "blurb": "Free articles, books, research",
     "eligibility": [
       "Currently enrolled students, faculty and staff"
@@ -235,6 +239,7 @@ export const PERKS: Perk[] = [
     "cost": "discount",
     "value": "Half price",
     "emoji": "🚇",
+    "keywords": "metrocard, omny, subway, bus, train",
     "openToAll": true,
     "blurb": "Half-price subway and bus",
     "tag": "Low-income NYC",
@@ -262,6 +267,7 @@ export const PERKS: Perk[] = [
     "cost": "discount",
     "value": "25% off",
     "emoji": "🚆",
+    "keywords": "nj transit, bus, train, commute",
     "blurb": "25% off monthly passes",
     "tag": "Full-time Baruch only",
     "eligibility": [
@@ -283,6 +289,7 @@ export const PERKS: Perk[] = [
     "cost": "discount",
     "value": "From $0.01",
     "emoji": "🏛️",
+    "keywords": "date, things to do, weekend",
     "openToAll": true,
     "blurb": "Pay what you wish",
     "tag": "NY/NJ/CT students",
@@ -308,6 +315,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🖼️",
+    "keywords": "date, things to do, weekend",
     "startHere": true,
     "blurb": "Free museum entry",
     "eligibility": [
@@ -329,6 +337,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free to 25",
     "emoji": "🌙",
+    "keywords": "date, things to do, weekend",
     "openToAll": true,
     "blurb": "Free entry, plus free nights",
     "tag": "Open to all NYC",
@@ -351,6 +360,7 @@ export const PERKS: Perk[] = [
     "cost": "discount",
     "value": "$19",
     "emoji": "🌀",
+    "keywords": "date, things to do, weekend",
     "openToAll": true,
     "blurb": "$19 ticket, or pay-what-you-wish",
     "tag": "Open to all NYC",
@@ -374,6 +384,7 @@ export const PERKS: Perk[] = [
     "cost": "discount",
     "value": "You choose",
     "emoji": "🦖",
+    "keywords": "date, things to do, weekend",
     "openToAll": true,
     "blurb": "Pay what you wish",
     "tag": "NY residents",
@@ -398,6 +409,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🪅",
+    "keywords": "date, things to do, weekend",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students, faculty and staff",
@@ -418,6 +430,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🚀",
+    "keywords": "date, things to do, weekend",
     "featured": true,
     "blurb": "Free sea, air, space museum",
     "eligibility": [
@@ -439,6 +452,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🕎",
+    "keywords": "date, things to do, weekend",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students",
@@ -460,6 +474,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🏙️",
+    "keywords": "date, things to do, weekend",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students, faculty and staff",
@@ -480,6 +495,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🕯️",
+    "keywords": "date, things to do, weekend",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students",
@@ -500,6 +516,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🕊️",
+    "keywords": "date, things to do, weekend",
     "startHere": true,
     "blurb": "Free museum entry anytime",
     "eligibility": [
@@ -522,6 +539,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🪧",
+    "keywords": "date, things to do, weekend",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students",
@@ -543,6 +561,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🎪",
+    "keywords": "date, things to do, weekend",
     "blurb": "Free art exhibitions",
     "eligibility": [
       "CUNY students with valid CUNY ID",
@@ -564,6 +583,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🏳️‍🌈",
+    "keywords": "date, things to do, weekend",
     "blurb": "Free entry plus one guest",
     "eligibility": [
       "CUNY students plus one guest",
@@ -584,6 +604,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "2 free tickets",
     "emoji": "🎟️",
+    "keywords": "date, things to do, weekend",
     "blurb": "Two free tickets",
     "eligibility": [
       "CUNY students and faculty with valid school ID",
@@ -605,6 +626,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🏔️",
+    "keywords": "date, things to do, weekend",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students",
@@ -626,6 +648,7 @@ export const PERKS: Perk[] = [
     "cost": "discount",
     "value": "Discount",
     "emoji": "🎭",
+    "keywords": "date, things to do, weekend",
     "blurb": "Discounted theater tickets",
     "eligibility": [
       "The entire CUNY community"
@@ -645,6 +668,7 @@ export const PERKS: Perk[] = [
     "cost": "discount",
     "value": "Discount",
     "emoji": "🎻",
+    "keywords": "date, things to do, weekend",
     "blurb": "Free and discounted concerts",
     "eligibility": [
       "CUNY students and faculty, plus one guest",
@@ -666,6 +690,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🎬",
+    "keywords": "date, things to do, weekend",
     "startHere": true,
     "blurb": "Free theater tickets",
     "eligibility": [
@@ -688,6 +713,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "💬",
+    "keywords": "therapy, therapist, mental health, anxiety",
     "blurb": "Free confidential counseling",
     "eligibility": [
       "Enrolled full-time or part-time, at your own campus (Macaulay: either)",
@@ -710,6 +736,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free 24/7",
     "emoji": "📱",
+    "keywords": "therapy, therapist, mental health, anxiety",
     "blurb": "24/7 crisis support by text",
     "eligibility": [
       "CUNY students"
@@ -732,6 +759,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🛋️",
+    "keywords": "therapy, therapist, mental health, anxiety",
     "blurb": "Free online therapy",
     "tag": "York only",
     "eligibility": [
@@ -757,6 +785,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🫶",
+    "keywords": "therapy, therapist, mental health, anxiety",
     "blurb": "Free confidential counseling",
     "tag": "BMCC only",
     "eligibility": [
@@ -782,6 +811,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🌱",
+    "keywords": "therapy, therapist, mental health, anxiety",
     "blurb": "Free confidential counseling",
     "tag": "Queens College only",
     "eligibility": [
@@ -807,6 +837,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🌊",
+    "keywords": "therapy, therapist, mental health, anxiety",
     "blurb": "Free confidential counseling",
     "tag": "Kingsborough only",
     "eligibility": [
@@ -828,6 +859,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🛒",
+    "keywords": "groceries, free food, hungry, ebt, food stamps",
     "blurb": "Help getting food benefits",
     "tag": "Eligibility rules apply",
     "eligibility": [
@@ -876,6 +908,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🧺",
+    "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Benefits help and food pantries",
     "tag": "Check your campus",
     "eligibility": [
@@ -902,6 +935,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🥫",
+    "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Free groceries at Baruch",
     "tag": "Any CUNY student",
     "eligibility": [
@@ -929,6 +963,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🍎",
+    "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Free food at City College",
     "tag": "Any CUNY student",
     "eligibility": [
@@ -954,6 +989,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🪺",
+    "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Free food at City Tech",
     "tag": "Any CUNY student",
     "eligibility": [
@@ -981,6 +1017,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🥪",
+    "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Free food at York",
     "tag": "Any CUNY student",
     "eligibility": [
@@ -1007,6 +1044,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🥕",
+    "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Free groceries, walk-ins welcome",
     "tag": "Any CUNY student",
     "eligibility": [
@@ -1031,6 +1069,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🍞",
+    "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Free grocery bags and snacks",
     "tag": "Lehman only",
     "eligibility": [
@@ -1054,6 +1093,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🥣",
+    "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Free food at Queensborough",
     "tag": "Queensborough only",
     "eligibility": [
@@ -1077,6 +1117,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🧾",
+    "keywords": "taxes, refund",
     "openToAll": true,
     "blurb": "Free tax return filing",
     "tag": "Income limits",
@@ -1103,6 +1144,7 @@ export const PERKS: Perk[] = [
     "cost": "grant",
     "value": "Up to $1,250",
     "emoji": "🆘",
+    "keywords": "rent, money, emergency",
     "blurb": "Up to $1,250 for emergencies",
     "tag": "Lehman only",
     "eligibility": [
@@ -1131,6 +1173,7 @@ export const PERKS: Perk[] = [
     "cost": "grant",
     "value": "Up to $1,500",
     "emoji": "⛑️",
+    "keywords": "rent, money, emergency",
     "blurb": "Up to $1,500 cash grant",
     "tag": "York only",
     "eligibility": [
@@ -1157,6 +1200,7 @@ export const PERKS: Perk[] = [
     "cost": "grant",
     "value": "Up to $3,000",
     "emoji": "🏠",
+    "keywords": "rent, money, emergency",
     "blurb": "Emergency bills paid, no repayment",
     "tag": "Queens College only",
     "eligibility": [
@@ -1185,6 +1229,7 @@ export const PERKS: Perk[] = [
     "cost": "grant",
     "value": "Up to $3,000",
     "emoji": "🛟",
+    "keywords": "rent, money, emergency",
     "blurb": "Up to $3,000 emergency grant",
     "tag": "Medgar Evers only",
     "eligibility": [
@@ -1213,6 +1258,7 @@ export const PERKS: Perk[] = [
     "cost": "grant",
     "value": "Up to $3,000",
     "emoji": "⚖️",
+    "keywords": "rent, money, emergency",
     "blurb": "Up to $3,000, no repayment",
     "tag": "CUNY Law only",
     "eligibility": [
@@ -1237,6 +1283,7 @@ export const PERKS: Perk[] = [
     "cost": "grant",
     "value": "Tuition aid",
     "emoji": "🔁",
+    "keywords": "tuition, money",
     "blurb": "Money to finish your degree",
     "tag": "Returning adults",
     "eligibility": [
@@ -1264,6 +1311,7 @@ export const PERKS: Perk[] = [
     "cost": "paid",
     "value": "$20/hr",
     "emoji": "☀️",
+    "keywords": "job, internship",
     "closed": true,
     "blurb": "$20/hour paid summer internship",
     "tag": "Reopens spring 2027",
@@ -1288,6 +1336,7 @@ export const PERKS: Perk[] = [
     "cost": "paid",
     "value": "$20/hr",
     "emoji": "🌷",
+    "keywords": "job, internship",
     "closed": true,
     "blurb": "$20/hour paid spring internship",
     "tag": "Closed for now",
@@ -1312,6 +1361,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🤝",
+    "keywords": "job, internship",
     "blurb": "Jobs, internships and coaching",
     "tag": "York only",
     "eligibility": [
@@ -1336,6 +1386,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "👔",
+    "keywords": "suit, clothes, interview",
     "blurb": "Free interview clothes",
     "tag": "Hostos only",
     "eligibility": [
@@ -1359,6 +1410,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "No listed price",
     "emoji": "👗",
+    "keywords": "suit, clothes, interview",
     "blurb": "Professional clothes, no listed price",
     "tag": "Lehman only",
     "eligibility": [
@@ -1406,6 +1458,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🗽",
+    "keywords": "immigration, lawyer, daca, green card",
     "blurb": "Free immigration legal help",
     "eligibility": [
       "CUNY students and non-students",
@@ -1430,6 +1483,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free loan",
     "emoji": "💻",
+    "keywords": "computer, ipad, tablet, laptop",
     "blurb": "Borrow a laptop all semester",
     "tag": "BMCC only",
     "eligibility": [
@@ -1457,6 +1511,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free loan",
     "emoji": "📲",
+    "keywords": "computer, ipad, tablet, laptop",
     "blurb": "Borrow an iPad",
     "tag": "City Tech only",
     "eligibility": [
@@ -1483,6 +1538,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free loan",
     "emoji": "📷",
+    "keywords": "computer, ipad, tablet, laptop",
     "blurb": "Borrow laptops, iPads, cameras",
     "tag": "Baruch and SPS",
     "eligibility": [
@@ -1505,6 +1561,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🐙",
+    "keywords": "coding, programming",
     "startHere": true,
     "blurb": "Free developer tools and offers",
     "eligibility": [

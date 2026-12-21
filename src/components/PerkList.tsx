@@ -57,8 +57,13 @@ export default function PerkList() {
       </p>
       {matches.length === 0 ? (
         <div className="space-y-3">
-          <p>No perks match. Try a different word or filter.</p>
-          <SuggestButton />
+          <p className="font-semibold">{text.trim() ? `Nothing for '${text.trim()}' yet` : "Nothing here yet"}</p>
+          <ul className="space-y-2">
+            {PERKS.filter((p) => p.featured).map((p) => (
+              <PerkCard key={p.id} perk={p} />
+            ))}
+          </ul>
+          <SuggestButton label="Suggest it" />
         </div>
       ) : (
         <ul className="space-y-2">
