@@ -16,7 +16,7 @@ npm test        # unit tests
 
 ## Add a perk
 
-Perks live in `src/data/perks.ts`. Each entry has 10 required fields:
+Perks live in `src/data/perks.ts`. Each entry has 12 required fields:
 
 | Field | Notes |
 | --- | --- |
@@ -26,6 +26,8 @@ Perks live in `src/data/perks.ts`. Each entry has 10 required fields:
 | `colleges` | `"all"` or a list of college ids from `src/data/colleges.ts`. |
 | `cost` | `"free"`, `"discount"`, `"paid"` (paid internship) or `"grant"` (money you apply for). Pay-what-you-wish counts as a discount. |
 | `blurb` | Card text, 6 words max. |
+| `value` | Big text on the card ("Free", "$20/hr"), 16 characters max, only from the source. |
+| `emoji` | One per perk, never repeated. |
 | `summary` | What the student gets, one line. |
 | `howToClaim` | List of short steps, taken from the official page. |
 | `sourceUrl` | The official page. Must start with `https://`. |
@@ -33,6 +35,7 @@ Perks live in `src/data/perks.ts`. Each entry has 10 required fields:
 
 And 7 optional fields:
 
+- `featured` / `startHere`: top of the home page; only for perks open to every student.
 - `closed`: `true` while a program is closed or reopening; it moves to "Coming back soon".
 - `anyCuny`: `true` when a campus perk is open to any CUNY student, so the college filter keeps it.
 - `replaces`: id of a general perk to hide when this college is selected (campus counseling).
@@ -51,6 +54,8 @@ Example:
   colleges: ["bmcc"],
   cost: "free",
   blurb: "Free museum entry",
+  value: "Free",
+  emoji: "🏺",
   tag: "BMCC only",
   eligibility: ["Valid BMCC ID", "2 visits per term"],
   expires: "2027-05-31",

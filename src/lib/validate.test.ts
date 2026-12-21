@@ -11,6 +11,8 @@ const ok = (o: Partial<Perk> = {}): Perk => ({
   summary: "Free apps.",
   blurb: "Free apps",
   cost: "free",
+  value: "Free",
+  emoji: "🎨",
   howToClaim: ["Sign in."],
   sourceUrl: "https://www.cuny.edu/",
   lastVerified: "2026-12-01",
@@ -22,7 +24,7 @@ const bad = (o: object) => ok(o as Partial<Perk>);
 describe("validatePerks", () => {
   it("accepts a valid perk", () => expect(v([ok()])).toEqual([]));
   it("rejects duplicate ids", () => {
-    const e = v([ok(), ok()]);
+    const e = v([ok(), ok({ emoji: "💵" })]);
     expect(e.length).toBe(1);
     expect(e[0]).toContain("adobe-cc");
   });
@@ -58,8 +60,14 @@ describe("validatePerks", () => {
   it("accepts a perk with eligibility and a future expires", () =>
     expect(v([ok({ eligibility: ["Full-time only."], expires: "2027-01-01" })])).toEqual([]));
   it("accepts paid and grant costs", () =>
-    expect(v([ok({ cost: "paid" }), ok({ id: "b", cost: "grant" })])).toEqual([]));
+    expect(v([ok({ cost: "paid" }), ok({ id: "b", cost: "grant", emoji: "💵" })])).toEqual([]));
   it("rejects an unknown cost", () => expect(v([bad({ cost: "cheap" })])[0]).toContain("cost"));
+  it("rejects a shared emoji and an empty value", () => {
+    expect(v([ok(), ok({ id: "b" })]).join()).toContain("emoji");
+    expect(v([ok({ value: " " })]).join()).toContain("value");
+  });
+  it("rejects a featured perk limited to one college", () =>
+    expect(v([ok({ featured: true, colleges: ["bmcc"] })]).join()).toContain("open to every student"));
   it("rejects empty-string eligibility", () => {
     const e = v([ok({ eligibility: [""] })]);
     expect(e[0]).toContain("adobe-cc");

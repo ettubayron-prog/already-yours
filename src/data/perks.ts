@@ -7,6 +7,9 @@ export const PERKS: Perk[] = [
     "category": "Software",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🎓",
+    "startHere": true,
     "blurb": "Free video courses",
     "eligibility": [
       "CUNY students, faculty and staff"
@@ -25,6 +28,9 @@ export const PERKS: Perk[] = [
     "category": "Software",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🎨",
+    "startHere": true,
     "blurb": "Free design and video tool",
     "eligibility": [
       "All CUNY students"
@@ -43,6 +49,9 @@ export const PERKS: Perk[] = [
     "category": "Software",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "📊",
+    "featured": true,
     "blurb": "Free Word, Excel, PowerPoint",
     "eligibility": [
       "Active CUNY students",
@@ -63,6 +72,8 @@ export const PERKS: Perk[] = [
     "category": "Software",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "📐",
     "blurb": "Free Maple math software",
     "eligibility": [
       "CUNY students, faculty and staff with CUNY Login",
@@ -84,6 +95,8 @@ export const PERKS: Perk[] = [
       "bmcc"
     ],
     "cost": "free",
+    "value": "Free",
+    "emoji": "🧑‍🏫",
     "blurb": "Free peer-led review sessions",
     "tag": "BMCC only",
     "eligibility": [
@@ -103,6 +116,9 @@ export const PERKS: Perk[] = [
     "category": "Research & academic",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "📰",
+    "featured": true,
     "blurb": "Free NYT subscription",
     "eligibility": [
       "Students, faculty and staff with a cuny.edu or cuny.tv email",
@@ -126,6 +142,8 @@ export const PERKS: Perk[] = [
     "category": "Research & academic",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🌐",
     "blurb": "Free website and groups",
     "eligibility": [
       "Anyone with a CUNY email"
@@ -143,6 +161,8 @@ export const PERKS: Perk[] = [
     "category": "Research & academic",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "📚",
     "blurb": "Free articles, books, research",
     "eligibility": [
       "Currently enrolled students, faculty and staff"
@@ -163,6 +183,8 @@ export const PERKS: Perk[] = [
       "city"
     ],
     "cost": "free",
+    "value": "Free",
+    "emoji": "📈",
     "blurb": "Free Bloomberg terminal access",
     "tag": "At City College",
     "eligibility": [
@@ -188,6 +210,8 @@ export const PERKS: Perk[] = [
       "lehman"
     ],
     "cost": "free",
+    "value": "Free",
+    "emoji": "💹",
     "blurb": "Free Bloomberg certifications",
     "tag": "Lehman only",
     "eligibility": [
@@ -209,6 +233,8 @@ export const PERKS: Perk[] = [
     "category": "Transit",
     "colleges": "all",
     "cost": "discount",
+    "value": "Half price",
+    "emoji": "🚇",
     "openToAll": true,
     "blurb": "Half-price subway and bus",
     "tag": "Low-income NYC",
@@ -234,6 +260,8 @@ export const PERKS: Perk[] = [
       "baruch"
     ],
     "cost": "discount",
+    "value": "25% off",
+    "emoji": "🚆",
     "blurb": "25% off monthly passes",
     "tag": "Full-time Baruch only",
     "eligibility": [
@@ -253,6 +281,8 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "discount",
+    "value": "From $0.01",
+    "emoji": "🏛️",
     "openToAll": true,
     "blurb": "Pay what you wish",
     "tag": "NY/NJ/CT students",
@@ -276,6 +306,9 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🖼️",
+    "startHere": true,
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students, faculty and staff",
@@ -294,6 +327,8 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "free",
+    "value": "Free to 25",
+    "emoji": "🌙",
     "openToAll": true,
     "blurb": "Free entry, plus free nights",
     "tag": "Open to all NYC",
@@ -314,6 +349,8 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "discount",
+    "value": "$19",
+    "emoji": "🌀",
     "openToAll": true,
     "blurb": "$19 ticket, or pay-what-you-wish",
     "tag": "Open to all NYC",
@@ -335,6 +372,8 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "discount",
+    "value": "You choose",
+    "emoji": "🦖",
     "openToAll": true,
     "blurb": "Pay what you wish",
     "tag": "NY residents",
@@ -357,6 +396,8 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🪅",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students, faculty and staff",
@@ -375,6 +416,9 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🚀",
+    "featured": true,
     "blurb": "Free sea, air, space museum",
     "eligibility": [
       "CUNY students, faculty and staff",
@@ -393,6 +437,8 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🕎",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students",
@@ -412,6 +458,8 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🏙️",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students, faculty and staff",
@@ -430,6 +478,8 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🕯️",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students",
@@ -448,6 +498,9 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🕊️",
+    "startHere": true,
     "blurb": "Free museum entry anytime",
     "eligibility": [
       "CUNY students with valid school ID",
@@ -467,6 +520,8 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🪧",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students",
@@ -486,6 +541,8 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🎪",
     "blurb": "Free art exhibitions",
     "eligibility": [
       "CUNY students with valid CUNY ID",
@@ -505,6 +562,8 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🏳️‍🌈",
     "blurb": "Free entry plus one guest",
     "eligibility": [
       "CUNY students plus one guest",
@@ -523,6 +582,8 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "free",
+    "value": "2 free tickets",
+    "emoji": "🎟️",
     "blurb": "Two free tickets",
     "eligibility": [
       "CUNY students and faculty with valid school ID",
@@ -542,6 +603,8 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🏔️",
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students",
@@ -561,6 +624,8 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "discount",
+    "value": "Discount",
+    "emoji": "🎭",
     "blurb": "Discounted theater tickets",
     "eligibility": [
       "The entire CUNY community"
@@ -578,6 +643,8 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "discount",
+    "value": "Discount",
+    "emoji": "🎻",
     "blurb": "Free and discounted concerts",
     "eligibility": [
       "CUNY students and faculty, plus one guest",
@@ -597,6 +664,9 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🎬",
+    "startHere": true,
     "blurb": "Free theater tickets",
     "eligibility": [
       "CUNY students",
@@ -616,6 +686,8 @@ export const PERKS: Perk[] = [
     "category": "Health",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "💬",
     "blurb": "Free confidential counseling",
     "eligibility": [
       "Enrolled full-time or part-time, at your own campus (Macaulay: either)",
@@ -636,6 +708,8 @@ export const PERKS: Perk[] = [
     "category": "Health",
     "colleges": "all",
     "cost": "free",
+    "value": "Free 24/7",
+    "emoji": "📱",
     "blurb": "24/7 crisis support by text",
     "eligibility": [
       "CUNY students"
@@ -656,6 +730,8 @@ export const PERKS: Perk[] = [
       "york"
     ],
     "cost": "free",
+    "value": "Free",
+    "emoji": "🛋️",
     "blurb": "Free online therapy",
     "tag": "York only",
     "eligibility": [
@@ -679,6 +755,8 @@ export const PERKS: Perk[] = [
     ],
     "replaces": "cuny-campus-counseling",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🫶",
     "blurb": "Free confidential counseling",
     "tag": "BMCC only",
     "eligibility": [
@@ -702,6 +780,8 @@ export const PERKS: Perk[] = [
     ],
     "replaces": "cuny-campus-counseling",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🌱",
     "blurb": "Free confidential counseling",
     "tag": "Queens College only",
     "eligibility": [
@@ -725,6 +805,8 @@ export const PERKS: Perk[] = [
     ],
     "replaces": "cuny-campus-counseling",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🌊",
     "blurb": "Free confidential counseling",
     "tag": "Kingsborough only",
     "eligibility": [
@@ -744,6 +826,8 @@ export const PERKS: Perk[] = [
     "category": "Food",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🛒",
     "blurb": "Help getting food benefits",
     "tag": "Eligibility rules apply",
     "eligibility": [
@@ -790,6 +874,8 @@ export const PERKS: Perk[] = [
     ],
     "anyCuny": true,
     "cost": "free",
+    "value": "Free",
+    "emoji": "🧺",
     "blurb": "Benefits help and food pantries",
     "tag": "Check your campus",
     "eligibility": [
@@ -814,6 +900,8 @@ export const PERKS: Perk[] = [
     ],
     "anyCuny": true,
     "cost": "free",
+    "value": "Free",
+    "emoji": "🥫",
     "blurb": "Free groceries at Baruch",
     "tag": "Any CUNY student",
     "eligibility": [
@@ -839,6 +927,8 @@ export const PERKS: Perk[] = [
     ],
     "anyCuny": true,
     "cost": "free",
+    "value": "Free",
+    "emoji": "🍎",
     "blurb": "Free food at City College",
     "tag": "Any CUNY student",
     "eligibility": [
@@ -862,6 +952,8 @@ export const PERKS: Perk[] = [
     ],
     "anyCuny": true,
     "cost": "free",
+    "value": "Free",
+    "emoji": "🪺",
     "blurb": "Free food at City Tech",
     "tag": "Any CUNY student",
     "eligibility": [
@@ -887,6 +979,8 @@ export const PERKS: Perk[] = [
     ],
     "anyCuny": true,
     "cost": "free",
+    "value": "Free",
+    "emoji": "🥪",
     "blurb": "Free food at York",
     "tag": "Any CUNY student",
     "eligibility": [
@@ -911,6 +1005,8 @@ export const PERKS: Perk[] = [
     ],
     "anyCuny": true,
     "cost": "free",
+    "value": "Free",
+    "emoji": "🥕",
     "blurb": "Free groceries, walk-ins welcome",
     "tag": "Any CUNY student",
     "eligibility": [
@@ -933,6 +1029,8 @@ export const PERKS: Perk[] = [
       "lehman"
     ],
     "cost": "free",
+    "value": "Free",
+    "emoji": "🍞",
     "blurb": "Free grocery bags and snacks",
     "tag": "Lehman only",
     "eligibility": [
@@ -954,6 +1052,8 @@ export const PERKS: Perk[] = [
       "queensborough"
     ],
     "cost": "free",
+    "value": "Free",
+    "emoji": "🥣",
     "blurb": "Free food at Queensborough",
     "tag": "Queensborough only",
     "eligibility": [
@@ -975,6 +1075,8 @@ export const PERKS: Perk[] = [
     "category": "Money & careers",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🧾",
     "openToAll": true,
     "blurb": "Free tax return filing",
     "tag": "Income limits",
@@ -999,6 +1101,8 @@ export const PERKS: Perk[] = [
       "lehman"
     ],
     "cost": "grant",
+    "value": "Up to $1,250",
+    "emoji": "🆘",
     "blurb": "Up to $1,250 for emergencies",
     "tag": "Lehman only",
     "eligibility": [
@@ -1025,6 +1129,8 @@ export const PERKS: Perk[] = [
       "york"
     ],
     "cost": "grant",
+    "value": "Up to $1,500",
+    "emoji": "⛑️",
     "blurb": "Up to $1,500 cash grant",
     "tag": "York only",
     "eligibility": [
@@ -1049,6 +1155,8 @@ export const PERKS: Perk[] = [
       "queens"
     ],
     "cost": "grant",
+    "value": "Up to $3,000",
+    "emoji": "🏠",
     "blurb": "Emergency bills paid, no repayment",
     "tag": "Queens College only",
     "eligibility": [
@@ -1075,6 +1183,8 @@ export const PERKS: Perk[] = [
       "medgar-evers"
     ],
     "cost": "grant",
+    "value": "Up to $3,000",
+    "emoji": "🛟",
     "blurb": "Up to $3,000 emergency grant",
     "tag": "Medgar Evers only",
     "eligibility": [
@@ -1101,6 +1211,8 @@ export const PERKS: Perk[] = [
       "law"
     ],
     "cost": "grant",
+    "value": "Up to $3,000",
+    "emoji": "⚖️",
     "blurb": "Up to $3,000, no repayment",
     "tag": "CUNY Law only",
     "eligibility": [
@@ -1123,6 +1235,8 @@ export const PERKS: Perk[] = [
     "category": "Money & careers",
     "colleges": "all",
     "cost": "grant",
+    "value": "Tuition aid",
+    "emoji": "🔁",
     "blurb": "Money to finish your degree",
     "tag": "Returning adults",
     "eligibility": [
@@ -1148,6 +1262,8 @@ export const PERKS: Perk[] = [
     "category": "Money & careers",
     "colleges": "all",
     "cost": "paid",
+    "value": "$20/hr",
+    "emoji": "☀️",
     "closed": true,
     "blurb": "$20/hour paid summer internship",
     "tag": "Reopens spring 2027",
@@ -1170,6 +1286,8 @@ export const PERKS: Perk[] = [
     "category": "Money & careers",
     "colleges": "all",
     "cost": "paid",
+    "value": "$20/hr",
+    "emoji": "🌷",
     "closed": true,
     "blurb": "$20/hour paid spring internship",
     "tag": "Closed for now",
@@ -1192,6 +1310,8 @@ export const PERKS: Perk[] = [
       "york"
     ],
     "cost": "free",
+    "value": "Free",
+    "emoji": "🤝",
     "blurb": "Jobs, internships and coaching",
     "tag": "York only",
     "eligibility": [
@@ -1214,6 +1334,8 @@ export const PERKS: Perk[] = [
       "hostos"
     ],
     "cost": "free",
+    "value": "Free",
+    "emoji": "👔",
     "blurb": "Free interview clothes",
     "tag": "Hostos only",
     "eligibility": [
@@ -1235,6 +1357,8 @@ export const PERKS: Perk[] = [
       "lehman"
     ],
     "cost": "free",
+    "value": "No listed price",
+    "emoji": "👗",
     "blurb": "Professional clothes, no listed price",
     "tag": "Lehman only",
     "eligibility": [
@@ -1259,6 +1383,8 @@ export const PERKS: Perk[] = [
     ],
     "anyCuny": true,
     "cost": "free",
+    "value": "Free",
+    "emoji": "💰",
     "blurb": "Free one-on-one money help",
     "tag": "Ages 18+",
     "eligibility": [
@@ -1278,6 +1404,8 @@ export const PERKS: Perk[] = [
     "category": "Other",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🗽",
     "blurb": "Free immigration legal help",
     "eligibility": [
       "CUNY students and non-students",
@@ -1300,6 +1428,8 @@ export const PERKS: Perk[] = [
       "bmcc"
     ],
     "cost": "free",
+    "value": "Free loan",
+    "emoji": "💻",
     "blurb": "Borrow a laptop all semester",
     "tag": "BMCC only",
     "eligibility": [
@@ -1325,6 +1455,8 @@ export const PERKS: Perk[] = [
       "city-tech"
     ],
     "cost": "free",
+    "value": "Free loan",
+    "emoji": "📲",
     "blurb": "Borrow an iPad",
     "tag": "City Tech only",
     "eligibility": [
@@ -1349,6 +1481,8 @@ export const PERKS: Perk[] = [
       "professional-studies"
     ],
     "cost": "free",
+    "value": "Free loan",
+    "emoji": "📷",
     "blurb": "Borrow laptops, iPads, cameras",
     "tag": "Baruch and SPS",
     "eligibility": [
@@ -1369,6 +1503,9 @@ export const PERKS: Perk[] = [
     "category": "Software",
     "colleges": "all",
     "cost": "free",
+    "value": "Free",
+    "emoji": "🐙",
+    "startHere": true,
     "blurb": "Free developer tools and offers",
     "eligibility": [
       "CUNY students with a student email"

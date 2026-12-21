@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { STYLE } from "@/components/categories";
 import SuggestButton from "@/components/SuggestButton";
 import { PERKS } from "@/data/perks";
+import { shortDate } from "@/lib/filter";
 
 // Pattern from node_modules/next/dist/docs/app/api-reference/file-conventions/dynamic-routes.md (params is a Promise)
 // and .../route-segment-config/dynamicParams.md (false => 404 for ids not in generateStaticParams).
@@ -30,10 +31,13 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       </Link>
       <header className="space-y-1">
         <p className={`inline-block rounded px-2 text-sm font-semibold ${STYLE[perk.category].color}`}>
-          <span aria-hidden>{STYLE[perk.category].icon} </span>
           {perk.category}
         </p>
-        <h1 className="text-2xl font-bold">{perk.name}</h1>
+        <h1 className="text-2xl font-bold">
+          <span aria-hidden>{perk.emoji} </span>
+          {perk.name}
+        </h1>
+        <p className="text-4xl font-extrabold text-blue-800">{perk.value}</p>
         <p>{perk.summary}</p>
       </header>
       {/* Plain <a>: a full load makes /go count as its own page view. */}
@@ -43,8 +47,8 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       {perk.eligibility && <Bullets title="Who can get it" items={perk.eligibility} />}
       <Bullets title="How to claim" items={perk.howToClaim} />
       <p className="text-sm text-gray-700">
-        {perk.expires && <>Expires {perk.expires}. </>}
-        Verified {perk.lastVerified}
+        {perk.expires && <>Expires {shortDate(perk.expires)}. </>}
+        Updated {shortDate(perk.lastVerified)}
       </p>
       <p className="flex flex-wrap gap-2">
         <SuggestButton />

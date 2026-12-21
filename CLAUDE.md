@@ -8,3 +8,4 @@
 - Check for a university-wide license before listing software as one college's perk.
 - Closed or reopening programs get `closed: true` and are not counted in "N perks".
 - Money you apply for is `cost: "grant"`, a paid internship is `"paid"`. Neither is "Free".
+- Every perk needs a `value` (from its source) and its own `emoji`; `featured`/`startHere` only for perks open to every student.

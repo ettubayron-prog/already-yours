@@ -23,4 +23,8 @@ export const openToAllCuny = (p: Perk): boolean => p.colleges === "all" || !!p.a
 export const sortPerks = (perks: Perk[]): Perk[] =>
   [...perks].sort((a, b) => Number(openToAllCuny(b)) - Number(openToAllCuny(a)) || CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category) || a.name.localeCompare(b.name, "en"));
 
+// "2026-12-19" -> "Dec 19"
+export const shortDate = (iso: string): string =>
+  new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+
 export const lastChecked = (perks: Perk[]): string => perks.map((p) => p.lastVerified).sort().at(-1) ?? "";

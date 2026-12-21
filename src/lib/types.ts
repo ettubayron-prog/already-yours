@@ -24,6 +24,10 @@ export type Perk = {
   replaces?: string; // id of a general perk hidden when this college is selected
   cost: "free" | "discount" | "paid" | "grant";
   closed?: boolean; // closed or reopening later: listed under "Coming back soon"
+  value: string; // shown large on the card, taken from the verified description
+  emoji: string; // unique per perk
+  featured?: boolean; // big card at the top of the home page
+  startHere?: boolean; // "Start here" row; must be open to every CUNY student
   openToAll?: boolean; // city or museum offer, not provided by CUNY
   blurb: string; // card text, 6 words max
   tag?: string; // the one short condition shown on the card
