@@ -100,7 +100,7 @@ export const PERKS: Perk[] = [
     "value": "Free",
     "emoji": "🧑‍🏫",
     "blurb": "Free peer-led review sessions",
-    "tag": "BMCC only",
+    "tag": "At BMCC",
     "eligibility": [
       "BMCC students",
       "Only selected Gateway courses"
@@ -1095,7 +1095,7 @@ export const PERKS: Perk[] = [
     "emoji": "🥣",
     "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Free food at Queensborough",
-    "tag": "Queensborough only",
+    "tag": "At Queensborough",
     "eligibility": [
       "Queensborough students",
       "8 items per visit",
@@ -1363,7 +1363,7 @@ export const PERKS: Perk[] = [
     "emoji": "🤝",
     "keywords": "job, internship",
     "blurb": "Jobs, internships and coaching",
-    "tag": "York only",
+    "tag": "York login",
     "eligibility": [
       "York students and alumni",
       "Alumni without an account can request one"
