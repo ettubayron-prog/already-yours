@@ -1604,7 +1604,8 @@ export const PERKS: Perk[] = [
       "City Tech ID for pickup",
       "Lost device: you pay its original price",
       "Damage: you pay the repair cost",
-      "Unpaid costs put a hold on your account"
+      "Unpaid costs put a hold on your account",
+      "Laptops and MacBooks: only for students in specialized technology courses"
     ],
     "summary": "Keep it while enrolled; Chromebook and hotspot guides too.",
     "howToClaim": [
