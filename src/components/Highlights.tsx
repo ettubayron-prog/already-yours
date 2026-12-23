@@ -8,12 +8,12 @@ import Progress from "./Progress";
 export default function Highlights() {
   return (
     <>
+      <CollegePrompt />
       <ul aria-label="Top perks" className="grid gap-2 sm:grid-cols-3">
         {PERKS.filter((p) => p.featured).map((p) => (
           <PerkCard key={p.id} perk={p} big />
         ))}
       </ul>
-      <CollegePrompt />
       <Progress />
       <section className="space-y-2">
         <h2 className="text-lg font-bold">Start here</h2>

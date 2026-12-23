@@ -6,7 +6,7 @@
 - [ ] Update `lastVerified` only for perks you re-read.
 - [ ] Fix or remove perks whose page is gone, stale (for example a past semester in the text) or changed.
 - [ ] Re-check every `eligibility` note and `expires` date.
-- [ ] Open every `priceSource` and confirm `price` and `valueUsd`.
+- [ ] Open every `priceSource` and confirm `price`, `valueUsd` and `period`.
 - [ ] Move each past `remind` date forward, or remove it.
 - [ ] Remove perks that expired or expire this month. `npm run validate` fails on expired ones.
 

@@ -40,6 +40,7 @@ export function validatePerks(
     if (p.priceSource !== undefined && !p.priceSource.startsWith("https://")) e("priceSource must start with https://");
     if (p.price !== undefined && !p.priceSource) e("price needs a priceSource");
     if (p.valueUsd !== undefined && !(p.valueUsd > 0 && p.priceSource)) e("valueUsd must be above 0 and have a priceSource");
+    if (p.valueUsd !== undefined ? !["year", "month", "once"].includes(p.period!) : p.period !== undefined) e('period must be "year", "month" or "once", and only set with valueUsd');
     if (!isDate(p.addedOn)) e(`addedOn "${p.addedOn}" is not a valid YYYY-MM-DD date`);
     if (p.remind !== undefined && !isDate(p.remind)) e(`remind "${p.remind}" is not a valid YYYY-MM-DD date`);
     if (!isDate(p.lastVerified)) e(`lastVerified "${p.lastVerified}" is not a valid YYYY-MM-DD date`);

@@ -92,3 +92,26 @@ describe("keyword search (real data)", () => {
     ["date", "frick-free-tickets-cuny"],
   ])("%s finds %s", (text, id) => expect(find(text)).toContain(id));
 });
+
+describe("multi-word search (real data)", () => {
+  const find = (text: string) => filterPerks(PERKS, q({ text })).map((p) => p.id);
+  it.each([
+    ["bmcc laptop", "bmcc-student-laptop-loaner"],
+    ["laptop BMCC", "bmcc-student-laptop-loaner"],
+    ["baruch food", "baruch-bearcat-food-pantry"],
+    ["pantry baruch", "baruch-bearcat-food-pantry"],
+    ["metro card", "fair-fares-half-price-transit"],
+    ["metro-card", "fair-fares-half-price-transit"],
+    ["citytech pantry", "city-tech-nest-food-pantry"],
+    ["borough of manhattan laptop", "bmcc-student-laptop-loaner"],
+    ["cuny microsoft", "microsoft-365"],
+  ])("%s finds %s", (text, id) => expect(find(text)).toContain(id));
+  it("needs every word", () => {
+    expect(find("bmcc laptop")).not.toContain("baruch-bearcat-food-pantry");
+    expect(find("baruch food")).not.toContain("lehman-food-bank");
+  });
+  it("does not match letters that only meet across two words", () => {
+    const magic: Perk = { ...all, id: "m", name: "Magic atlas", summary: "x" };
+    expect(filterPerks([magic], q({ text: "cat" }))).toEqual([]);
+  });
+});

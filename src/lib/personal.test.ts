@@ -1,6 +1,6 @@
 import { PERKS } from "../data/perks";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanQuery, collegeLabel, moreLikeThis, parseClaimed, parseCollege, progress, read, shareText, toggleClaimed, unlockedUsd, write } from "./personal";
+import { cleanQuery, collegeLabel, moreLikeThis, parseClaimed, parseCollege, progress, read, savingsText, shareText, toggleClaimed, unlockedUsd, write } from "./personal";
 import type { Perk } from "./types";
 
 const p = (id: string, o: Partial<Perk> = {}): Perk => ({
@@ -66,8 +66,14 @@ describe("claimed progress", () => {
   });
 });
 
-describe("unlockedUsd (real data)", () => {
-  it("adds only claimed perks that have a value", () =>
-    expect(unlockedUsd(PERKS, ["microsoft-365", "nyt-digital-pass", "adobe-express"])).toBe(117));
-  it("is 0 with nothing claimed", () => expect(unlockedUsd(PERKS, [])).toBe(0));
+describe("savings", () => {
+  it("keeps recurring per year (month x 12) apart from one-time", () =>
+    expect(unlockedUsd(PERKS, ["microsoft-365", "nyt-digital-pass", "intrepid-free-cuny", "whitney-free-25-and-under", "adobe-express"])).toEqual({ perYear: 304, once: 62 }));
+  it("is 0 with nothing claimed", () => expect(unlockedUsd(PERKS, [])).toEqual({ perYear: 0, once: 0 }));
+  it("words each case", () => {
+    expect(savingsText({ perYear: 304, once: 62 })).toBe("You've unlocked about $304 a year, plus $62 one-time");
+    expect(savingsText({ perYear: 304, once: 0 })).toBe("You've unlocked about $304 a year");
+    expect(savingsText({ perYear: 0, once: 38 })).toBe("You've unlocked about $38 one-time");
+    expect(savingsText({ perYear: 0, once: 0 })).toBe("");
+  });
 });

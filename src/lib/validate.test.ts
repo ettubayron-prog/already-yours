@@ -24,6 +24,13 @@ const bad = (o: object) => ok(o as Partial<Perk>);
 
 describe("validatePerks", () => {
   it("accepts a valid perk", () => expect(v([ok()])).toEqual([]));
+  it("needs a period with a dollar value, and no period without one", () => {
+    const priced = { valueUsd: 5, priceSource: "https://example.com" };
+    expect(v([ok(priced)])[0]).toContain("period");
+    expect(v([bad({ ...priced, period: "weekly" })])[0]).toContain("period");
+    expect(v([ok({ period: "year" })])[0]).toContain("period");
+    expect(v([ok({ ...priced, period: "once" })])).toEqual([]);
+  });
   it("rejects a price with no source", () => {
     expect(v([ok({ price: "$5" })])[0]).toContain("priceSource");
     expect(v([ok({ price: "$5", priceSource: "https://example.com" })])).toEqual([]);

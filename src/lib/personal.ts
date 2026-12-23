@@ -54,9 +54,22 @@ export function progress(perks: Perk[], college: Choice, claimed: string[]) {
   return { done: mine.filter((p) => claimed.includes(p.id)).length, total: mine.length };
 }
 
-// Dollar total of claimed perks that have a sourced value.
-export const unlockedUsd = (perks: Perk[], claimed: string[]): number =>
-  Math.round(perks.reduce((sum, p) => sum + (claimed.includes(p.id) ? (p.valueUsd ?? 0) : 0), 0));
+// Dollar totals of claimed perks with a sourced value: recurring ones per year, one-time ones apart.
+export function unlockedUsd(perks: Perk[], claimed: string[]) {
+  let perYear = 0;
+  let once = 0;
+  for (const p of perks) {
+    if (!claimed.includes(p.id) || !p.valueUsd) continue;
+    if (p.period === "once") once += p.valueUsd;
+    else perYear += p.valueUsd * (p.period === "month" ? 12 : 1);
+  }
+  return { perYear: Math.round(perYear), once: Math.round(once) };
+}
+
+export function savingsText({ perYear, once }: ReturnType<typeof unlockedUsd>): string {
+  const parts = [perYear && `$${perYear} a year`, once && `$${once} one-time`].filter(Boolean);
+  return parts.length ? `You've unlocked about ${parts.join(", plus ")}` : "";
+}
 
 // What we send for a search with no results: no digits or emails, 40 characters at most.
 export const cleanQuery = (q: string): string =>
