@@ -32,18 +32,20 @@ export default function CollegePrompt() {
     );
   return (
     <section aria-labelledby="college-q" className={`chooser space-y-2 ${editing ? "editing" : ""}`}>
-      <h2 id="college-q" className="font-bold">What&apos;s your college?</h2>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex items-center justify-between">
+        <h2 id="college-q" className="font-bold">What&apos;s your college?</h2>
+        <button type="button" className="btn-text" onClick={() => choose("all")}>
+          {editing ? "All colleges" : "Skip"}
+        </button>
+      </div>
+      <div className="colleges">
         {QUICK.map((id) => (
           <button key={id} type="button" className="chip" onClick={() => choose(id)}>
-            {collegeLabel(id)}
+            {collegeLabel(id).replace(/ College$/, "")}
           </button>
         ))}
         <button type="button" className="chip" aria-expanded={other} onClick={() => setOther(true)}>
           Other
-        </button>
-        <button type="button" className="btn-text" onClick={() => choose("all")}>
-          {editing ? "All colleges" : "Skip"}
         </button>
       </div>
       {other && (

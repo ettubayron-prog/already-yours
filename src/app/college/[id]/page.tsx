@@ -37,9 +37,6 @@ export default async function CollegePage({ params }: PageProps<"/college/[id]">
         Back to all perks
       </Link>
       <h1 className="promise">{h1}</h1>
-      <div className="max-w-sm">
-        <ShareButton perk={`college-${college.id}`} text={`Perks and discounts for ${short} students`} url={`${SITE_URL}/college/${college.id}`} />
-      </div>
       {own.length ? (
         <section className="space-y-2">
           <h2 className="section-title">
@@ -60,6 +57,9 @@ export default async function CollegePage({ params }: PageProps<"/college/[id]">
         </h2>
         <GroupedPerks perks={cuny} />
       </section>
+      <div className="max-w-sm">
+        <ShareButton perk={`college-${college.id}`} text={`Perks and discounts for ${short} students`} url={`${SITE_URL}/college/${college.id}`} />
+      </div>
     </main>
   );
 }

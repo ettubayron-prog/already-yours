@@ -1,7 +1,7 @@
 "use client";
 
 import { track } from "@vercel/analytics";
-import { startTransition, useDeferredValue, useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import { PERKS } from "@/data/perks";
 import { filterPerks, sortPerks } from "@/lib/filter";
 import { NEEDS, topPicks, type NeedId } from "@/lib/needs";
@@ -21,14 +21,13 @@ export default function PerkList() {
   const search = useRef<HTMLInputElement>(null);
   const choice = useCollege();
   const college = choice === "all" ? "" : choice;
-  const later = useDeferredValue(text);
-  const filtering = !!(later.trim() || need);
+  const filtering = !!(text.trim() || need);
   const wanted = NEEDS.find((n) => n.id === need);
-  const matches = filterPerks(SORTED, { text: later, category: "", college }).filter((p) => !wanted || wanted.match(p));
+  const matches = filterPerks(SORTED, { text: text, category: "", college }).filter((p) => !wanted || wanted.match(p));
   const results = matches.filter((p) => !p.closed);
   const closed = matches.filter((p) => p.closed);
   const mine = available(PERKS, choice);
-  const query = matches.length === 0 ? cleanQuery(later) : "";
+  const query = matches.length === 0 ? cleanQuery(text) : "";
   // Wait for typing to stop, so one search is one event.
   useEffect(() => {
     if (!query) return;
@@ -45,7 +44,7 @@ export default function PerkList() {
             ref={search}
             type="search"
             aria-label="Search perks"
-            placeholder="Search: laptop, food, MetroCard"
+            placeholder="Try: laptop, food"
             value={text}
             onChange={(e) => setText(e.target.value)}
             className="field pr-12 [&::-webkit-search-cancel-button]:appearance-none"

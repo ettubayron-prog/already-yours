@@ -11,7 +11,7 @@ const COST: Record<Perk["cost"], string> = { free: "Free", paid: "Paid", grant: 
 export default function PerkCard({ perk, hidden, morph }: { perk: Perk; hidden?: boolean; morph?: boolean }) {
   const label = COST[perk.cost];
   // "Free loan" already says Free; "$20/hr" still needs Paid.
-  const showLabel = !perk.value.startsWith(label);
+  const showLabel = perk.cost !== "free" && !perk.value.startsWith(label) && !perk.value.endsWith(" off");
   const ticket = (
     <li className="ticket" hidden={hidden}>
       <Link href={`/perks/${perk.id}`} className="ticket-body">
