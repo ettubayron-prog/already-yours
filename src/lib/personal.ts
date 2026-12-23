@@ -40,6 +40,11 @@ export const toggleClaimed = (raw: string, id: string): string => {
   return (ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id]).join(",");
 };
 
+// A college page fills in the choice only for visitors who have not made one (or skipped).
+export function saveCollegeIfUnset(id: CollegeId): void {
+  if (!parseCollege(read("college"))) write("college", id);
+}
+
 // The open perks a student of this college can get.
 export const available = (perks: Perk[], college: Choice): Perk[] =>
   filterPerks(sortPerks(perks), { text: "", category: "", college: college === "all" ? "" : college }).filter((p) => !p.closed);
