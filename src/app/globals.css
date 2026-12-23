@@ -87,6 +87,30 @@ body {
   }
 }
 
+.meter { height: 0.75rem; overflow: hidden; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+.meter > div { height: 100%; transform-origin: left; background: var(--saved); }
+.stamp { display: inline-block; transform: rotate(-10deg); border: 2px solid var(--saved); border-radius: 0.25rem; padding-inline: 0.25rem; color: var(--saved); font-size: 0.8125rem; font-stretch: 85%; font-weight: 900; text-transform: uppercase; }
+
+/* Motion: under 300ms, transform and opacity, nothing tied to scrolling. */
+@media (prefers-reduced-motion: no-preference) {
+  button, .btn, .btn-line, .ticket-body { transition: transform 100ms ease-out; }
+  button:active, .btn:active, .btn-line:active, .ticket-body:active { transform: scale(0.97); }
+  .meter > div { transition: transform 280ms ease-out; }
+  .check path { transition: stroke-dashoffset 200ms ease-out; }
+  .stamp-in { animation: stamp 220ms ease-out; }
+}
+@keyframes stamp {
+  from { transform: rotate(-10deg) scale(1.7); opacity: 0; }
+}
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+  animation-duration: 220ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* The check draws itself; with reduced motion it just appears. */
 .check path {
   stroke-dasharray: 1;

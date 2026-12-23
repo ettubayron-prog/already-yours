@@ -1,7 +1,7 @@
 "use client";
 
 import { track } from "@vercel/analytics";
-import { useDeferredValue, useEffect, useRef, useState } from "react";
+import { startTransition, useDeferredValue, useEffect, useRef, useState } from "react";
 import { PERKS } from "@/data/perks";
 import { filterPerks, sortPerks } from "@/lib/filter";
 import { NEEDS, topPicks, type NeedId } from "@/lib/needs";
@@ -68,7 +68,7 @@ export default function PerkList() {
           <h2 id="need-q" className="font-bold">What do you need?</h2>
           <div className="needs">
             {NEEDS.map((n) => (
-              <button key={n.id} type="button" className="chip" aria-pressed={need === n.id} onClick={() => setNeed(need === n.id ? "" : n.id)}>
+              <button key={n.id} type="button" className="chip" aria-pressed={need === n.id} onClick={() => startTransition(() => setNeed(need === n.id ? "" : n.id))}>
                 {n.label}
               </button>
             ))}
@@ -96,7 +96,7 @@ export default function PerkList() {
             ) : (
               <ul className="tickets">
                 {results.map((p) => (
-                  <PerkCard key={p.id} perk={p} />
+                  <PerkCard key={p.id} perk={p} morph />
                 ))}
               </ul>
             )}
@@ -123,7 +123,7 @@ export default function PerkList() {
             <summary className="min-h-11 cursor-pointer content-center font-semibold">Coming back soon ({closed.length})</summary>
             <ul className="tickets">
               {closed.map((p) => (
-                <PerkCard key={p.id} perk={p} />
+                <PerkCard key={p.id} perk={p} morph />
               ))}
             </ul>
           </details>

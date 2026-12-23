@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import type { Perk } from "@/lib/types";
 import ClaimedCheckbox from "./ClaimedCheckbox";
 import NewBadge from "./NewBadge";
@@ -6,11 +7,12 @@ import NewBadge from "./NewBadge";
 const COST: Record<Perk["cost"], string> = { free: "Free", paid: "Paid", grant: "Grant", discount: "Discount" };
 
 // Every perk is a ticket: name, value and condition on the body, the claim control on the stub.
-export default function PerkCard({ perk, hidden }: { perk: Perk; hidden?: boolean }) {
+// morph: names the ticket so it can slide on filtering and expand into its page. A name must be unique on a page.
+export default function PerkCard({ perk, hidden, morph }: { perk: Perk; hidden?: boolean; morph?: boolean }) {
   const label = COST[perk.cost];
   // "Free loan" already says Free; "$20/hr" still needs Paid.
   const showLabel = !perk.value.startsWith(label);
-  return (
+  const ticket = (
     <li className="ticket" hidden={hidden}>
       <Link href={`/perks/${perk.id}`} className="ticket-body">
         <span className="sr-only">{perk.category}: </span>
@@ -30,4 +32,5 @@ export default function PerkCard({ perk, hidden }: { perk: Perk; hidden?: boolea
       </div>
     </li>
   );
+  return morph ? <ViewTransition name={`ticket-${perk.id}`}>{ticket}</ViewTransition> : ticket;
 }

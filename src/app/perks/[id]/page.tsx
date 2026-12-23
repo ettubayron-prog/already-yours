@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import ClaimedCheckbox from "@/components/ClaimedCheckbox";
 import GetIt from "@/components/GetIt";
 import MoreLikeThis from "@/components/MoreLikeThis";
@@ -35,6 +36,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       <Link href="/" className="link">
         Back to all perks
       </Link>
+      <ViewTransition name={`ticket-${perk.id}`}>
       <header className="ticket-hero">
         <p className="ticket-tag">{perk.category}</p>
         <h1 className="promise">{perk.name}</h1>
@@ -51,6 +53,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
         <p>{perk.summary}</p>
         {perk.closed && <p className="font-bold">Not open right now.</p>}
       </header>
+      </ViewTransition>
       <section>
         <h2 className="section-title">Who can get it</h2>
         <ul className="list-disc space-y-1 pl-5">

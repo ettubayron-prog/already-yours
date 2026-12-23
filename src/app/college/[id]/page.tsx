@@ -47,7 +47,7 @@ export default async function CollegePage({ params }: PageProps<"/college/[id]">
           </h2>
           <ul className="tickets">
             {own.map((p) => (
-              <PerkCard key={p.id} perk={p} />
+              <PerkCard key={p.id} perk={p} morph />
             ))}
           </ul>
         </section>
