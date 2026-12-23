@@ -21,7 +21,7 @@ export default async function Go({ params }: PageProps<"/go/[id]">) {
         <meta httpEquiv="refresh" content={`0;url=${perk.sourceUrl}`} />
       </noscript>
       <p>Opening the official page…</p>
-      <a href={perk.sourceUrl} className="inline-flex min-h-11 items-center font-semibold text-blue-700 underline">
+      <a href={perk.sourceUrl} className="link">
         Tap here if nothing happens
       </a>
     </main>
