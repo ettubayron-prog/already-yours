@@ -107,6 +107,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🧑‍🏫",
+    "keywords": "tutoring, tutor",
     "blurb": "Free peer-led review sessions",
     "tag": "At BMCC",
     "eligibility": [
@@ -258,7 +259,7 @@ export const PERKS: Perk[] = [
     "cost": "discount",
     "value": "Half price",
     "emoji": "🚇",
-    "keywords": "metrocard, omny, subway, bus, train",
+    "keywords": "metrocard, omny, subway, bus, train, mta",
     "openToAll": true,
     "blurb": "Half-price subway and bus",
     "tag": "Low-income NYC",
@@ -1675,7 +1676,7 @@ export const PERKS: Perk[] = [
     "emoji": "🐾",
     "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Free groceries at BMCC",
-    "tag": "BMCC only",
+    "tag": "At BMCC",
     "eligibility": [
       "BMCC students facing food insecurity"
     ],
@@ -1729,7 +1730,7 @@ export const PERKS: Perk[] = [
     "emoji": "🥗",
     "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Free groceries at LaGuardia",
-    "tag": "LaGuardia only",
+    "tag": "At LaGuardia",
     "eligibility": [
       "LaGuardia students",
       "New users register by email first"
@@ -1756,7 +1757,7 @@ export const PERKS: Perk[] = [
     "emoji": "🐎",
     "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Free groceries every other week",
-    "tag": "BCC only",
+    "tag": "At BCC",
     "eligibility": [
       "Bronx Community College students",
       "Shop every other week"
@@ -1764,7 +1765,8 @@ export const PERKS: Perk[] = [
     "summary": "Free groceries, plus emergency food bags and healthy snacks on campus.",
     "howToClaim": [
       "Fill out the BCC HOPE Intake Form",
-      "Check the Market schedule for the next date"
+      "Check the Market schedule for the next date",
+      "Pick up at Nichols Hall, Room 103"
     ],
     "sourceUrl": "https://www.bcc.cuny.edu/campus-resources/bcc-hope/",
     "addedOn": "2026-12-23",
@@ -1777,14 +1779,15 @@ export const PERKS: Perk[] = [
     "colleges": [
       "guttman"
     ],
+    "anyCuny": true,
     "cost": "free",
     "value": "Free",
     "emoji": "🐻",
     "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Free groceries at Guttman",
-    "tag": "Guttman only",
+    "tag": "Any CUNY student",
     "eligibility": [
-      "Guttman students"
+      "Any CUNY student"
     ],
     "summary": "Shelf-stable, refrigerated and frozen food, based on availability.",
     "howToClaim": [
@@ -1817,9 +1820,10 @@ export const PERKS: Perk[] = [
     "summary": "Borrow a laptop or iPad from the library's Media Help Desk.",
     "howToClaim": [
       "Go to the Media Help Desk, E-101",
+      "Read the loan guidelines linked on the page",
       "Return it with the case and power supply"
     ],
-    "sourceUrl": "https://library.laguardia.edu/services/media/equipment-loan-guidelines/",
+    "sourceUrl": "https://library.laguardia.edu/services/media/",
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-23"
   },
@@ -1894,7 +1898,8 @@ export const PERKS: Perk[] = [
     "eligibility": [
       "Enrolled in matriculated courses",
       "Registered with BCC HOPE",
-      "Typed statement and documents"
+      "Typed statement and documents",
+      "Students may receive it only once, depending on the emergency and need"
     ],
     "summary": "Carroll & Milton Petrie grant for rent, medical, childcare and other emergencies.",
     "howToClaim": [
@@ -1927,6 +1932,219 @@ export const PERKS: Perk[] = [
       "Send the documents they email you"
     ],
     "sourceUrl": "https://guttman.cuny.edu/students/connect-center/",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "laguardia-clothing-boutique",
+    "name": "LaGuardia clothing boutique",
+    "category": "Other",
+    "colleges": [
+      "laguardia"
+    ],
+    "cost": "free",
+    "value": "Free",
+    "emoji": "👕",
+    "keywords": "clothes, shoes, baby",
+    "blurb": "Free clothes and baby items",
+    "tag": "At LaGuardia",
+    "eligibility": [
+      "While supplies last"
+    ],
+    "summary": "Free new and gently used clothing, shoes, accessories and baby items.",
+    "howToClaim": [
+      "Ask to visit at Room C-235",
+      "Open daily 10 a.m.–3 p.m."
+    ],
+    "sourceUrl": "https://www.laguardia.edu/cares/",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "laguardia-basic-needs-grant",
+    "name": "LaGuardia basic needs grant",
+    "category": "Money & careers",
+    "colleges": [
+      "laguardia"
+    ],
+    "cost": "grant",
+    "value": "Grant",
+    "emoji": "🤲",
+    "keywords": "rent, money, emergency",
+    "blurb": "Help with rent and bills",
+    "tag": "LaGuardia only",
+    "eligibility": [
+      "LaGuardia degree or continuing education students, full or part time",
+      "Any citizenship status",
+      "Apply for Fall or Spring",
+      "Not after two academic years in a row of awards"
+    ],
+    "summary": "Money for rent, transit, childcare, books, bills or medical costs.",
+    "howToClaim": [
+      "Open the Basic Needs Grant Application on the LaGuardia CARES page",
+      "Send the documents listed for your expense"
+    ],
+    "sourceUrl": "https://www.laguardia.edu/cares/",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "guttman-hot-meals",
+    "name": "Guttman hot lunch",
+    "category": "Food",
+    "colleges": [
+      "guttman"
+    ],
+    "cost": "free",
+    "value": "Free",
+    "emoji": "🍱",
+    "keywords": "meal, lunch, food, hungry",
+    "blurb": "One hot lunch each week",
+    "tag": "At Guttman",
+    "eligibility": [
+      "Offered in the Fall 1 and Spring 1 terms"
+    ],
+    "summary": "A prepared hot meal once a week in the Grizzly Pantry.",
+    "howToClaim": [
+      "Go to the Grizzly Pantry, Room LL006A",
+      "Pick up your lunch"
+    ],
+    "sourceUrl": "https://guttman.cuny.edu/students/connect-center/",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "wsj-academic-pass",
+    "name": "Wall Street Journal",
+    "category": "Research & academic",
+    "colleges": "all",
+    "cost": "free",
+    "value": "Free",
+    "emoji": "🗞️",
+    "keywords": "news, newspaper, wsj",
+    "blurb": "News site and app",
+    "eligibility": [
+      "CUNY students, faculty and staff"
+    ],
+    "summary": "Full digital Wall Street Journal (normally $39 a month).",
+    "howToClaim": [
+      "Open the CUNY Wall Street Journal guide",
+      "Choose the registration page",
+      "Sign in with CUNY Login and create your account"
+    ],
+    "sourceUrl": "https://guides.cuny.edu/wsj",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23",
+    "price": "$39/mo",
+    "priceSource": "https://guides.cuny.edu/wsj",
+    "valueUsd": 39,
+    "period": "month"
+  },
+  {
+    "id": "bmcc-lunch-discounts",
+    "name": "BMCC lunch discounts",
+    "category": "Food",
+    "colleges": [
+      "bmcc"
+    ],
+    "cost": "discount",
+    "value": "10–15% off",
+    "emoji": "🥯",
+    "keywords": "restaurant, coffee, bagel, discount",
+    "blurb": "Cheaper food near campus",
+    "tag": "BMCC only",
+    "eligibility": [
+      "Show a valid BMCC student ID"
+    ],
+    "summary": "BQ Bagels 15%, Joe & the Juice 15% (app), Hummus & Pita, Van Leeuwen and Zucker's 10%.",
+    "howToClaim": [
+      "Check the BMCC discounts page",
+      "Show your BMCC ID when you pay"
+    ],
+    "sourceUrl": "https://www.bmcc.cuny.edu/student-affairs/discounts/",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "hunter-laptop-loan",
+    "name": "Hunter laptop loan",
+    "category": "Other",
+    "colleges": [
+      "hunter"
+    ],
+    "cost": "free",
+    "value": "Free loan",
+    "emoji": "🧑‍💻",
+    "keywords": "computer, ipad, tablet, laptop, chromebook",
+    "blurb": "Borrow a laptop or iPad",
+    "tag": "Hunter only",
+    "eligibility": [
+      "Current Hunter students",
+      "No fines or blocks on your library account",
+      "Bring your Hunter ID and a second photo ID",
+      "First come, first served; some models may all be out",
+      "Fees if late, lost or damaged"
+    ],
+    "summary": "Borrow laptops, Chromebooks or iPads from the Hunter libraries.",
+    "howToClaim": [
+      "Go to the Technology Loan Desk, Cooperman Library, 3rd floor",
+      "Show both IDs",
+      "Sign the loan agreement"
+    ],
+    "sourceUrl": "https://library.hunter.cuny.edu/technology-loans",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "csi-emergency-grant",
+    "name": "CSI emergency grant",
+    "category": "Money & careers",
+    "colleges": [
+      "csi"
+    ],
+    "cost": "grant",
+    "value": "Grant",
+    "emoji": "🐬",
+    "keywords": "rent, money, emergency",
+    "blurb": "Help with a sudden crisis",
+    "tag": "CSI only",
+    "eligibility": [
+      "Matriculated CSI student (enrolled in a degree program)",
+      "Good academic and financial standing",
+      "Sudden, documented emergency",
+      "One application per academic year"
+    ],
+    "summary": "Carroll and Milton Petrie grant. The page says the average award is $500–$2,000.",
+    "howToClaim": [
+      "Read the rules on the Emergency Funding page",
+      "Apply with documents that show the emergency"
+    ],
+    "sourceUrl": "https://www.csi.cuny.edu/campus-life/student-services/emergency-funding",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "csi-health-center",
+    "name": "CSI Health Center",
+    "category": "Health",
+    "colleges": [
+      "csi"
+    ],
+    "cost": "free",
+    "value": "Free",
+    "emoji": "🩺",
+    "keywords": "doctor, nurse, health",
+    "blurb": "Free health visits on campus",
+    "tag": "CSI only",
+    "eligibility": [
+      "Registered CSI students"
+    ],
+    "summary": "Confidential health and wellness services at no cost.",
+    "howToClaim": [
+      "Call 718-982-3045 or go to Room 1C-112",
+      "Walk in if staff are free, Mon–Fri 9–5"
+    ],
+    "sourceUrl": "https://www.csi.cuny.edu/campus-life/student-services/health-and-wellness-services",
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-23"
   }

@@ -46,7 +46,7 @@ describe("BMCC selected (real data)", () => {
       expect(ids).toContain(id);
   });
   it("lists BMCC's own perks, then all-CUNY, then other campuses", () => {
-    expect(ids.slice(0, 4).sort()).toEqual(["bmcc-counseling", "bmcc-panther-pantry", "bmcc-student-laptop-loaner", "bmcc-supplemental-instruction"]);
+    expect(ids.slice(0, 5).sort()).toEqual(["bmcc-counseling", "bmcc-lunch-discounts", "bmcc-panther-pantry", "bmcc-student-laptop-loaner", "bmcc-supplemental-instruction"]);
     expect(ids.indexOf("cuny-resource-centers")).toBeLessThan(ids.indexOf("baruch-bearcat-food-pantry"));
     expect(ids.indexOf("microsoft-365")).toBeLessThan(ids.indexOf("baruch-bearcat-food-pantry"));
   });
@@ -164,4 +164,26 @@ describe("campus perks checked Dec 23", () => {
     ["guttman", "guttman-grizzly-pantry"],
     ["guttman", "guttman-emergency-grant"],
   ] as const)("%s lists %s", (college, id) => expect(filterPerks(PERKS, q({ college })).map((p) => p.id)).toContain(id));
+});
+
+describe("v2 data", () => {
+  const find = (text: string) => filterPerks(PERKS, q({ text })).map((p) => p.id);
+  const get = (id: string) => PERKS.find((p) => p.id === id)!;
+  it.each([
+    ["mta", "fair-fares-half-price-transit"],
+    ["tutoring", "bmcc-supplemental-instruction"],
+    ["i need food", "bmcc-panther-pantry"],
+    ["food near me", "bmcc-panther-pantry"],
+  ])("%s finds %s", (text, id) => expect(find(text)).toContain(id));
+  it("opens the Guttman pantry to any CUNY student", () =>
+    expect(get("guttman-grizzly-pantry")).toMatchObject({ anyCuny: true, tag: "Any CUNY student" }));
+  it("says At, not only, where the page states no restriction", () => {
+    for (const id of ["bmcc-panther-pantry", "laguardia-food-pantry", "bcc-hope-market"]) expect(get(id).tag).toMatch(/^At /);
+  });
+  it("has the Market room and the grant limit", () => {
+    expect(get("bcc-hope-market").howToClaim.join(" ")).toContain("Nichols Hall, Room 103");
+    expect(get("bcc-petrie-emergency-grant").eligibility!.join(" ")).toContain("only once");
+  });
+  it.each(["laguardia-clothing-boutique", "laguardia-basic-needs-grant", "guttman-hot-meals", "wsj-academic-pass",
+    "bmcc-lunch-discounts", "hunter-laptop-loan", "csi-emergency-grant", "csi-health-center"])("lists %s", (id) => expect(get(id)).toBeDefined());
 });
