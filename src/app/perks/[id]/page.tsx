@@ -27,6 +27,10 @@ export async function generateMetadata({ params }: PageProps<"/perks/[id]">): Pr
   return perk ? { title: `${perk.name} | CUNY Perks`, description: perk.summary } : { title: "CUNY Perks" };
 }
 
+// "Room S-230" must not break at its hyphen.
+const keepRooms = (text: string) =>
+  text.split(/(Room [\w.-]*\w)/i).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part));
+
 export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
   const perk = find((await params).id);
   if (!perk) notFound();
@@ -66,9 +70,14 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
         <h2 className="section-title">How to get it</h2>
         <ol className="list-decimal space-y-2 pl-6 wrap-break-word">
           {perk.howToClaim.map((i) => (
-            <li key={i}>{i}</li>
+            <li key={i}>{keepRooms(i)}</li>
           ))}
         </ol>
+        {perk.hours && (
+          <p className="mt-2">
+            <b>Hours:</b> {keepRooms(perk.hours)}
+          </p>
+        )}
       </section>
       <section>
         <h2 className="section-title">Official source</h2>

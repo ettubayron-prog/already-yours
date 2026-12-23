@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PERKS } from "../data/perks";
-import { byCategory, NEEDS, topPicks } from "./needs";
+import { byCategory, NEEDS, shownCount, topPicks } from "./needs";
 import { available } from "./personal";
 
 const ids = (need: string) => PERKS.filter(NEEDS.find((n) => n.id === need)!.match).map((p) => p.id);
@@ -46,5 +46,23 @@ describe("plain English", () => {
       if (/FAFSA/.test(t)) expect(t, p.id).toContain("financial aid form");
       expect(t, p.id).not.toMatch(/food insecur/i);
     }
+  });
+});
+
+describe("final fixes", () => {
+  const get = (id: string) => PERKS.find((p) => p.id === id)!;
+  it("shows a group of 6 or fewer whole", () => expect([shownCount(3), shownCount(6), shownCount(7)]).toEqual([3, 6, 4]));
+  it("picks the Wall Street Journal instead of Adobe Express", () => {
+    const ids = topPicks(PERKS).map((p) => p.id);
+    expect(ids).toContain("wsj-academic-pass");
+    expect(ids).not.toContain("adobe-express");
+  });
+  it("states Hunter's real fines", () => {
+    const text = get("hunter-laptop-loan").eligibility!.join(" ");
+    for (const part of ["$40 per hour", "$10 per 15 minutes", "$50 per day", "$1,000 to $2,000", "degree program"]) expect(text).toContain(part);
+  });
+  it("keeps opening hours out of the numbered steps", () => {
+    for (const p of PERKS) for (const step of p.howToClaim) expect(step, p.id).not.toMatch(/\b(Mon|Tue|Wed|Thu|Fri)\b|Open daily|\d [ap]\.m\./);
+    expect(get("bmcc-panther-pantry").hours).toContain("Mon–Fri");
   });
 });

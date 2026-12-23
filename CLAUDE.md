@@ -20,3 +20,6 @@
 - Do not let typing start a view transition (no `useDeferredValue` on the search box): it dropped keystrokes.
 - A hidden notice in a page's HTML ("programs are now CLOSED") is not a status. Check it is visible before setting `closed`.
 - Pushing `main` publishes the site. Work on a branch until the owner says "go".
+- Say "Got it", not "Claim": the box only records that the student already has the perk. The storage key stays `claimed`.
+- Opening hours go in `hours`, never as a numbered step.
+- A loan perk must list the late, loss and damage fees its source states.

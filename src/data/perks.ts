@@ -604,9 +604,10 @@ export const PERKS: Perk[] = [
     ],
     "summary": "Free exhibitions in Hudson Yards.",
     "howToClaim": [
-      "Go to 545 West 30th St (closed Mondays)",
+      "Go to 545 West 30th St",
       "Show your CUNY ID"
     ],
+    "hours": "Closed Mondays",
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-18"
@@ -1024,8 +1025,9 @@ export const PERKS: Perk[] = [
     "summary": "Take what you need for a family of up to four.",
     "howToClaim": [
       "Book a time on the page",
-      "Go to Hoffman Lounge, NAC building (Mon–Fri, 10–4)"
+      "Go to Hoffman Lounge, NAC building"
     ],
+    "hours": "Mon–Fri 10–4",
     "sourceUrl": "https://www.ccny.cuny.edu/bennysfoodpantry",
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-18"
@@ -1052,9 +1054,10 @@ export const PERKS: Perk[] = [
     "summary": "Free food for students and their families.",
     "howToClaim": [
       "Fill out the intake form once a semester",
-      "Book through the Calendly link (Mon–Thu); winter session is walk-in",
+      "Book through the Calendly link; winter session is walk-in",
       "Bring your CUNY ID"
     ],
+    "hours": "Mon–Thu",
     "sourceUrl": "https://www.citytech.cuny.edu/student-life/food-pantry.aspx",
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-18"
@@ -1080,9 +1083,10 @@ export const PERKS: Perk[] = [
     "summary": "Free food, snacks and emergency food vouchers.",
     "howToClaim": [
       "Book on Plentiful",
-      "Check in at AC-1G06 (Mon–Fri, 10–4)",
+      "Check in at AC-1G06",
       "After hours: email foodpantry@york.cuny.edu"
     ],
+    "hours": "Mon–Fri 10–4",
     "sourceUrl": "https://www.york.cuny.edu/food-pantry",
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-18"
@@ -1133,8 +1137,9 @@ export const PERKS: Perk[] = [
     "summary": "Grocery bags by appointment; snacks twice a week without one.",
     "howToClaim": [
       "Book a pickup with the online scheduler",
-      "Old Gym Building B015A (Wed and Thu)"
+      "Old Gym Building B015A"
     ],
+    "hours": "Wed and Thu",
     "sourceUrl": "https://lcw.lehman.edu/student-affairs/basic-needs-center/food-bank/",
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-18"
@@ -1265,7 +1270,7 @@ export const PERKS: Perk[] = [
     "blurb": "Emergency bills paid, no repayment",
     "tag": "Queens College only",
     "eligibility": [
-      "Matriculated (in a degree program), good grades standing",
+      "Matriculated (in a degree program), good academic standing",
       "Pursue other financial aid first",
       "$3,000 lifetime maximum",
       "Not tuition, fees, personal debt or legal fees",
@@ -1494,8 +1499,9 @@ export const PERKS: Perk[] = [
     "summary": "Gently used blazers, pants, dresses, ties and shoes.",
     "howToClaim": [
       "Book on the page or email basic.needs@lehman.cuny.edu",
-      "Bring a bag to Old Gym Suite 302 (Wed 10–7:45, Thu 10–4:45)"
+      "Bring a bag to Old Gym Suite 302"
     ],
+    "hours": "Wed 10–7:45, Thu 10–4:45",
     "sourceUrl": "https://www.lehman.edu/student-affairs/basic-needs-center/career-closet/",
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-18"
@@ -1571,10 +1577,11 @@ export const PERKS: Perk[] = [
     "summary": "One laptop per student, no fee listed.",
     "howToClaim": [
       "Reserve at bmcc.webcheckout.net with CUNY Login",
-      "Pick up within 5 business days: 199 Chambers St, S-135, Tue–Thu 9:30–4:30",
+      "Pick up within 5 business days: 199 Chambers St, S-135",
       "Bring proof of registration",
       "Confirm the room (page also lists S-141): loaner@bmcc.cuny.edu"
     ],
+    "hours": "Pickup Tue–Thu 9:30–4:30",
     "sourceUrl": "https://www.bmcc.cuny.edu/irt/it/student-laptop-loaner",
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-18"
@@ -1674,9 +1681,9 @@ export const PERKS: Perk[] = [
     "summary": "Non-perishable, refrigerated and frozen food to take home, including halal, vegan and gluten-free.",
     "howToClaim": [
       "Walk into the ARC, 199 Chambers St., Room S-230",
-      "Meet with staff to be assessed",
-      "Open Mon–Fri 8 a.m.–6:30 p.m.; Saturday hours vary, check first"
+      "Meet with staff to be assessed"
     ],
+    "hours": "Mon–Fri 8 a.m.–6:30 p.m. Saturday hours vary, check first.",
     "sourceUrl": "https://www.bmcc.cuny.edu/student-affairs/arc/panther-pantry/",
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-23"
@@ -1701,10 +1708,11 @@ export const PERKS: Perk[] = [
     ],
     "summary": "Free groceries from the John Jay Wellness Center.",
     "howToClaim": [
-      "Visit the Wellness Center, L68.00NB, Mon–Thu 10 a.m.–3 p.m.",
+      "Visit the Wellness Center, L68.00NB",
       "Show your student ID",
       "Do the short check-in interview"
     ],
+    "hours": "Mon–Thu 10 a.m.–3 p.m.",
     "sourceUrl": "https://www.jjay.cuny.edu/student-life/wellness-center/food-pantry",
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-23"
@@ -1730,8 +1738,9 @@ export const PERKS: Perk[] = [
     "howToClaim": [
       "Email laguardiacares@lagcc.cuny.edu to register",
       "Order online through PantrySoft",
-      "Pick up Mon–Fri 9–5 at C-235, or from evening lockers"
+      "Pick up at C-235, or from evening lockers"
     ],
+    "hours": "Mon–Fri 9–5 at C-235",
     "sourceUrl": "https://www.laguardia.edu/cares/",
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-23"
@@ -1782,8 +1791,9 @@ export const PERKS: Perk[] = [
     ],
     "summary": "Shelf-stable, refrigerated and frozen food, based on availability.",
     "howToClaim": [
-      "Go to room LL006A, Mon–Fri 9 a.m.–5 p.m."
+      "Go to room LL006A"
     ],
+    "hours": "Mon–Fri 9 a.m.–5 p.m.",
     "sourceUrl": "https://guttman.cuny.edu/students/connect-center/",
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-23"
@@ -1944,9 +1954,9 @@ export const PERKS: Perk[] = [
     ],
     "summary": "Free new and gently used clothing, shoes, accessories and baby items.",
     "howToClaim": [
-      "Ask to visit at Room C-235",
-      "Open daily 10 a.m.–3 p.m."
+      "Ask to visit at Room C-235"
     ],
+    "hours": "Daily 10 a.m.–3 p.m.",
     "sourceUrl": "https://www.laguardia.edu/cares/",
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-23"
@@ -2071,12 +2081,16 @@ export const PERKS: Perk[] = [
     "tag": "Hunter only",
     "eligibility": [
       "Current Hunter students",
+      "For laptops: matriculated (in a degree program)",
       "No fines or blocks on your library account",
       "Bring your Hunter ID and a second photo ID",
       "First come, first served; some models may all be out",
-      "Fees if late, lost or damaged"
+      "Late laptop: $40 per hour, plus $10 per 15 minutes",
+      "Late iPad: $50 per day",
+      "Lost or damaged laptop: $1,000 to $2,000",
+      "Lost or damaged iPad: $500"
     ],
-    "summary": "Borrow laptops, Chromebooks or iPads from the Hunter libraries.",
+    "summary": "Borrow laptops, Chromebooks or iPads. Most laptop loans are 3 hours or all day.",
     "howToClaim": [
       "Go to the Technology Loan Desk, Cooperman Library, 3rd floor",
       "Show both IDs",
@@ -2133,8 +2147,9 @@ export const PERKS: Perk[] = [
     "summary": "Confidential health and wellness services at no cost.",
     "howToClaim": [
       "Call 718-982-3045 or go to Room 1C-112",
-      "Walk in if staff are free, Mon–Fri 9–5"
+      "Walk in if staff are free"
     ],
+    "hours": "Mon–Fri 9–5",
     "sourceUrl": "https://www.csi.cuny.edu/campus-life/student-services/health-and-wellness-services",
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-23"

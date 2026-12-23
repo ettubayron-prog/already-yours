@@ -19,9 +19,9 @@ npm run check-links   # open every sourceUrl and report dead ones
 
 ## How the pages work
 
-- Every perk is drawn as a ticket (`PerkCard`): name, value and condition on the body, the claim box on the stub.
+- Every perk is drawn as a ticket (`PerkCard`): name, value and condition on the body, the "Got it?" box on the stub.
 - `src/lib/needs.ts` holds the need buttons, the group order (food and money first, museums last), the five first picks and which claims stay quiet.
-- The full list shows 4 tickets per group. The rest are in the HTML but hidden, so search engines still see the links.
+- A group of 6 or fewer tickets is shown whole; a longer one shows 4. The rest are in the HTML but hidden, so search engines still see the links.
 - Motion is CSS plus React `ViewTransition`, under 300ms, and off with `prefers-reduced-motion`.
 - `node scripts/icons.mjs` redraws the app icons.
 
@@ -51,6 +51,7 @@ Perks live in `src/data/perks.ts`. Each entry has 13 required fields:
 
 And these optional fields:
 
+- `hours`: opening or pickup hours. Keep them out of `howToClaim`.
 - `price` and `priceSource`: the normal public price, struck through on the perk page, and the page that states it.
 - `valueUsd`: dollar figure exactly as the source states it (needs `priceSource`); feeds the "Savings" line.
 - `period`: `year`, `month` or `once`, required with `valueUsd`. Monthly is counted x12 per year; one-time is shown apart.

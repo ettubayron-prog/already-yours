@@ -38,6 +38,7 @@ export type Perk = {
   eligibility?: string[]; // conditions stated by the source, one short bullet each
   expires?: string; // YYYY-MM-DD, only when the source states an end date
   summary: string; // one line
+  hours?: string; // opening or pickup hours, shown apart from the steps
   howToClaim: string[];
   sourceUrl: string; // https only
   addedOn: string; // YYYY-MM-DD, the day the perk entered this list

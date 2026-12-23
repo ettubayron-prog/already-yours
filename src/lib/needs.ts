@@ -19,10 +19,13 @@ export type NeedId = (typeof NEEDS)[number]["id"];
 const ORDER: Category[] = ["Food", "Money & careers", "Software", "Health", "Transit", "Research & academic", "Other", "Museums & culture"];
 export const groupName = (c: Category): string => (c === "Other" ? "Laptops and more" : c);
 
+// A group of 6 or fewer is shown whole; a longer one starts with 4.
+export const shownCount = (total: number): number => (total <= 6 ? total : 4);
+
 export const byCategory = (perks: Perk[]) =>
   ORDER.map((category) => ({ category, perks: perks.filter((p) => p.category === category) })).filter((g) => g.perks.length);
 
-const PICKS = ["microsoft-365", "nyt-digital-pass", "linkedin-learning", "adobe-express", "911-museum-free-cuny"];
+const PICKS = ["microsoft-365", "nyt-digital-pass", "linkedin-learning", "wsj-academic-pass", "911-museum-free-cuny"];
 export const topPicks = (perks: Perk[]): Perk[] => PICKS.flatMap((id) => perks.filter((p) => p.id === id));
 
 // Counseling, crisis and emergency money: claiming these gets no celebration.

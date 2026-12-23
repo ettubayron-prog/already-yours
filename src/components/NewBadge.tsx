@@ -6,5 +6,11 @@ import { useToday } from "./usePersonal";
 
 export default function NewBadge({ perk }: { perk: Perk }) {
   if (!isNew(perk, useToday())) return null;
-  return <span className="ml-2 inline-block rounded bg-(--marigold) px-2 align-middle text-sm font-bold">New</span>;
+  // A plain space, not a margin: it collapses when the badge wraps, so the badge lines up with the name.
+  return (
+    <>
+      {" "}
+      <span className="inline-block rounded bg-(--marigold) px-2 align-middle text-sm font-bold">New</span>
+    </>
+  );
 }

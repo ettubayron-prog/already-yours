@@ -12,6 +12,8 @@ export default function ClaimedCheckbox({ id, name, compact }: { id: string; nam
   // Counseling, crisis and emergency help: no stamp, only the plain check.
   const quiet = PERKS.some((p) => p.id === id && isSensitive(p));
 
+  const ask = compact ? "Got it?" : "I got this";
+
   function toggle() {
     write("claimed", toggleClaimed(read("claimed"), id));
     setFresh(!checked);
@@ -26,11 +28,13 @@ export default function ClaimedCheckbox({ id, name, compact }: { id: string; nam
         </svg>
       </span>
       {checked && !quiet ? (
-        <span aria-hidden className={`stamp ${fresh ? "stamp-in" : ""}`}>Claimed</span>
+        <span aria-hidden className={`stamp ${fresh ? "stamp-in" : ""}`}>Got it</span>
       ) : (
-        <span aria-hidden>{checked ? "Claimed" : compact ? "Claim" : "Mark as claimed"}</span>
+        <span aria-hidden>{checked ? "Got it" : ask}</span>
       )}
-      <span className="sr-only">Mark {name} as claimed</span>
+      <span className="sr-only">
+        {ask} {name}
+      </span>
     </label>
   );
 }
