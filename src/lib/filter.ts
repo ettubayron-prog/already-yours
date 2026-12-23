@@ -8,13 +8,17 @@ export function filterPerks(
   const mine = (p: Perk) => !!college && p.colleges !== "all" && p.colleges.includes(college);
   const replaced = new Set(perks.filter(mine).map((p) => p.replaces));
   const text = q.text.trim().toLowerCase();
-  return perks.filter(
+  // With a college picked: its own perks, then the ones for all of CUNY, then other campuses.
+  const group = (p: Perk) => (p.colleges === "all" || (p.anyCuny && p.colleges.length > 1) ? 1 : mine(p) ? 0 : 2);
+  const shown = perks.filter(
     (p) =>
       (!q.category || p.category === q.category) &&
       (!college || p.colleges === "all" || p.anyCuny || mine(p)) &&
       !replaced.has(p.id) &&
       (!text || `${p.name} ${p.blurb} ${p.summary} ${p.category} ${p.keywords ?? ""}`.toLowerCase().includes(text)),
   );
+  // Stable sort, so the incoming order holds inside each group.
+  return college ? shown.sort((a, b) => group(a) - group(b)) : shown;
 }
 
 export const openToAllCuny = (p: Perk): boolean => p.colleges === "all" || !!p.anyCuny;

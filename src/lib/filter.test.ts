@@ -22,7 +22,7 @@ describe("filterPerks", () => {
     for (const text of ["(", "*", "["]) expect(filterPerks(perks, q({ text }))).toEqual([]);
   });
   it('college filter keeps "all" perks and perks listing that college', () =>
-    expect(filterPerks(perks, q({ college: "bmcc" }))).toEqual([all, bm]));
+    expect(filterPerks(perks, q({ college: "bmcc" }))).toEqual([bm, all]));
   it("category filter", () => expect(filterPerks(perks, q({ category: "Health" }))).toEqual([ba]));
   it("category plus college plus text combine with AND", () => {
     expect(filterPerks(perks, q({ category: "Transit", college: "bmcc", text: "rides" }))).toEqual([bm]);
@@ -43,6 +43,11 @@ describe("BMCC selected (real data)", () => {
       "hostos-financial-empowerment-center",
     ])
       expect(ids).toContain(id);
+  });
+  it("lists BMCC's own perks, then all-CUNY, then other campuses", () => {
+    expect(ids.slice(0, 3).sort()).toEqual(["bmcc-counseling", "bmcc-student-laptop-loaner", "bmcc-supplemental-instruction"]);
+    expect(ids.indexOf("cuny-resource-centers")).toBeLessThan(ids.indexOf("baruch-bearcat-food-pantry"));
+    expect(ids.indexOf("microsoft-365")).toBeLessThan(ids.indexOf("baruch-bearcat-food-pantry"));
   });
   it("excludes perks restricted to another college", () => expect(ids).not.toContain("lehman-food-bank"));
   it("shows one counseling entry: BMCC's", () => {

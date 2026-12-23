@@ -43,7 +43,7 @@ describe("sharing", () => {
   it("suggests only same-category perks the visitor can get", () => {
     const ids = (c: "" | "bmcc") => moreLikeThis([...perks, p("e")], p("a"), c).map((x) => x.id);
     expect(ids("")).toEqual(["e"]);
-    expect(ids("bmcc")).toEqual(["e", "b"]);
+    expect(ids("bmcc")).toEqual(["b", "e"]);
   });
 });
 
