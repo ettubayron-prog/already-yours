@@ -1601,7 +1601,10 @@ export const PERKS: Perk[] = [
     "tag": "City Tech only",
     "eligibility": [
       "Enrolled City Tech students without a computer or internet",
-      "City Tech ID for pickup"
+      "City Tech ID for pickup",
+      "Lost device: you pay its original price",
+      "Damage: you pay the repair cost",
+      "Unpaid costs put a hold on your account"
     ],
     "summary": "Keep it while enrolled; Chromebook and hotspot guides too.",
     "howToClaim": [
@@ -1611,7 +1614,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.citytech.cuny.edu/device-loan",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-23"
   },
   {
     "id": "baruch-technology-loan",
