@@ -8,8 +8,15 @@
 - Check for a university-wide license before listing software as one college's perk.
 - Closed or reopening programs get `closed: true` and are not counted in "N perks".
 - Money you apply for is `cost: "grant"`, a paid internship is `"paid"`. Neither is "Free".
-- Every perk needs a `value` (from its source) and its own `emoji`; `featured`/`startHere` only for perks open to every student.
+- Every perk needs a `value` (from its source) and its own `emoji`.
 - Visitor state (college, claimed) lives only in `localStorage` through `src/lib/personal.ts`. It is never sent anywhere.
 - Static export writes `opengraph-image` with no extension; `vercel.json` must set its Content-Type. Check it after the next deploy with `curl -I`.
 - Analytics events (`perk_open`, `get_it_click`, `share_click`, `search_no_results`) need Vercel Pro to show up. Claimed state is never tracked.
 - A local Lighthouse run loses Best Practices points because `/_vercel/insights` only exists on Vercel.
+- The five "New to CUNY?" picks (`PICKS` in `src/lib/needs.ts`) must be open to every student.
+- "What do you need?" buttons match by category, cost, the `laptop` keyword or an id list in `src/lib/needs.ts`. A new money or job perk may need its id there.
+- Explain SNAP, matriculated and FAFSA in a few words wherever a perk uses them (tests check it).
+- A `ViewTransition` name must be unique on a page: only the grouped list, search results and own-college tickets pass `morph`, never the first picks.
+- Do not let typing start a view transition (no `useDeferredValue` on the search box): it dropped keystrokes.
+- A hidden notice in a page's HTML ("programs are now CLOSED") is not a status. Check it is visible before setting `closed`.
+- Pushing `main` publishes the site. Work on a branch until the owner says "go".

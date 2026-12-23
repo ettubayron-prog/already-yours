@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ettubayron-prog/cuny-perks/actions/workflows/ci.yml/badge.svg)](https://github.com/ettubayron-prog/cuny-perks/actions/workflows/ci.yml)
 
-A mobile-first site that lists the free perks CUNY students can get (software, transit, museums, health, food, money help and more), with search and filters, so students do not have to dig through dozens of college pages.
+A mobile-first site that lists the free perks CUNY students can get (software, transit, museums, health, food, money help and more), with a college picker, search and "What do you need?" buttons, so students do not have to dig through dozens of college pages.
 
 Accuracy rule: a perk is listed only if an official page confirms it. Every entry links to that page and shows the day it was last checked. If no official page confirms a perk, it stays off the site.
 
@@ -14,7 +14,20 @@ This site is not affiliated with CUNY and uses no CUNY logos.
 npm install
 npm run dev     # http://localhost:3000
 npm test        # unit tests
+npm run check-links   # open every sourceUrl and report dead ones
 ```
+
+## How the pages work
+
+- Every perk is drawn as a ticket (`PerkCard`): name, value and condition on the body, the claim box on the stub.
+- `src/lib/needs.ts` holds the need buttons, the group order (food and money first, museums last), the five first picks and which claims stay quiet.
+- The full list shows 4 tickets per group. The rest are in the HTML but hidden, so search engines still see the links.
+- Motion is CSS plus React `ViewTransition`, under 300ms, and off with `prefers-reduced-motion`.
+- `node scripts/icons.mjs` redraws the app icons.
+
+## Weekly link check
+
+`.github/workflows/links.yml` runs every Monday. A 404, 410 or unknown domain opens (or updates) one issue called "Broken perk links". 403s and timeouts are listed as "check by hand", because some CUNY sites block bots.
 
 ## Add a perk
 
@@ -83,7 +96,7 @@ Rules:
 
 ## Press screenshots
 
-`.github/workflows/screenshots.yml` takes two screenshots of the live site once a day (or from the Actions tab) and commits them to `public/press/` when they change. Run `git pull` before you push. They show a new version only after `npx vercel --prod`.
+`.github/workflows/screenshots.yml` takes two screenshots of the live site once a day (or from the Actions tab) and commits them to `public/press/` when they change. Run `git pull` before you push. Pushing `main` deploys to Vercel, so they show a new version on the next run after that.
 
 ## SUGGEST_FORM_URL and PORTFOLIO_URL
 
