@@ -46,7 +46,7 @@ describe("BMCC selected (real data)", () => {
       expect(ids).toContain(id);
   });
   it("lists BMCC's own perks, then all-CUNY, then other campuses", () => {
-    expect(ids.slice(0, 3).sort()).toEqual(["bmcc-counseling", "bmcc-student-laptop-loaner", "bmcc-supplemental-instruction"]);
+    expect(ids.slice(0, 4).sort()).toEqual(["bmcc-counseling", "bmcc-panther-pantry", "bmcc-student-laptop-loaner", "bmcc-supplemental-instruction"]);
     expect(ids.indexOf("cuny-resource-centers")).toBeLessThan(ids.indexOf("baruch-bearcat-food-pantry"));
     expect(ids.indexOf("microsoft-365")).toBeLessThan(ids.indexOf("baruch-bearcat-food-pantry"));
   });
@@ -149,4 +149,19 @@ describe("plurals, filler words and aliases (real data)", () => {
     for (const text of ["mec", "bc"]) expect(filterPerks([words], q({ text }))).toEqual([]);
     expect(COLLEGES.find((c) => c.id === "laguardia")).toMatchObject({ aliases: ["LAGCC"] });
   });
+});
+
+describe("campus perks checked Dec 23", () => {
+  it.each([
+    ["bmcc", "bmcc-panther-pantry"],
+    ["john-jay", "john-jay-food-pantry"],
+    ["john-jay", "john-jay-emergency-grant"],
+    ["laguardia", "laguardia-food-pantry"],
+    ["laguardia", "laguardia-laptop-loan"],
+    ["bronx", "bcc-hope-market"],
+    ["bronx", "bcc-device-loan"],
+    ["bronx", "bcc-petrie-emergency-grant"],
+    ["guttman", "guttman-grizzly-pantry"],
+    ["guttman", "guttman-emergency-grant"],
+  ] as const)("%s lists %s", (college, id) => expect(filterPerks(PERKS, q({ college })).map((p) => p.id)).toContain(id));
 });

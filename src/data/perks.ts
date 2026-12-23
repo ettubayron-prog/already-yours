@@ -1662,5 +1662,272 @@ export const PERKS: Perk[] = [
     "sourceUrl": "https://education.github.com/pack",
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-19"
+  },
+  {
+    "id": "bmcc-panther-pantry",
+    "name": "Panther Pantry",
+    "category": "Food",
+    "colleges": [
+      "bmcc"
+    ],
+    "cost": "free",
+    "value": "Free",
+    "emoji": "🐾",
+    "keywords": "groceries, free food, hungry, pantry",
+    "blurb": "Free groceries at BMCC",
+    "tag": "BMCC only",
+    "eligibility": [
+      "BMCC students facing food insecurity"
+    ],
+    "summary": "Non-perishable, refrigerated and frozen food to take home, including halal, vegan and gluten-free.",
+    "howToClaim": [
+      "Walk into the ARC, 199 Chambers St., Room S-230",
+      "Meet with staff to be assessed",
+      "Open Mon–Fri 8 a.m.–6:30 p.m.; Saturday hours vary, check first"
+    ],
+    "sourceUrl": "https://www.bmcc.cuny.edu/student-affairs/arc/panther-pantry/",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "john-jay-food-pantry",
+    "name": "John Jay Food Pantry",
+    "category": "Food",
+    "colleges": [
+      "john-jay"
+    ],
+    "cost": "free",
+    "value": "Free",
+    "emoji": "🥦",
+    "keywords": "groceries, free food, hungry, pantry",
+    "blurb": "Free groceries, once a week",
+    "tag": "John Jay only",
+    "eligibility": [
+      "Currently enrolled John Jay students",
+      "Proof of enrollment once per semester",
+      "One visit per week"
+    ],
+    "summary": "Free groceries from the John Jay Wellness Center.",
+    "howToClaim": [
+      "Visit the Wellness Center, L68.00NB, Mon–Thu 10 a.m.–3 p.m.",
+      "Show your student ID",
+      "Do the short check-in interview"
+    ],
+    "sourceUrl": "https://www.jjay.cuny.edu/student-life/wellness-center/food-pantry",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "laguardia-food-pantry",
+    "name": "Food4Students Pantry",
+    "category": "Food",
+    "colleges": [
+      "laguardia"
+    ],
+    "cost": "free",
+    "value": "Free",
+    "emoji": "🥗",
+    "keywords": "groceries, free food, hungry, pantry",
+    "blurb": "Free groceries at LaGuardia",
+    "tag": "LaGuardia only",
+    "eligibility": [
+      "LaGuardia students",
+      "New users register by email first"
+    ],
+    "summary": "Free groceries, toiletries, snacks and lunches, with evening pickup lockers.",
+    "howToClaim": [
+      "Email laguardiacares@lagcc.cuny.edu to register",
+      "Order online through PantrySoft",
+      "Pick up Mon–Fri 9–5 at C-235, or from evening lockers"
+    ],
+    "sourceUrl": "https://www.laguardia.edu/cares/",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "bcc-hope-market",
+    "name": "Bronco HOPE Market",
+    "category": "Food",
+    "colleges": [
+      "bronx"
+    ],
+    "cost": "free",
+    "value": "Free",
+    "emoji": "🐎",
+    "keywords": "groceries, free food, hungry, pantry",
+    "blurb": "Free groceries every other week",
+    "tag": "BCC only",
+    "eligibility": [
+      "Bronx Community College students",
+      "Shop every other week"
+    ],
+    "summary": "Free groceries, plus emergency food bags and healthy snacks on campus.",
+    "howToClaim": [
+      "Fill out the BCC HOPE Intake Form",
+      "Check the Market schedule for the next date"
+    ],
+    "sourceUrl": "https://www.bcc.cuny.edu/campus-resources/bcc-hope/",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "guttman-grizzly-pantry",
+    "name": "Grizzly Pantry",
+    "category": "Food",
+    "colleges": [
+      "guttman"
+    ],
+    "cost": "free",
+    "value": "Free",
+    "emoji": "🐻",
+    "keywords": "groceries, free food, hungry, pantry",
+    "blurb": "Free groceries at Guttman",
+    "tag": "Guttman only",
+    "eligibility": [
+      "Guttman students"
+    ],
+    "summary": "Shelf-stable, refrigerated and frozen food, based on availability.",
+    "howToClaim": [
+      "Go to room LL006A, Mon–Fri 9 a.m.–5 p.m."
+    ],
+    "sourceUrl": "https://guttman.cuny.edu/students/connect-center/",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "laguardia-laptop-loan",
+    "name": "LaGuardia laptop loan",
+    "category": "Other",
+    "colleges": [
+      "laguardia"
+    ],
+    "cost": "free",
+    "value": "Free loan",
+    "emoji": "🖥️",
+    "keywords": "computer, ipad, tablet, laptop",
+    "blurb": "Borrow a laptop for 7 days",
+    "tag": "LaGuardia only",
+    "eligibility": [
+      "Students only",
+      "7 days maximum, no renewals",
+      "$15 per day late fee",
+      "First come, first served, not during intersession",
+      "You pay for loss or damage"
+    ],
+    "summary": "Borrow a laptop or iPad from the library's Media Help Desk.",
+    "howToClaim": [
+      "Go to the Media Help Desk, E-101",
+      "Return it with the case and power supply"
+    ],
+    "sourceUrl": "https://library.laguardia.edu/services/media/equipment-loan-guidelines/",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "bcc-device-loan",
+    "name": "BCC device loaners",
+    "category": "Other",
+    "colleges": [
+      "bronx"
+    ],
+    "cost": "free",
+    "value": "Free loan",
+    "emoji": "⌨️",
+    "keywords": "computer, ipad, tablet, laptop",
+    "blurb": "Borrow a laptop per semester",
+    "tag": "BCC only",
+    "eligibility": [
+      "BCC students",
+      "Loaned per semester, as available"
+    ],
+    "summary": "Chromebooks, iPads and laptops to borrow for the semester.",
+    "howToClaim": [
+      "Contact the Technology Service Center: tsc@bcc.cuny.edu or 718-289-5970"
+    ],
+    "sourceUrl": "https://www.bcc.cuny.edu/information-technology/technology-support-services-students/",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "john-jay-emergency-grant",
+    "name": "John Jay emergency grant",
+    "category": "Money & careers",
+    "colleges": [
+      "john-jay"
+    ],
+    "cost": "grant",
+    "value": "Grant",
+    "emoji": "🚨",
+    "keywords": "rent, money, emergency",
+    "blurb": "Emergency help, no repayment",
+    "tag": "John Jay only",
+    "eligibility": [
+      "Currently enrolled this semester",
+      "Tried financial aid and other options first",
+      "Unexpected, urgent expense",
+      "Not tuition, regular rent or laptops",
+      "Finish a budgeting session before payment"
+    ],
+    "summary": "One-time help with an unexpected emergency that could keep you from staying in school.",
+    "howToClaim": [
+      "Complete the application form",
+      "Write a 500-word personal statement",
+      "Attach supporting documents"
+    ],
+    "sourceUrl": "https://www.jjay.cuny.edu/student-life/wellness-center/emergency-funding",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "bcc-petrie-emergency-grant",
+    "name": "BCC emergency grant",
+    "category": "Money & careers",
+    "colleges": [
+      "bronx"
+    ],
+    "cost": "grant",
+    "value": "Grant",
+    "emoji": "🪙",
+    "keywords": "rent, money, emergency",
+    "blurb": "Help with a financial emergency",
+    "tag": "BCC only",
+    "eligibility": [
+      "Enrolled in matriculated courses",
+      "Registered with BCC HOPE",
+      "Typed statement and documents"
+    ],
+    "summary": "Carroll & Milton Petrie grant for rent, medical, childcare and other emergencies.",
+    "howToClaim": [
+      "Fill out the BCC HOPE Intake Form",
+      "A HOPE case manager checks eligibility and helps you apply"
+    ],
+    "sourceUrl": "https://www.bcc.cuny.edu/campus-resources/bcc-hope/",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
+  },
+  {
+    "id": "guttman-emergency-grant",
+    "name": "Guttman emergency grant",
+    "category": "Money & careers",
+    "colleges": [
+      "guttman"
+    ],
+    "cost": "grant",
+    "value": "Grant",
+    "emoji": "🧯",
+    "keywords": "rent, money, emergency",
+    "blurb": "Emergency bills, no repayment",
+    "tag": "Guttman only",
+    "eligibility": [
+      "Currently enrolled, any immigration status"
+    ],
+    "summary": "Help with rent, utilities, childcare, medical bills and books in an emergency.",
+    "howToClaim": [
+      "Complete the Online Universal Student Application",
+      "Send the documents they email you"
+    ],
+    "sourceUrl": "https://guttman.cuny.edu/students/connect-center/",
+    "addedOn": "2026-12-23",
+    "lastVerified": "2026-12-23"
   }
 ];
