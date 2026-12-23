@@ -8,6 +8,7 @@
     "start": "next start",
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts",
+    "check-links": "tsx scripts/check-links.ts",
     "spot-check:pick": "tsx scripts/pick-sample.ts",
     "prebuild": "npm run validate",
     "lint": "eslint ."

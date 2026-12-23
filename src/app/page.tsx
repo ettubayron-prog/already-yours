@@ -4,6 +4,7 @@ import InstallTip from "@/components/InstallTip";
 import PerkList from "@/components/PerkList";
 import { COLLEGES } from "@/data/colleges";
 import { PERKS } from "@/data/perks";
+import { lastChecked, shortDate } from "@/lib/filter";
 import { available } from "@/lib/personal";
 
 export const metadata: Metadata = {
@@ -15,7 +16,10 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main className="page space-y-5">
-      <h1 className="promise">Free and cheaper things your CUNY ID already gets you</h1>
+      <header className="space-y-1">
+        <h1 className="promise">Free and cheaper things your CUNY ID already gets you</h1>
+        <p className="muted">Every perk links to an official page. Latest check: {shortDate(lastChecked(PERKS))}.</p>
+      </header>
       <PerkList />
       <InstallTip />
       <nav aria-labelledby="by-college">
