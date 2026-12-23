@@ -39,7 +39,7 @@ Perks live in `src/data/perks.ts`. Each entry has 13 required fields:
 And these optional fields:
 
 - `price` and `priceSource`: the normal public price, struck through on featured cards, and the page that states it.
-- `valueUsd`: dollar figure exactly as the source states it (needs `priceSource`); feeds "You've unlocked about $X".
+- `valueUsd`: dollar figure exactly as the source states it (needs `priceSource`); feeds the "Savings" line.
 - `period`: `year`, `month` or `once`, required with `valueUsd`. Monthly is counted x12 per year; one-time is shown apart.
 - `limited`: `true` when only some students qualify (age, income, returning adults); it sorts after the rest.
 - `remind`: `YYYY-MM-DD` to check back, only when the page names a month or season. Adds a "Remind me" button.

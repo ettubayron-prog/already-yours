@@ -70,10 +70,10 @@ describe("savings", () => {
   it("keeps recurring per year (month x 12) apart from one-time", () =>
     expect(unlockedUsd(PERKS, ["microsoft-365", "nyt-digital-pass", "intrepid-free-cuny", "whitney-free-25-and-under", "adobe-express"])).toEqual({ perYear: 304, once: 62 }));
   it("is 0 with nothing claimed", () => expect(unlockedUsd(PERKS, [])).toEqual({ perYear: 0, once: 0 }));
-  it("words each case", () => {
-    expect(savingsText({ perYear: 304, once: 62 })).toBe("You've unlocked about $304 a year, plus $62 one-time");
-    expect(savingsText({ perYear: 304, once: 0 })).toBe("You've unlocked about $304 a year");
-    expect(savingsText({ perYear: 0, once: 38 })).toBe("You've unlocked about $38 one-time");
-    expect(savingsText({ perYear: 0, once: 0 })).toBe("");
+  it("words each case on one line, never empty so the page keeps its height", () => {
+    expect(savingsText({ perYear: 304, once: 62 })).toBe("Savings: about $304 a year + $62 one-time");
+    expect(savingsText({ perYear: 304, once: 0 })).toBe("Savings: about $304 a year");
+    expect(savingsText({ perYear: 0, once: 38 })).toBe("Savings: about $38 one-time");
+    expect(savingsText({ perYear: 0, once: 0 })).toBe("Savings: $0 so far");
   });
 });

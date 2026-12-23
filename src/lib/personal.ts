@@ -68,7 +68,8 @@ export function unlockedUsd(perks: Perk[], claimed: string[]) {
 
 export function savingsText({ perYear, once }: ReturnType<typeof unlockedUsd>): string {
   const parts = [perYear && `$${perYear} a year`, once && `$${once} one-time`].filter(Boolean);
-  return parts.length ? `You've unlocked about ${parts.join(", plus ")}` : "";
+  // Always one line of text, so claiming the first perk doesn't move the page.
+  return parts.length ? `Savings: about ${parts.join(" + ")}` : "Savings: $0 so far";
 }
 
 // What we send for a search with no results: no digits or emails, 40 characters at most.

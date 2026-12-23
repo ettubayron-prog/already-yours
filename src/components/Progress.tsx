@@ -16,8 +16,7 @@ export default function Progress() {
     <div className="space-y-1">
       <p className="font-semibold">{text}</p>
       <progress aria-label={text} value={done} max={total} className="block h-3 w-full appearance-none overflow-hidden rounded-full bg-gray-200 [&::-moz-progress-bar]:bg-green-700 [&::-webkit-progress-bar]:bg-gray-200 [&::-webkit-progress-value]:bg-green-700" />
-      {/* Two lines kept for the total, so the first claim does not push the page down. */}
-      <p className="min-h-12 font-semibold text-green-800">{savings}</p>
+      <p className="font-semibold text-green-800">{savings}</p>
     </div>
   );
 }

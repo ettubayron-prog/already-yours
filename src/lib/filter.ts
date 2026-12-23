@@ -3,10 +3,27 @@ import { CATEGORIES, type Category, type CollegeId, type Perk } from "./types";
 
 // Spaces and hyphens don't count ("metro card" = "metrocard"), but a match can't start mid-word.
 const split = (s: string) => s.toLowerCase().split(/[\s-]+/).filter(Boolean);
+const FILLER = new Set(["for", "at", "in", "the", "a", "and", "of", "to", "my"]);
+const queryWords = (text: string) => {
+  const words = split(text);
+  const rest = words.filter((w) => !FILLER.has(w));
+  return rest.length ? rest : words;
+};
+// shortcut: English suffix rules only, enough for perk words; use a real stemmer if search misses plurals.
+const singular = (w: string) => (w.length > 3 ? w.replace(/ies$/, "y").replace(/(ch|sh|x|ss)es$/, "$1").replace(/([^s])s$/, "$1") : w);
+// Common names like "BC": whole words only, or they would match inside other words.
+const ALIASES = new Map<string, string>(COLLEGES.flatMap((c) => ("aliases" in c ? c.aliases.map((a) => [a.toLowerCase(), c.id] as const) : [])));
+const inTokens = (tokens: string[], w: string) => tokens.some((t, i) => t.includes(w) || tokens.slice(i).join("").startsWith(w));
+
 function matchesText(p: Perk, words: string[]): boolean {
   const schools = p.colleges === "all" ? [] : COLLEGES.filter((c) => p.colleges.includes(c.id)).flatMap((c) => [c.name, c.short]);
   const tokens = split([p.name, p.blurb, p.summary, p.category, p.keywords ?? "", ...schools, openToAllCuny(p) ? "cuny" : ""].join(" "));
-  return words.every((w) => tokens.some((t, i) => t.includes(w) || tokens.slice(i).join("").startsWith(w)));
+  const singulars = tokens.map(singular);
+  return words.every((w) => {
+    const alias = ALIASES.get(w);
+    if (alias) return tokens.includes(w) || (p.colleges !== "all" && (p.colleges as string[]).includes(alias));
+    return inTokens(tokens, w) || inTokens(singulars, singular(w));
+  });
 }
 
 export function filterPerks(
@@ -16,7 +33,7 @@ export function filterPerks(
   const { college } = q;
   const mine = (p: Perk) => !!college && p.colleges !== "all" && p.colleges.includes(college);
   const replaced = new Set(perks.filter(mine).map((p) => p.replaces));
-  const words = split(q.text);
+  const words = queryWords(q.text);
   // With a college picked: its own perks, then the ones for all of CUNY, then other campuses.
   const group = (p: Perk) => (p.colleges === "all" || (p.anyCuny && p.colleges.length > 1) ? 1 : mine(p) ? 0 : 2);
   const shown = perks.filter(

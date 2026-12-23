@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { COLLEGES } from "../data/colleges";
 import { PERKS } from "../data/perks";
 import { filterPerks, isNew, lastChecked, shortDate, sortPerks } from "./filter";
 import type { Perk } from "./types";
@@ -113,5 +114,39 @@ describe("multi-word search (real data)", () => {
   it("does not match letters that only meet across two words", () => {
     const magic: Perk = { ...all, id: "m", name: "Magic atlas", summary: "x" };
     expect(filterPerks([magic], q({ text: "cat" }))).toEqual([]);
+  });
+});
+
+describe("plurals, filler words and aliases (real data)", () => {
+  const find = (text: string) => filterPerks(PERKS, q({ text })).map((p) => p.id);
+  it("finds singular text from a plural query", () => {
+    expect(find("laptops")).toEqual(expect.arrayContaining(["bmcc-student-laptop-loaner", "city-tech-device-loan"]));
+    const pantries = PERKS.filter((p) => /pantry|food-bank/.test(p.id)).map((p) => p.id);
+    expect(find("food pantries")).toEqual(expect.arrayContaining(pantries));
+  });
+  it("finds plural text from a singular query", () => {
+    const shelf: Perk = { ...all, id: "s", name: "Pantries and classes", summary: "x" };
+    for (const text of ["pantry", "class"]) expect(filterPerks([shelf], q({ text }))).toEqual([shelf]);
+  });
+  it("ignores filler words", () => {
+    expect(find("a laptop for my bmcc")).toEqual(find("laptop bmcc"));
+    expect(find("the pantry at baruch")).toEqual(find("pantry baruch"));
+  });
+  it("keeps filler words when there is nothing else", () => {
+    expect(find("the").length).toBeLessThan(PERKS.length);
+    expect(filterPerks([{ ...all, name: "Zed", summary: "x" }], q({ text: "to" }))).toEqual([]);
+  });
+  it.each([
+    ["ccny", "ccny-bennys-food-pantry"],
+    ["BC pantry", "brooklyn-college-food-pantry"],
+    ["qc", "queens-college-counseling"],
+    ["kbcc", "kingsborough-counseling"],
+    ["qcc", "queensborough-lucille-bova-food-pantry"],
+    ["mec", "medgar-evers-petrie-emergency-fund"],
+  ])("alias %s finds %s", (text, id) => expect(find(text)).toContain(id));
+  it("matches aliases as whole words only", () => {
+    const words: Perk = { ...all, id: "w", name: "Mechanics abcd", summary: "x" };
+    for (const text of ["mec", "bc"]) expect(filterPerks([words], q({ text }))).toEqual([]);
+    expect(COLLEGES.find((c) => c.id === "laguardia")).toMatchObject({ aliases: ["LAGCC"] });
   });
 });
