@@ -15,7 +15,11 @@ export const viewport: Viewport = { themeColor: "#1d4ed8" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Runs before first paint, so a saved college never flashes the chooser. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{localStorage.getItem("college")&&(document.documentElement.dataset.college="saved")}catch{}` }} />
+      </head>
       <body className="flex min-h-screen flex-col">
         <div className="flex-1">{children}</div>
         <Footer />

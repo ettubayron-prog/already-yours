@@ -12,8 +12,8 @@ export default function MoreLikeThis({ id }: { id: string }) {
   if (!more.length) return null;
   return (
     <section className="space-y-2">
-      <h2 className="font-bold">More like this</h2>
-      <ul className="space-y-2">
+      <h2 className="section-title">More like this</h2>
+      <ul className="tickets">
         {more.map((p) => (
           <PerkCard key={p.id} perk={p} />
         ))}

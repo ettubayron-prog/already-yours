@@ -1,0 +1,38 @@
+"use client";
+
+import { useState } from "react";
+import { byCategory, groupName } from "@/lib/needs";
+import type { Category, Perk } from "@/lib/types";
+import PerkCard from "./PerkCard";
+
+const SHOWN = 4;
+
+// Extra tickets stay in the page (hidden), so their links are still in the static HTML.
+export default function GroupedPerks({ perks }: { perks: Perk[] }) {
+  const [open, setOpen] = useState<Category[]>([]);
+  return (
+    <>
+      {byCategory(perks).map(({ category, perks: group }) => {
+        const all = open.includes(category);
+        return (
+          <section key={category} className="space-y-2">
+            <h3 className="group-title">
+              {groupName(category)} <span className="count">({group.length})</span>
+            </h3>
+            <ul className="tickets">
+              {group.map((p, i) => (
+                <PerkCard key={p.id} perk={p} hidden={!all && i >= SHOWN} />
+              ))}
+            </ul>
+            {group.length > SHOWN && (
+              <button type="button" className="btn-text" aria-expanded={all} onClick={() => setOpen(all ? open.filter((c) => c !== category) : [...open, category])}>
+                {all ? "Show fewer" : `Show all ${group.length}`}
+                <span className="sr-only"> in {groupName(category)}</span>
+              </button>
+            )}
+          </section>
+        );
+      })}
+    </>
+  );
+}

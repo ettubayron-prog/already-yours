@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { STYLE } from "@/components/categories";
 import ClaimedCheckbox from "@/components/ClaimedCheckbox";
 import GetIt from "@/components/GetIt";
 import MoreLikeThis from "@/components/MoreLikeThis";
@@ -30,57 +29,72 @@ export async function generateMetadata({ params }: PageProps<"/perks/[id]">): Pr
 export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
   const perk = find((await params).id);
   if (!perk) notFound();
+  const who = perk.eligibility ?? [perk.tag ?? "CUNY students. The official page lists no other rules."];
   return (
-    <main className="mx-auto w-full max-w-2xl space-y-4 px-4 py-6">
-      <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-blue-700 underline">
+    <main className="page perk-page space-y-5">
+      <Link href="/" className="link">
         Back to all perks
       </Link>
-      <header className="space-y-1">
-        <p className={`inline-block rounded px-2 text-sm font-semibold ${STYLE[perk.category].color}`}>
-          {perk.category}
+      <header className="ticket-hero">
+        <p className="ticket-tag">{perk.category}</p>
+        <h1 className="promise">{perk.name}</h1>
+        <p className="hero-value">
+          {perk.price && (
+            <>
+              <span className="sr-only">Normally </span>
+              <s>{perk.price}</s>
+              <span className="sr-only">, now </span>{" "}
+            </>
+          )}
+          {perk.value}
         </p>
-        <h1 className="text-2xl font-bold">
-          <span aria-hidden>{perk.emoji} </span>
-          {perk.name}
-        </h1>
-        <p className="text-4xl font-extrabold text-blue-800">{perk.value}</p>
         <p>{perk.summary}</p>
+        {perk.closed && <p className="font-bold">Not open right now.</p>}
       </header>
-      <GetIt id={perk.id} />
+      <section>
+        <h2 className="section-title">Who can get it</h2>
+        <ul className="list-disc space-y-1 pl-5">
+          {who.map((i) => (
+            <li key={i}>{i}</li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h2 className="section-title">How to get it</h2>
+        <ol className="list-decimal space-y-2 pl-6 wrap-break-word">
+          {perk.howToClaim.map((i) => (
+            <li key={i}>{i}</li>
+          ))}
+        </ol>
+      </section>
+      <section>
+        <h2 className="section-title">Official source</h2>
+        <a href={perk.sourceUrl} className="link wrap-anywhere">
+          {new URL(perk.sourceUrl).hostname.replace(/^www\./, "")}
+        </a>
+        <p className="muted">
+          Checked {shortDate(perk.lastVerified)}.{perk.expires && <> Expires {shortDate(perk.expires)}.</>}
+        </p>
+      </section>
+      <ClaimedCheckbox id={perk.id} name={perk.name} />
       <ShareButton perk={perk.id} text={shareText(perk)} url={`${SITE_URL}/perks/${perk.id}`} />
       {perk.remind && (
         <div className="space-y-1">
-          <a href={`/remind/${perk.id}.ics`} download className="flex min-h-14 w-full items-center justify-center rounded-xl border-2 border-blue-700 text-lg font-bold text-blue-700">
+          <a href={`/remind/${perk.id}.ics`} download className="btn-line">
             Remind me
           </a>
-          <p className="text-sm text-gray-700">Adds a calendar note on {shortDate(perk.remind)}, {perk.remind.slice(0, 4)} to check if applications opened.</p>
+          <p className="muted">Adds a calendar note on {shortDate(perk.remind)}, {perk.remind.slice(0, 4)} to check if applications opened.</p>
         </div>
       )}
-      <ClaimedCheckbox id={perk.id} name={perk.name} />
-      {perk.eligibility && <Bullets title="Who can get it" items={perk.eligibility} />}
-      <Bullets title="How to claim" items={perk.howToClaim} />
-      <p className="text-sm text-gray-700">
-        {perk.expires && <>Expires {shortDate(perk.expires)}. </>}
-        Updated {shortDate(perk.lastVerified)}
-      </p>
-      <p className="flex flex-wrap gap-2">
+      {/* Sticks to the bottom of a phone screen while the page is read. */}
+      <div className="get-bar">
+        <GetIt id={perk.id} />
+      </div>
+      <p className="flex flex-wrap gap-2 empty:hidden">
         <SuggestButton />
         <SuggestButton label="Report a problem" />
       </p>
       <MoreLikeThis id={perk.id} />
     </main>
-  );
-}
-
-function Bullets({ title, items }: { title: string; items: string[] }) {
-  return (
-    <section>
-      <h2 className="font-bold">{title}</h2>
-      <ul className="list-disc space-y-1 pl-5 wrap-break-word">
-        {items.map((i) => (
-          <li key={i}>{i}</li>
-        ))}
-      </ul>
-    </section>
   );
 }

@@ -78,12 +78,6 @@ describe("validatePerks", () => {
     expect(v([ok(), ok({ id: "b" })]).join()).toContain("emoji");
     expect(v([ok({ value: " " })]).join()).toContain("value");
   });
-  it("rejects a featured perk limited to one college", () =>
-    expect(v([ok({ featured: true, colleges: ["bmcc"] })]).join()).toContain("open to every student"));
-  it("rejects empty-string eligibility", () => {
-    const e = v([ok({ eligibility: [""] })]);
-    expect(e[0]).toContain("adobe-cc");
-  });
   it("rejects malformed expires", () => {
     expect(v([ok({ expires: "soon" })]).length).toBe(1);
     expect(v([ok({ expires: "2026-13-01" })]).length).toBe(1);

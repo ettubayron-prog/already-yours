@@ -1,120 +1,134 @@
 "use client";
 
 import { track } from "@vercel/analytics";
-import { useEffect, useRef, useState } from "react";
-import { COLLEGES } from "@/data/colleges";
+import { useDeferredValue, useEffect, useRef, useState } from "react";
 import { PERKS } from "@/data/perks";
 import { filterPerks, sortPerks } from "@/lib/filter";
-import { CATEGORIES, type Category } from "@/lib/types";
-import { STYLE } from "./categories";
+import { NEEDS, topPicks, type NeedId } from "@/lib/needs";
+import { available, cleanQuery } from "@/lib/personal";
+import CollegePrompt from "./CollegePrompt";
+import GroupedPerks from "./GroupedPerks";
 import PerkCard from "./PerkCard";
-import { useCollege } from "./usePersonal";
-import { cleanQuery, write } from "@/lib/personal";
+import Progress from "./Progress";
 import SuggestButton from "./SuggestButton";
+import { useCollege } from "./usePersonal";
 
 const SORTED = sortPerks(PERKS);
-const control = "min-h-11 w-full rounded-lg border-2 border-gray-500 bg-white px-3 text-base";
 
-// children: the highlights under the search box, hidden while searching so results stay on screen.
-export default function PerkList({ children }: { children?: React.ReactNode }) {
+export default function PerkList() {
   const [text, setText] = useState("");
-  const [category, setCategory] = useState<Category | "">("");
-  const [clearing, setClearing] = useState(false);
+  const [need, setNeed] = useState<NeedId | "">("");
   const search = useRef<HTMLInputElement>(null);
-  function done() {
-    setText("");
-    setClearing(false);
-  }
-  function clear() {
-    search.current?.focus();
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) done();
-    else setClearing(true);
-  }
   const choice = useCollege();
   const college = choice === "all" ? "" : choice;
-  const matches = filterPerks(SORTED, { text, category, college });
-  const query = matches.length === 0 ? cleanQuery(text) : "";
+  const later = useDeferredValue(text);
+  const filtering = !!(later.trim() || need);
+  const wanted = NEEDS.find((n) => n.id === need);
+  const matches = filterPerks(SORTED, { text: later, category: "", college }).filter((p) => !wanted || wanted.match(p));
+  const results = matches.filter((p) => !p.closed);
+  const closed = matches.filter((p) => p.closed);
+  const mine = available(PERKS, choice);
+  const query = matches.length === 0 ? cleanQuery(later) : "";
   // Wait for typing to stop, so one search is one event.
   useEffect(() => {
     if (!query) return;
     const timer = setTimeout(() => track("search_no_results", { query }), 1000);
     return () => clearTimeout(timer);
   }, [query]);
-  const results = matches.filter((p) => !p.closed);
-  const closed = matches.filter((p) => p.closed);
 
   return (
-    <section className="space-y-3">
-      <div className="relative">
-        <input
-          ref={search}
-          type="search"
-          aria-label="Search perks"
-          placeholder="Search perks"
-          value={text}
-          onChange={(e) => {
-            setClearing(false);
-            setText(e.target.value);
-          }}
-          onAnimationEnd={done}
-          className={`${control} pr-12 [&::-webkit-search-cancel-button]:appearance-none ${clearing ? "blur-away" : ""}`}
-        />
-        {text && (
-          <button type="button" aria-label="Clear search" onClick={clear} className="absolute inset-y-0 right-0 w-11 text-2xl text-gray-700">
-            ×
-          </button>
+    <div className="finder">
+      <div className="space-y-4">
+        <CollegePrompt />
+        <div className="relative">
+          <input
+            ref={search}
+            type="search"
+            aria-label="Search perks"
+            placeholder="Search: laptop, food, MetroCard"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            className="field pr-12 [&::-webkit-search-cancel-button]:appearance-none"
+          />
+          {text && (
+            <button
+              type="button"
+              aria-label="Clear search"
+              onClick={() => {
+                setText("");
+                search.current?.focus();
+              }}
+              className="absolute inset-y-0 right-0 w-11 text-2xl"
+            >
+              ×
+            </button>
+          )}
+        </div>
+        <section aria-labelledby="need-q" className="space-y-2">
+          <h2 id="need-q" className="font-bold">What do you need?</h2>
+          <div className="needs">
+            {NEEDS.map((n) => (
+              <button key={n.id} type="button" className="chip" aria-pressed={need === n.id} onClick={() => setNeed(need === n.id ? "" : n.id)}>
+                {n.label}
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <div className="min-w-0 space-y-6">
+        {filtering ? (
+          <section className="space-y-3">
+            <h2 aria-live="polite" className="section-title">
+              {results.length} {results.length === 1 ? "perk" : "perks"}
+              {wanted && `: ${wanted.label.toLowerCase()}`}
+            </h2>
+            {matches.length === 0 ? (
+              <>
+                <p>{text.trim() ? `Nothing for '${text.trim()}' yet.` : "Nothing here yet."} Try one word, like food or laptop. Or start with these:</p>
+                <ul className="tickets">
+                  {topPicks(PERKS).map((p) => (
+                    <PerkCard key={p.id} perk={p} />
+                  ))}
+                </ul>
+                <SuggestButton label="Suggest it" />
+              </>
+            ) : (
+              <ul className="tickets">
+                {results.map((p) => (
+                  <PerkCard key={p.id} perk={p} />
+                ))}
+              </ul>
+            )}
+          </section>
+        ) : (
+          <>
+            <section className="space-y-3">
+              <h2 className="section-title">New to CUNY? Do these first</h2>
+              <ul className="tickets">
+                {topPicks(PERKS).map((p) => (
+                  <PerkCard key={p.id} perk={p} />
+                ))}
+              </ul>
+            </section>
+            <Progress />
+            <section className="space-y-5">
+              <h2 className="section-title">All {mine.length} perks</h2>
+              <GroupedPerks perks={mine} />
+            </section>
+          </>
+        )}
+        {closed.length > 0 && (
+          <details>
+            <summary className="min-h-11 cursor-pointer content-center font-semibold">Coming back soon ({closed.length})</summary>
+            <ul className="tickets">
+              {closed.map((p) => (
+                <PerkCard key={p.id} perk={p} />
+              ))}
+            </ul>
+          </details>
         )}
       </div>
-      {!text.trim() && children}
-      <div role="group" aria-label="Category" className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
-        {(["", ...CATEGORIES] as const).map((c) => (
-          <button
-            key={c}
-            type="button"
-            aria-pressed={category === c}
-            onClick={() => setCategory(c)}
-            className={`min-h-11 shrink-0 rounded-full border-2 px-3 text-sm font-semibold ${category === c ? "border-blue-700 bg-blue-700 text-white" : `border-transparent ${c ? STYLE[c].color : "bg-gray-100"}`}`}
-          >
-            {c || "All"}
-          </button>
-        ))}
-      </div>
-      <select aria-label="College" value={college} onChange={(e) => write("college", e.target.value || "all")} className={control}>
-        <option value="">All colleges</option>
-        {COLLEGES.map((c) => (
-          <option key={c.id} value={c.id}>{c.name}</option>
-        ))}
-      </select>
-      <p aria-live="polite" className="font-semibold">
-        {results.length} {results.length === 1 ? "perk" : "perks"}
-      </p>
-      {matches.length === 0 ? (
-        <div className="space-y-3">
-          <p className="font-semibold">{text.trim() ? `Nothing for '${text.trim()}' yet` : "Nothing here yet"}</p>
-          <ul className="space-y-2">
-            {PERKS.filter((p) => p.featured).map((p) => (
-              <PerkCard key={p.id} perk={p} />
-            ))}
-          </ul>
-          <SuggestButton label="Suggest it" />
-        </div>
-      ) : (
-        <ul className="space-y-2">
-          {results.map((p) => (
-            <PerkCard key={p.id} perk={p} claimable />
-          ))}
-        </ul>
-      )}
-      {closed.length > 0 && (
-        <details>
-          <summary className="min-h-11 cursor-pointer content-center font-semibold">Coming back soon ({closed.length})</summary>
-          <ul className="space-y-2">
-            {closed.map((p) => (
-              <PerkCard key={p.id} perk={p} claimable />
-            ))}
-          </ul>
-        </details>
-      )}
-    </section>
+    </div>
   );
 }

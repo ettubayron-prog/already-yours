@@ -6,36 +6,48 @@ import { collegeLabel, write } from "@/lib/personal";
 import { useCollege } from "./usePersonal";
 
 const QUICK: CollegeId[] = ["bmcc", "baruch", "hunter", "queens", "brooklyn", "city-tech", "john-jay", "laguardia"];
-const button = "min-h-11 rounded-full border-2 border-gray-500 bg-white px-4 text-sm font-semibold";
-
-// The prompt disappears on choice, so hand keyboard focus to the headline it just changed.
-function choose(value: string) {
-  write("college", value);
-  document.querySelector("h1")?.focus();
-}
 
 export default function CollegePrompt() {
   const college = useCollege();
+  const [editing, setEditing] = useState(false);
   const [other, setOther] = useState(false);
-  if (college) return null;
+
+  // The chooser disappears on choice, so keyboard focus moves to "Change".
+  function choose(value: string) {
+    write("college", value);
+    setEditing(false);
+    setOther(false);
+    requestAnimationFrame(() => document.getElementById("college-change")?.focus());
+  }
+
+  if (college && !editing)
+    return (
+      <p className="college-line">
+        <b>{college === "all" ? "All colleges" : collegeLabel(college)}</b>
+        <span aria-hidden> · </span>
+        <button id="college-change" type="button" className="btn-text" onClick={() => setEditing(true)}>
+          Change<span className="sr-only"> college</span>
+        </button>
+      </p>
+    );
   return (
-    <section aria-labelledby="college-q" className="space-y-2 rounded-2xl bg-gray-100 p-3">
+    <section aria-labelledby="college-q" className={`chooser space-y-2 ${editing ? "editing" : ""}`}>
       <h2 id="college-q" className="font-bold">What&apos;s your college?</h2>
       <div className="flex flex-wrap gap-2">
         {QUICK.map((id) => (
-          <button key={id} type="button" className={button} onClick={() => choose(id)}>
+          <button key={id} type="button" className="chip" onClick={() => choose(id)}>
             {collegeLabel(id)}
           </button>
         ))}
-        <button type="button" className={button} aria-expanded={other} onClick={() => setOther(true)}>
+        <button type="button" className="chip" aria-expanded={other} onClick={() => setOther(true)}>
           Other
         </button>
-        <button type="button" className="min-h-11 px-3 text-sm font-semibold underline" onClick={() => choose("all")}>
-          Skip
+        <button type="button" className="btn-text" onClick={() => choose("all")}>
+          {editing ? "All colleges" : "Skip"}
         </button>
       </div>
       {other && (
-        <select aria-label="Your college" defaultValue="" onChange={(e) => choose(e.target.value)} className="min-h-11 w-full rounded-lg border-2 border-gray-500 bg-white px-3">
+        <select aria-label="Your college" defaultValue="" onChange={(e) => choose(e.target.value)} className="field">
           <option value="" disabled>
             Pick your college
           </option>

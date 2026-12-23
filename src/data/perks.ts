@@ -10,7 +10,6 @@ export const PERKS: Perk[] = [
     "value": "Free",
     "emoji": "🎓",
     "keywords": "courses, certificate",
-    "startHere": true,
     "blurb": "Free video courses",
     "eligibility": [
       "CUNY students, faculty and staff"
@@ -32,7 +31,6 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "🎨",
-    "startHere": true,
     "blurb": "Free design and video tool",
     "eligibility": [
       "All CUNY students"
@@ -59,7 +57,6 @@ export const PERKS: Perk[] = [
     "value": "Free",
     "emoji": "📊",
     "keywords": "office, word, excel, powerpoint",
-    "featured": true,
     "blurb": "Word, Excel, PowerPoint",
     "eligibility": [
       "Active CUNY students",
@@ -135,7 +132,6 @@ export const PERKS: Perk[] = [
     "value": "Free",
     "emoji": "📰",
     "keywords": "news, newspaper",
-    "featured": true,
     "blurb": "NYT subscription",
     "eligibility": [
       "Students, faculty and staff with a cuny.edu or cuny.tv email",
@@ -339,7 +335,6 @@ export const PERKS: Perk[] = [
     "value": "Free",
     "emoji": "🖼️",
     "keywords": "date, things to do, weekend",
-    "startHere": true,
     "blurb": "Free museum entry",
     "eligibility": [
       "CUNY students, faculty and staff",
@@ -467,7 +462,6 @@ export const PERKS: Perk[] = [
     "value": "Free",
     "emoji": "🚀",
     "keywords": "date, things to do, weekend",
-    "featured": true,
     "blurb": "Sea, air, space museum",
     "eligibility": [
       "CUNY students, faculty and staff",
@@ -557,7 +551,6 @@ export const PERKS: Perk[] = [
     "value": "Free",
     "emoji": "🕊️",
     "keywords": "date, things to do, weekend",
-    "startHere": true,
     "blurb": "Free museum entry anytime",
     "eligibility": [
       "CUNY students with valid school ID",
@@ -739,7 +732,6 @@ export const PERKS: Perk[] = [
     "value": "Free",
     "emoji": "🎬",
     "keywords": "date, things to do, weekend",
-    "startHere": true,
     "blurb": "Free theater tickets",
     "eligibility": [
       "CUNY students",
@@ -923,7 +915,7 @@ export const PERKS: Perk[] = [
       "U.S. citizens and certain lawfully present non-citizens only",
       "HRA decides eligibility"
     ],
-    "summary": "A navigator helps you apply for SNAP.",
+    "summary": "A helper walks you through applying for SNAP (food stamps).",
     "howToClaim": [
       "Text FOOD to 855-230-6746",
       "In CUNYfirst: Student Center → Financial Aid → SNAP Enrollment Verification, print it",
@@ -1083,7 +1075,7 @@ export const PERKS: Perk[] = [
     "tag": "Any CUNY student",
     "eligibility": [
       "All members of the CUNY community",
-      "Vouchers: food insecurity affecting your academics"
+      "Vouchers: trouble affording food that affects your classes"
     ],
     "summary": "Free food, snacks and emergency food vouchers.",
     "howToClaim": [
@@ -1273,7 +1265,7 @@ export const PERKS: Perk[] = [
     "blurb": "Emergency bills paid, no repayment",
     "tag": "Queens College only",
     "eligibility": [
-      "Matriculated, good academic standing",
+      "Matriculated (in a degree program), good grades standing",
       "Pursue other financial aid first",
       "$3,000 lifetime maximum",
       "Not tuition, fees, personal debt or legal fees",
@@ -1303,7 +1295,7 @@ export const PERKS: Perk[] = [
     "blurb": "Up to $3,000 emergency grant",
     "tag": "Medgar Evers only",
     "eligibility": [
-      "Matriculated degree student, 2.0+ GPA, good conduct standing",
+      "Matriculated (in a degree program), 2.0+ GPA, good conduct standing",
       "No e-Permit or visiting students",
       "Used other resources first; no refund this semester",
       "No prior Petrie or Helping Hands grant",
@@ -1366,11 +1358,11 @@ export const PERKS: Perk[] = [
       "NYS colleges: BMCC, Bronx, Hostos, Kingsborough, Guttman, LaGuardia, Queensborough, Staten Island, Medgar Evers, City Tech",
       "NYS: 6+ credits a semester, 12+ a year, Satisfactory Academic Progress, finish in 10 semesters",
       "NYS: no prior degree (nursing excepted; allowed from Spring 2027)",
-      "NYS: file FAFSA and apply for TAP or DREAM Act if eligible"
+      "NYS: file FAFSA (the federal financial aid form) and apply for TAP or DREAM Act if eligible"
     ],
     "summary": "Tuition coverage and grants for adults returning to college.",
     "howToClaim": [
-      "NYS: no application; file FAFSA and TAP or DREAM Act, you're reviewed automatically",
+      "NYS: no application; file FAFSA (the federal financial aid form) and TAP or DREAM Act, you're reviewed automatically",
       "NYC: use Get Help or Virtual Consultation to reach a Navigator"
     ],
     "sourceUrl": "https://www.cuny.edu/reconnect/",
@@ -1650,7 +1642,6 @@ export const PERKS: Perk[] = [
     "value": "Free",
     "emoji": "🐙",
     "keywords": "coding, programming",
-    "startHere": true,
     "blurb": "Free developer tools and offers",
     "eligibility": [
       "CUNY students with a student email"
@@ -1678,7 +1669,7 @@ export const PERKS: Perk[] = [
     "blurb": "Free groceries at BMCC",
     "tag": "At BMCC",
     "eligibility": [
-      "BMCC students facing food insecurity"
+      "BMCC students who have trouble affording food"
     ],
     "summary": "Non-perishable, refrigerated and frozen food to take home, including halal, vegan and gluten-free.",
     "howToClaim": [
@@ -1896,7 +1887,7 @@ export const PERKS: Perk[] = [
     "blurb": "Help with a financial emergency",
     "tag": "BCC only",
     "eligibility": [
-      "Enrolled in matriculated courses",
+      "Enrolled in courses for a degree program (matriculated)",
       "Registered with BCC HOPE",
       "Typed statement and documents",
       "Students may receive it only once, depending on the emergency and need"
@@ -2109,7 +2100,7 @@ export const PERKS: Perk[] = [
     "blurb": "Help with a sudden crisis",
     "tag": "CSI only",
     "eligibility": [
-      "Matriculated CSI student (enrolled in a degree program)",
+      "Matriculated CSI student (in a degree program)",
       "Good academic and financial standing",
       "Sudden, documented emergency",
       "One application per academic year"

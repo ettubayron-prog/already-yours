@@ -32,7 +32,6 @@ export function validatePerks(
     if (p.replaces && !perks.some((o) => o.id === p.replaces)) e(`replaces unknown perk "${p.replaces}"`);
     if (blank(p.value) || p.value.length > 16) e("value must be 1 to 16 characters");
     if (blank(p.emoji) || perks.some((o) => o !== p && o.emoji === p.emoji)) e("emoji must be set and unique");
-    if ((p.featured || p.startHere) && (p.colleges !== "all" || p.tag || p.closed)) e("featured and startHere perks must be open to every student");
     if (p.tag !== undefined && blank(p.tag)) e("tag is empty (omit it instead)");
     if (!p.howToClaim.length || p.howToClaim.some(blank)) e("howToClaim is empty");
     if (p.eligibility && (!p.eligibility.length || p.eligibility.some(blank))) e("eligibility is empty (omit it instead)");

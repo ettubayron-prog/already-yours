@@ -1,0 +1,29 @@
+import type { Category, Perk } from "./types";
+
+const has = (p: Perk, word: string) => !!p.keywords?.includes(word);
+const MONEY = ["nyc-free-tax-prep", "cuny-snap-help", "cuny-resource-centers", "fair-fares-half-price-transit", "hostos-financial-empowerment-center"];
+const JOBS = ["cuny-career-launch", "cuny-spring-forward", "york-handshake-career-platform", "hostos-suited-for-success", "lehman-career-closet", "github-student-developer-pack", "linkedin-learning"];
+
+export const NEEDS = [
+  { id: "food", label: "Food", match: (p: Perk) => p.category === "Food" },
+  { id: "money", label: "Money help", match: (p: Perk) => p.cost === "grant" || MONEY.includes(p.id) },
+  { id: "laptop", label: "A laptop", match: (p: Perk) => has(p, "laptop") },
+  { id: "job", label: "A job", match: (p: Perk) => p.cost === "paid" || JOBS.includes(p.id) },
+  { id: "talk", label: "Someone to talk to", match: (p: Perk) => p.category === "Health" },
+  { id: "fun", label: "Free things to do", match: (p: Perk) => p.category === "Museums & culture" && p.cost === "free" },
+] as const;
+
+export type NeedId = (typeof NEEDS)[number]["id"];
+
+// Food and money first so museums never bury them.
+const ORDER: Category[] = ["Food", "Money & careers", "Software", "Health", "Transit", "Research & academic", "Other", "Museums & culture"];
+export const groupName = (c: Category): string => (c === "Other" ? "Laptops and more" : c);
+
+export const byCategory = (perks: Perk[]) =>
+  ORDER.map((category) => ({ category, perks: perks.filter((p) => p.category === category) })).filter((g) => g.perks.length);
+
+const PICKS = ["microsoft-365", "nyt-digital-pass", "linkedin-learning", "adobe-express", "911-museum-free-cuny"];
+export const topPicks = (perks: Perk[]): Perk[] => PICKS.flatMap((id) => perks.filter((p) => p.id === id));
+
+// Counseling, crisis and emergency money: claiming these gets no celebration.
+export const isSensitive = (p: Perk): boolean => p.category === "Health" || p.cost === "grant" || has(p, "emergency");

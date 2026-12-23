@@ -1,10 +1,9 @@
 @import "tailwindcss";
 
-/* Light theme only, system font stack, one accent (blue-700). */
 body {
   background: #ffffff;
   color: #111827;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: system-ui, sans-serif;
 }
 
 :focus-visible {
@@ -12,70 +11,38 @@ body {
   outline-offset: 2px;
 }
 
-/* The check draws itself; with reduced motion it just appears. */
-.check path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-input:checked + .check path {
-  stroke-dashoffset: 0;
-}
+@layer components {
+  .page { width: 100%; max-width: 72rem; margin-inline: auto; padding: 1.25rem 1rem; }
+  .perk-page { max-width: 42rem; }
+  .promise { font-size: 1.75rem; font-weight: 800; line-height: 1.15; max-width: 22ch; }
+  .section-title { font-size: 1.25rem; font-weight: 800; }
+  .group-title { font-size: 1.1rem; font-weight: 700; }
+  .count, .muted { color: #4b5563; }
+  .finder { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+  .tickets { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }
+  .ticket { display: flex; border: 1px solid #d1d5db; border-radius: 0.5rem; }
+  .ticket-body { display: flex; flex: 1; min-width: 0; flex-direction: column; padding: 0.75rem; }
+  .ticket-name, .ticket-value { font-size: 1.125rem; font-weight: 800; }
+  .ticket-stub { display: flex; width: 5.5rem; flex-shrink: 0; align-items: center; justify-content: center; border-left: 2px dashed #d1d5db; }
+  .chip { min-height: 2.75rem; border: 2px solid #6b7280; border-radius: 999px; padding-inline: 1rem; font-weight: 600; }
+  .chip[aria-pressed="true"] { background: #111827; color: #ffffff; }
+  .needs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .field { width: 100%; min-height: 3rem; border: 2px solid #6b7280; border-radius: 0.5rem; background: #ffffff; padding-inline: 0.75rem; }
+  .btn, .btn-line { display: flex; min-height: 3.5rem; width: 100%; align-items: center; justify-content: center; border: 2px solid #1d4ed8; border-radius: 0.5rem; font-weight: 700; }
+  .btn { background: #1d4ed8; color: #ffffff; }
+  .btn-text { min-height: 2.75rem; font-weight: 600; text-decoration: underline; }
+  .link { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 600; text-decoration: underline; }
+  .college-line { display: flex; min-height: 2.75rem; align-items: center; gap: 0.25rem; }
+  .get-bar { position: sticky; bottom: 0; padding-block: 0.75rem; background: inherit; }
+  html[data-college] .chooser:not(.editing) { visibility: hidden; height: 2.75rem; overflow: hidden; }
 
-.confetti {
-  display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .check path {
-    transition: stroke-dashoffset 250ms ease-out;
+  @media (min-width: 40rem) {
+    .tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  .confetti {
-    display: block;
-    position: absolute;
-    inset: 50%;
-    pointer-events: none;
+  @media (min-width: 64rem) {
+    .finder { grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; align-items: start; }
   }
-  .confetti i {
-    position: absolute;
-    width: 5px;
-    height: 8px;
-    background: #15803d;
-    animation: confetti 380ms ease-out forwards;
-  }
-  .confetti i:nth-child(3n) {
-    background: #1d4ed8;
-  }
-  .confetti i:nth-child(3n + 1) {
-    background: #d97706;
-  }
-}
-
-@keyframes confetti {
-  from {
-    transform: rotate(var(--a)) translateY(0);
-  }
-  to {
-    transform: rotate(var(--a)) translateY(-28px);
-    opacity: 0;
-  }
-}
-
-/* Clearing the search: the typed text fades and blurs, not the box. */
-.blur-away {
-  animation: blur-away 250ms ease-out forwards;
-}
-
-@keyframes blur-away {
-  from {
-    color: #111827;
-    text-shadow: 0 0 0 #111827;
-  }
-  50% {
-    color: transparent;
-    text-shadow: 0 0 5px #111827;
-  }
-  to {
-    color: transparent;
-    text-shadow: 0 0 10px transparent;
+  @media (min-width: 80rem) {
+    .tickets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 }

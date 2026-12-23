@@ -29,7 +29,7 @@ export default function ShareButton({ perk, text, url }: { perk: string; text: s
 
   return (
     <>
-      <button type="button" onClick={share} className="flex min-h-14 w-full items-center justify-center rounded-xl border-2 border-blue-700 text-lg font-bold text-blue-700">
+      <button type="button" onClick={share} className="btn-line">
         {copied ? (
           <>
             <svg aria-hidden viewBox="0 0 24 24" className="mr-2 size-5 fill-none stroke-current" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">

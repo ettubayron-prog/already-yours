@@ -26,14 +26,12 @@ export type Perk = {
   cost: "free" | "discount" | "paid" | "grant";
   closed?: boolean; // closed or reopening later: listed under "Coming back soon"
   value: string; // shown large on the card, taken from the verified description
-  price?: string; // normal public price, shown struck through on featured cards
+  price?: string; // normal public price, shown struck through on perk pages
   priceSource?: string; // https page that states price or valueUsd
   valueUsd?: number; // dollar figure exactly as the source states it; feeds the "unlocked" total
   period?: "year" | "month" | "once"; // how often valueUsd is charged; required with it
   emoji: string; // unique per perk
   keywords?: string; // comma-separated words students search for
-  featured?: boolean; // big card at the top of the home page
-  startHere?: boolean; // "Start here" row; must be open to every CUNY student
   openToAll?: boolean; // city or museum offer, not provided by CUNY
   blurb: string; // card text, 6 words max
   tag?: string; // the one short condition shown on the card

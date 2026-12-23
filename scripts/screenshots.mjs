@@ -14,7 +14,7 @@ async function shot(file, college) {
   if (college) await page.addInitScript((c) => localStorage.setItem("college", c), college);
   const response = await page.goto(SITE, { waitUntil: "networkidle" });
   if (!response?.ok()) throw new Error(`${SITE} answered ${response?.status()}`);
-  if (college) await page.getByRole("combobox", { name: "College" }).evaluate((el) => el.scrollIntoView());
+  if (college) await page.getByRole("heading", { name: /^All \d+ perks$/ }).evaluate((el) => el.scrollIntoView());
   await page.screenshot({ path: `public/press/${file}` });
   await context.close();
 }

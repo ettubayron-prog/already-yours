@@ -7,7 +7,7 @@ export default function GetIt({ id }: { id: string }) {
   useEffect(() => track("perk_open", { perk: id }), [id]);
   // Plain <a>: a full load makes /go count as its own page view.
   return (
-    <a href={`/go/${id}`} onClick={() => track("get_it_click", { perk: id })} className="flex min-h-14 items-center justify-center rounded-xl bg-blue-700 text-lg font-bold text-white">
+    <a href={`/go/${id}`} onClick={() => track("get_it_click", { perk: id })} className="btn">
       Get it
     </a>
   );

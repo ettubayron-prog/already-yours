@@ -38,13 +38,12 @@ Perks live in `src/data/perks.ts`. Each entry has 13 required fields:
 
 And these optional fields:
 
-- `price` and `priceSource`: the normal public price, struck through on featured cards, and the page that states it.
+- `price` and `priceSource`: the normal public price, struck through on the perk page, and the page that states it.
 - `valueUsd`: dollar figure exactly as the source states it (needs `priceSource`); feeds the "Savings" line.
 - `period`: `year`, `month` or `once`, required with `valueUsd`. Monthly is counted x12 per year; one-time is shown apart.
 - `limited`: `true` when only some students qualify (age, income, returning adults); it sorts after the rest.
 - `remind`: `YYYY-MM-DD` to check back, only when the page names a month or season. Adds a "Remind me" button.
 - `keywords`: comma-separated words a student might type ("metrocard, omny").
-- `featured` / `startHere`: top of the home page; only for perks open to every student.
 - `closed`: `true` while a program is closed or reopening; it moves to "Coming back soon".
 - `anyCuny`: `true` when a campus perk is open to any CUNY student, so the college filter keeps it.
 - `replaces`: id of a general perk to hide when this college is selected (campus counseling).
