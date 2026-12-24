@@ -40,7 +40,7 @@ Perks live in `src/data/perks.ts`. Each entry has 13 required fields:
 | `category` | One of the categories in `src/lib/types.ts`. |
 | `colleges` | `"all"` or a list of college ids from `src/data/colleges.ts`. |
 | `cost` | `"free"`, `"discount"`, `"paid"` (paid internship) or `"grant"` (money you apply for). Pay-what-you-wish counts as a discount. |
-| `blurb` | Card text, 6 words max. |
+| `blurb` | Short description on the perk page, 6 words max. Searched too. |
 | `value` | Big text on the card ("Free", "$20/hr"), 16 characters max, only from the source. |
 | `emoji` | One per perk, never repeated. |
 | `summary` | What the student gets, one line. |

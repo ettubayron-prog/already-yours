@@ -25,3 +25,5 @@
 - Say "Got it", not "Claim": the box only records that the student already has the perk. The storage key stays `claimed`.
 - Opening hours go in `hours`, never as a numbered step.
 - A loan perk must list the late, loss and damage fees its source states.
+- Design rules live in `DESIGN.md`: black, white and gray; marigold only on tickets; one motion (the stub tearing off). Read it before touching UI.
+- A list ticket has no blurb; the perk page shows it. A condition a student must know goes in `tag`, not only in `blurb`.
