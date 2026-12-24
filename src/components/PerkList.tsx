@@ -44,9 +44,8 @@ export default function PerkList({ children }: { children: ReactNode }) {
     setNeed(id);
     // After the results have rendered, or the page may still be too short to scroll.
     requestAnimationFrame(() => {
-      const results = document.getElementById("results");
-      results?.focus({ preventScroll: true });
-      results?.scrollIntoView();
+      document.querySelector<HTMLElement>("#results h2")?.focus({ preventScroll: true });
+      document.getElementById("results")?.scrollIntoView();
     });
   }
 
@@ -104,10 +103,10 @@ export default function PerkList({ children }: { children: ReactNode }) {
         <CollegePrompt />
       </div>
 
-      <div id="results" tabIndex={-1} className="mt-10 min-w-0 space-y-16">
+      <div id="results" className="mt-10 min-w-0 space-y-16">
         {filtering ? (
           <section className="space-y-3">
-            <h2 aria-live="polite" aria-atomic="true" className="section-title">
+            <h2 tabIndex={-1} aria-live="polite" aria-atomic="true" className="section-title">
               {wanted?.label ?? "Results"}
               <span aria-hidden className="count"> {results.length}</span>
               <span className="sr-only">

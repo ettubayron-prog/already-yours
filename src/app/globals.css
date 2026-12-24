@@ -29,6 +29,8 @@ input { caret-color: var(--ink); }
   outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
+/* A heading we move focus to is not a control: no frame around it. Unlayered, so it beats the rule above. */
+h2[tabindex="-1"]:focus { outline: none; }
 
 @layer components {
   .page { width: 100%; max-width: 66rem; margin-inline: auto; padding: 1rem 1.25rem 3rem; }
@@ -55,7 +57,6 @@ input { caret-color: var(--ink); }
   .hero-ticket .ticket-value { font-size: 2.5rem; }
   .hero-ticket .ticket-value .was { font-size: 1.25rem; }
   .hero-ticket .ticket-stub { width: 5.75rem; }
-  #results:focus { outline: none; }
   .shortcuts { display: grid; width: 100%; max-width: 30rem; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 
   .block { margin-top: 5rem; }
