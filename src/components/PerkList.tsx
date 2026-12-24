@@ -107,9 +107,12 @@ export default function PerkList({ children }: { children: ReactNode }) {
       <div id="results" tabIndex={-1} className="mt-10 min-w-0 space-y-16">
         {filtering ? (
           <section className="space-y-3">
-            <h2 aria-live="polite" className="section-title">
-              {results.length} {results.length === 1 ? "perk" : "perks"}
-              {wanted && `: ${wanted.label.toLowerCase()}`}
+            <h2 aria-live="polite" aria-atomic="true" className="section-title">
+              {wanted?.label ?? "Results"}
+              <span aria-hidden className="count"> {results.length}</span>
+              <span className="sr-only">
+                , {results.length} {results.length === 1 ? "perk" : "perks"}
+              </span>
             </h2>
             {matches.length === 0 ? (
               <>

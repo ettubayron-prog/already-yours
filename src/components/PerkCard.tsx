@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import type { Perk } from "@/lib/types";
 import ClaimedCheckbox from "./ClaimedCheckbox";
-import NewBadge from "./NewBadge";
 
 const COST: Record<Perk["cost"], string> = { free: "Free", paid: "Paid", grant: "Grant", discount: "Discount" };
 
@@ -16,10 +15,7 @@ export default function PerkCard({ perk, hidden, morph }: { perk: Perk; hidden?:
     <li className="ticket" hidden={hidden}>
       <Link href={`/perks/${perk.id}`} className="ticket-body">
         <span className="sr-only">{perk.category}: </span>
-        <span className="ticket-name">
-          {perk.name}
-          <NewBadge perk={perk} />
-        </span>
+        <span className="ticket-name">{perk.name}</span>
         <span className="ticket-value">
           {perk.price && (
             <>

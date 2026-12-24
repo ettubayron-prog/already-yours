@@ -25,5 +25,6 @@
 - Say "Got it", not "Claim": the box only records that the student already has the perk. The storage key stays `claimed`.
 - Opening hours go in `hours`, never as a numbered step.
 - A loan perk must list the late, loss and damage fees its source states.
-- Design rules live in `DESIGN.md`: black, white and gray; marigold only on tickets; one motion (the stub tearing off). Read it before touching UI.
+- Design rules live in `DESIGN.md`: black, white and gray; marigold only on tickets; one motion (the stub tearing off).
+- A list stub is gray until "Got it?"; marigold means "yours". The home hero stays marigold; health and emergency stubs stay gray. The "New" pill is only on the perk page. A filtered list is headed "Food 16" (gray count, sr-only ", 16 perks"). Read it before touching UI.
 - A list ticket has no blurb; the perk page shows it. A condition a student must know goes in `tag`, not only in `blurb`.

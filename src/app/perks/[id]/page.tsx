@@ -5,6 +5,7 @@ import { ViewTransition } from "react";
 import ClaimedCheckbox from "@/components/ClaimedCheckbox";
 import GetIt from "@/components/GetIt";
 import MoreLikeThis from "@/components/MoreLikeThis";
+import NewBadge from "@/components/NewBadge";
 import ShareButton from "@/components/ShareButton";
 import SuggestButton from "@/components/SuggestButton";
 import { PERKS } from "@/data/perks";
@@ -44,7 +45,10 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       <header className="ticket">
         <div className="ticket-body py-6">
           <p className="ticket-tag">{perk.category}</p>
-          <h1 className="page-title">{perk.name}</h1>
+          <h1 className="page-title">
+            {perk.name}
+            <NewBadge perk={perk} />
+          </h1>
           <p className="muted">{perk.blurb}</p>
           <p className="ticket-value mt-2">
             {perk.price && (
