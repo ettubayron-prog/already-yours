@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "cuny-perks.vercel.app"
+        }
+      ],
+      "destination": "https://alreadyyours.vercel.app/:path*",
+      "permanent": true
+    },
+    {
       "source": "/perks/microsoft-365-bmcc",
       "destination": "/perks/microsoft-365",
       "permanent": true
