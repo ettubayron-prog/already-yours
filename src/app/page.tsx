@@ -8,7 +8,7 @@ import { lastChecked, shortDate } from "@/lib/filter";
 import { available } from "@/lib/personal";
 
 export const metadata: Metadata = {
-  title: "CUNY student perks and discounts | CUNY Perks",
+  title: "CUNY student perks and discounts | Already Yours",
   description: `${available(PERKS, "").length} perks and discounts for CUNY students: software, food, transit, museums and more. Find yours by college.`,
   alternates: { canonical: "/" },
 };
