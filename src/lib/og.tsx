@@ -15,8 +15,8 @@ export const ogImage = (big: string, small: string) =>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 252, height: 510, background: "#f5a800", borderLeft: "8px dashed #14213d", borderRadius: "0 28px 28px 0" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", fontSize: 54, fontWeight: 700 }}>
-            <span>CUNY</span>
-            <span>Perks</span>
+            <span>Already</span>
+            <span>Yours</span>
           </div>
         </div>
         <div style={{ ...notch, top: 30 }} />

@@ -8,7 +8,7 @@ export function reminderIcs(p: Perk & { remind: string }, url: string): string {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//CUNY Perks//EN",
+    "PRODID:-//Already Yours//EN",
     "BEGIN:VEVENT",
     `UID:${p.id}-${p.remind}@cuny-perks`,
     `DTSTAMP:${day(p.lastVerified)}T000000Z`,
