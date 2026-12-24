@@ -33,7 +33,7 @@ export type Perk = {
   emoji: string; // unique per perk
   keywords?: string; // comma-separated words students search for
   openToAll?: boolean; // city or museum offer, not provided by CUNY
-  blurb: string; // card text, 6 words max
+  blurb: string; // short description on the perk page, 6 words max
   tag?: string; // the one short condition shown on the card
   eligibility?: string[]; // conditions stated by the source, one short bullet each
   expires?: string; // YYYY-MM-DD, only when the source states an end date

@@ -17,21 +17,18 @@ export const metadata: Metadata = {
 export default function Home() {
   const three = firstThree(PERKS);
   return (
-    <main className="page space-y-5">
-      <header className="space-y-2">
+    <main className="page">
+      <PerkList>
         <h1 className="promise">
-          <s className="was">${yearlyTotal(three)} a year.</s> $0 with your CUNY ID.
+          <span><s className="was">${yearlyTotal(three)} a year.</s></span> <span>$0 with your CUNY ID.</span>
         </h1>
-        <p>
-          That&apos;s the normal price of {new Intl.ListFormat("en-US").format(three.map((p) => p.name))}. There&apos;s more free and cheaper stuff below.
-        </p>
-        <p className="muted">Every perk links to an official page. Latest check: {shortDate(lastChecked(PERKS))}.</p>
-      </header>
-      <PerkList />
+        <p className="lede">The normal price of {new Intl.ListFormat("en-US").format(three.map((p) => p.name))}.</p>
+      </PerkList>
       <InstallTip />
-      <nav aria-labelledby="by-college">
-        <h2 id="by-college" className="section-title">Perks by college</h2>
-        <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-4">
+      <p className="muted mt-10 text-center text-sm">Every perk links to an official page. Latest check: {shortDate(lastChecked(PERKS))}.</p>
+      <nav aria-labelledby="by-college" className="block text-center">
+        <h2 id="by-college" className="section-title mb-4">Perks by college</h2>
+        <ul className="column grid grid-cols-2 gap-x-4 sm:grid-cols-4">
           {COLLEGES.map((c) => (
             <li key={c.id}>
               <Link href={`/college/${c.id}`} className="link">

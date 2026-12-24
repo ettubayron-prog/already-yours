@@ -31,7 +31,6 @@ export default function PerkCard({ perk, hidden, morph }: { perk: Perk; hidden?:
           {perk.value}
           {showLabel && <span className="ticket-cost"> · {label}</span>}
         </span>
-        <span className="ticket-note">{perk.blurb}</span>
         {perk.tag && <span className="ticket-tag">{perk.tag}</span>}
       </Link>
       <div className="ticket-stub">

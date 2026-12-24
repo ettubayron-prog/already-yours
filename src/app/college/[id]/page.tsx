@@ -31,12 +31,12 @@ export default async function CollegePage({ params }: PageProps<"/college/[id]">
   const { h1, short } = collegeMeta(PERKS, college.id);
   const { own, cuny } = collegePerks(PERKS, college.id);
   return (
-    <main className="page space-y-4">
+    <main className="page space-y-10">
       <RememberCollege id={college.id} />
       <Link href="/" className="link">
         Back to all perks
       </Link>
-      <h1 className="promise">{h1}</h1>
+      <h1 className="page-title">{h1}</h1>
       {own.length ? (
         <section className="space-y-2">
           <h2 className="section-title">

@@ -22,7 +22,7 @@ export default function InstallTip() {
 
   if (!wanted || dismissed) return null;
   return (
-    <div className="flex items-center gap-2 rounded-lg bg-white pl-3">
+    <div className="column mt-10 flex items-center gap-2 rounded-2xl bg-(--gray) pl-4">
       <p className="flex-1 py-2">
         <b>Add to your home screen:</b> Share → Add to Home Screen
       </p>

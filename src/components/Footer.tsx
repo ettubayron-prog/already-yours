@@ -5,7 +5,7 @@ const link = "link";
 
 export default function Footer() {
   return (
-    <footer className="mt-10 space-y-3 border-t border-gray-300 px-4 py-6">
+    <footer className="mt-16 flex flex-col items-center gap-3 bg-(--gray) px-5 py-10 text-center text-sm text-(--muted)">
       <SuggestButton />
       <p>Built by Bayron Cruz, a BMCC student. Not affiliated with CUNY. No sponsors.</p>
       <p className="flex gap-4">

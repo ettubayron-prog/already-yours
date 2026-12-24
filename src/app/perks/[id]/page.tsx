@@ -36,31 +36,39 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
   if (!perk) notFound();
   const who = perk.eligibility ?? [perk.tag ?? "CUNY students. The official page lists no other rules."];
   return (
-    <main className="page perk-page space-y-5">
+    <main className="page perk-page space-y-8">
       <Link href="/" className="link">
         Back to all perks
       </Link>
       <ViewTransition name={`ticket-${perk.id}`}>
-      <header className="ticket-hero">
-        <p className="ticket-tag">{perk.category}</p>
-        <h1 className="promise">{perk.name}</h1>
-        <p className="hero-value">
-          {perk.price && (
-            <>
-              <span className="sr-only">Normally </span>
-              <s>{perk.price}</s>
-              <span className="sr-only">, now </span>{" "}
-            </>
-          )}
-          {perk.value}
-        </p>
-        {perk.period === "month" && <p className="saved">That&apos;s ${yearlyTotal([perk])} a year you don&apos;t pay.</p>}
-        <p>{perk.summary}</p>
-        {perk.closed && <p className="font-bold">Not open right now.</p>}
+      <header className="ticket">
+        <div className="ticket-body py-6">
+          <p className="ticket-tag">{perk.category}</p>
+          <h1 className="page-title">{perk.name}</h1>
+          <p className="muted">{perk.blurb}</p>
+          <p className="ticket-value mt-2">
+            {perk.price && (
+              <>
+                <span className="sr-only">Normally </span>
+                <s className="was">{perk.price}</s>
+                <span className="sr-only">, now </span>{" "}
+              </>
+            )}
+            {perk.value}
+          </p>
+        </div>
+        <div className="ticket-stub">
+          <ClaimedCheckbox id={perk.id} name={perk.name} compact />
+        </div>
       </header>
       </ViewTransition>
+      <div className="space-y-2">
+        <p className="text-xl leading-snug">{perk.summary}</p>
+        {perk.period === "month" && <p className="muted">That&apos;s ${yearlyTotal([perk])} a year you don&apos;t pay.</p>}
+        {perk.closed && <p className="font-bold">Not open right now.</p>}
+      </div>
       <section>
-        <h2 className="section-title">Who can get it</h2>
+        <h2 className="group-title mb-2">Who can get it</h2>
         <ul className="list-disc space-y-1 pl-5">
           {who.map((i) => (
             <li key={i}>{i}</li>
@@ -68,7 +76,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
         </ul>
       </section>
       <section>
-        <h2 className="section-title">How to get it</h2>
+        <h2 className="group-title mb-2">How to get it</h2>
         <ol className="list-decimal space-y-2 pl-6 wrap-break-word">
           {perk.howToClaim.map((i) => (
             <li key={i}>{keepRooms(i)}</li>
@@ -81,7 +89,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
         )}
       </section>
       <section>
-        <h2 className="section-title">Official source</h2>
+        <h2 className="group-title mb-2">Official source</h2>
         <a href={perk.sourceUrl} className="link wrap-anywhere">
           {new URL(perk.sourceUrl).hostname.replace(/^www\./, "")}
         </a>
@@ -89,7 +97,6 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
           Checked {shortDate(perk.lastVerified)}.{perk.expires && <> Expires {shortDate(perk.expires)}.</>}
         </p>
       </section>
-      <ClaimedCheckbox id={perk.id} name={perk.name} />
       <ShareButton perk={perk.id} text={shareText(perk)} url={`${SITE_URL}/perks/${perk.id}`} />
       {perk.remind && (
         <div className="space-y-1">

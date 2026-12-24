@@ -1,11 +1,11 @@
 "use client";
 
 import { track } from "@vercel/analytics";
-import { startTransition, useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState, type ReactNode } from "react";
 import { PERKS } from "@/data/perks";
 import { filterPerks, sortPerks } from "@/lib/filter";
 import { firstThree, NEEDS, topPicks, type NeedId } from "@/lib/needs";
-import { available, cleanQuery } from "@/lib/personal";
+import { available, cleanQuery, yearlyTotal } from "@/lib/personal";
 import CollegePrompt from "./CollegePrompt";
 import GroupedPerks from "./GroupedPerks";
 import PerkCard from "./PerkCard";
@@ -15,7 +15,10 @@ import { useCollege } from "./usePersonal";
 
 const SORTED = sortPerks(PERKS);
 
-export default function PerkList() {
+// The two things a hungry or broke student came for: on the first screen.
+const URGENT = NEEDS.filter((n) => n.id === "food" || n.id === "money");
+
+export default function PerkList({ children }: { children: ReactNode }) {
   const [text, setText] = useState("");
   const [need, setNeed] = useState<NeedId | "">("");
   const search = useRef<HTMLInputElement>(null);
@@ -34,11 +37,46 @@ export default function PerkList() {
     const timer = setTimeout(() => track("search_no_results", { query }), 1000);
     return () => clearTimeout(timer);
   }, [query]);
+  const [first, ...others] = firstThree(PERKS);
+
+  function jump(id: NeedId) {
+    setText("");
+    setNeed(id);
+    // After the results have rendered, or the page may still be too short to scroll.
+    requestAnimationFrame(() => {
+      const results = document.getElementById("results");
+      results?.focus({ preventScroll: true });
+      results?.scrollIntoView();
+    });
+  }
 
   return (
-    <div className="finder">
-      <div className="space-y-4">
-        <CollegePrompt />
+    <>
+      <header className="hero">
+        {children}
+        <ul className="hero-ticket">
+          <PerkCard perk={first} />
+        </ul>
+        <div className="shortcuts">
+          {URGENT.map((n) => (
+            <button key={n.id} type="button" className="btn" onClick={() => jump(n.id)}>
+              {n.label}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <div className="block column space-y-4">
+        <section aria-labelledby="need-q" className="space-y-4">
+          <h2 id="need-q" className="section-title text-center">What do you need?</h2>
+          <div className="needs">
+            {NEEDS.map((n) => (
+              <button key={n.id} type="button" className="chip" aria-pressed={need === n.id} onClick={() => startTransition(() => setNeed(need === n.id ? "" : n.id))}>
+                {n.label}
+              </button>
+            ))}
+          </div>
+        </section>
         <div className="relative">
           <input
             ref={search}
@@ -63,19 +101,10 @@ export default function PerkList() {
             </button>
           )}
         </div>
-        <section aria-labelledby="need-q" className="space-y-2">
-          <h2 id="need-q" className="font-bold">What do you need?</h2>
-          <div className="needs">
-            {NEEDS.map((n) => (
-              <button key={n.id} type="button" className="chip" aria-pressed={need === n.id} onClick={() => startTransition(() => setNeed(need === n.id ? "" : n.id))}>
-                {n.label}
-              </button>
-            ))}
-          </div>
-        </section>
+        <CollegePrompt />
       </div>
 
-      <div className="min-w-0 space-y-6">
+      <div id="results" tabIndex={-1} className="mt-10 min-w-0 space-y-16">
         {filtering ? (
           <section className="space-y-3">
             <h2 aria-live="polite" className="section-title">
@@ -103,16 +132,16 @@ export default function PerkList() {
         ) : (
           <>
             <section className="space-y-3">
-              <h2 className="section-title">Start with these three</h2>
-              <ul className="tickets">
-                {firstThree(PERKS).map((p) => (
+              <h2 className="section-title text-center">The rest of that ${yearlyTotal(firstThree(PERKS))}</h2>
+              <ul className="tickets pair">
+                {others.map((p) => (
                   <PerkCard key={p.id} perk={p} />
                 ))}
               </ul>
             </section>
             <Progress />
             <section className="space-y-5">
-              <h2 className="section-title">All {mine.length} perks</h2>
+              <h2 className="section-title text-center">All {mine.length} perks</h2>
               <GroupedPerks perks={mine} />
             </section>
           </>
@@ -128,6 +157,6 @@ export default function PerkList() {
           </details>
         )}
       </div>
-    </div>
+    </>
   );
 }

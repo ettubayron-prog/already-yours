@@ -13,7 +13,7 @@ export default function GroupedPerks({ perks }: { perks: Perk[] }) {
       {byCategory(perks).map(({ category, perks: group }) => {
         const all = open.includes(category);
         return (
-          <section key={category} className="space-y-2">
+          <section key={category} className="space-y-3">
             <h3 className="group-title">
               {groupName(category)} <span className="count">({group.length})</span>
             </h3>

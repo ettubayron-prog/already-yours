@@ -10,7 +10,7 @@ export default function NewBadge({ perk }: { perk: Perk }) {
   return (
     <>
       {" "}
-      <span className="inline-block rounded bg-(--marigold) px-2 align-middle text-sm font-bold">New</span>
+      <span className="inline-block rounded-full bg-(--ink) px-2 align-middle text-xs font-semibold text-white">New</span>
     </>
   );
 }
