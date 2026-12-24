@@ -13,5 +13,5 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const perk = PERKS.find((p) => p.id === id);
-  return ogImage(perk?.value ?? "CUNY Perks", perk?.name ?? "");
+  return ogImage(perk?.value ?? "Already Yours", perk?.name ?? "");
 }

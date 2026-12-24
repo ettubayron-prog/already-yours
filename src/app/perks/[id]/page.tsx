@@ -24,7 +24,7 @@ const find = (id: string) => PERKS.find((p) => p.id === id);
 
 export async function generateMetadata({ params }: PageProps<"/perks/[id]">): Promise<Metadata> {
   const perk = find((await params).id);
-  return perk ? { title: `${perk.name} | CUNY Perks`, description: perk.summary } : { title: "CUNY Perks" };
+  return perk ? { title: `${perk.name} | Already Yours`, description: perk.summary } : { title: "Already Yours" };
 }
 
 // "Room S-230" must not break at its hyphen.
