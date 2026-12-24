@@ -7,7 +7,7 @@ await mkdir("public/press", { recursive: true });
 const browser = await chromium.launch();
 
 async function shot(file, college) {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", deviceScaleFactor: 2 });
   // These visits must not count as real ones.
   await context.route("**/_vercel/insights/**", (route) => route.abort());
   const page = await context.newPage();
