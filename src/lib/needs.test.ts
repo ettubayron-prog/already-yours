@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PERKS } from "../data/perks";
-import { byCategory, NEEDS, shownCount, topPicks } from "./needs";
-import { available } from "./personal";
+import { byCategory, firstThree, NEEDS, shownCount, topPicks } from "./needs";
+import { available, yearlyTotal } from "./personal";
 
 const ids = (need: string) => PERKS.filter(NEEDS.find((n) => n.id === need)!.match).map((p) => p.id);
 
@@ -33,6 +33,14 @@ describe("grouped list", () => {
     const picks = topPicks(PERKS);
     expect(picks).toHaveLength(5);
     expect(picks.every((p) => p.colleges === "all" && !p.tag)).toBe(true);
+  });
+});
+
+describe("home headline", () => {
+  it("opens with three open, free perks that have a yearly price", () => {
+    const three = firstThree(PERKS);
+    expect(three).toHaveLength(3);
+    expect(three.every((p) => p.cost === "free" && yearlyTotal([p]) > 0 && !p.closed)).toBe(true);
   });
 });
 

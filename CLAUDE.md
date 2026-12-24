@@ -13,7 +13,9 @@
 - Static export writes `opengraph-image` with no extension; `vercel.json` must set its Content-Type. Check it after the next deploy with `curl -I`.
 - Analytics events (`perk_open`, `get_it_click`, `share_click`, `search_no_results`) need Vercel Pro to show up. Claimed state is never tracked.
 - A local Lighthouse run loses Best Practices points because `/_vercel/insights` only exists on Vercel.
-- The five "New to CUNY?" picks (`PICKS` in `src/lib/needs.ts`) must be open to every student.
+- The five "New to CUNY?" picks (`PICKS` in `src/lib/needs.ts`) must be open to every student. The home page shows the first three.
+- The headline total is computed from sourced prices (`yearlyTotal`): never type a dollar total by hand.
+- Do not write "you already paid for this": city offers and grants are not paid by tuition.
 - "What do you need?" buttons match by category, cost, the `laptop` keyword or an id list in `src/lib/needs.ts`. A new money or job perk may need its id there.
 - Explain SNAP, matriculated and FAFSA in a few words wherever a perk uses them (tests check it).
 - A `ViewTransition` name must be unique on a page: only the grouped list, search results and own-college tickets pass `morph`, never the first picks.

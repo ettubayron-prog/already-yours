@@ -21,6 +21,13 @@ export default function PerkCard({ perk, hidden, morph }: { perk: Perk; hidden?:
           <NewBadge perk={perk} />
         </span>
         <span className="ticket-value">
+          {perk.price && (
+            <>
+              <span className="sr-only">Normally </span>
+              <s className="was">{perk.price}</s>
+              <span className="sr-only">, now </span>{" "}
+            </>
+          )}
           {perk.value}
           {showLabel && <span className="ticket-cost"> · {label}</span>}
         </span>

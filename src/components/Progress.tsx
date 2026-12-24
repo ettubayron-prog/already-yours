@@ -21,13 +21,13 @@ function Meter({ college, claimed }: { college: Choice; claimed: string[] }) {
   const text = `You've got ${done} of ${total} perks for ${collegeLabel(college)}`;
   return (
     <div className="space-y-1">
+      <p className="saved">{savingsText({ perYear, once })}</p>
       <p className="font-semibold">
         You&apos;ve got {count} of {total} perks for {collegeLabel(college)}
       </p>
       <div role="progressbar" aria-label={text} aria-valuenow={done} aria-valuemin={0} aria-valuemax={total} className="meter">
         <div style={{ transform: `scaleX(${total ? done / total : 0})` }} />
       </div>
-      <p className="saved">{savingsText({ perYear, once })}</p>
     </div>
   );
 }

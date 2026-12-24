@@ -5,7 +5,8 @@ import PerkList from "@/components/PerkList";
 import { COLLEGES } from "@/data/colleges";
 import { PERKS } from "@/data/perks";
 import { lastChecked, shortDate } from "@/lib/filter";
-import { available } from "@/lib/personal";
+import { firstThree } from "@/lib/needs";
+import { available, yearlyTotal } from "@/lib/personal";
 
 export const metadata: Metadata = {
   title: "CUNY student perks and discounts | Already Yours",
@@ -14,10 +15,16 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  const three = firstThree(PERKS);
   return (
     <main className="page space-y-5">
-      <header className="space-y-1">
-        <h1 className="promise">Free and cheaper things your CUNY ID already gets you</h1>
+      <header className="space-y-2">
+        <h1 className="promise">
+          <s className="was">${yearlyTotal(three)} a year.</s> $0 with your CUNY ID.
+        </h1>
+        <p>
+          That&apos;s the normal price of {new Intl.ListFormat("en-US").format(three.map((p) => p.name))}. There&apos;s more free and cheaper stuff below.
+        </p>
         <p className="muted">Every perk links to an official page. Latest check: {shortDate(lastChecked(PERKS))}.</p>
       </header>
       <PerkList />

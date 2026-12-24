@@ -54,6 +54,10 @@ export function progress(perks: Perk[], college: Choice, claimed: string[]) {
   return { done: mine.filter((p) => claimed.includes(p.id)).length, total: mine.length };
 }
 
+// What a priced perk costs per year without a CUNY ID. 0 when it has no sourced price or is charged once.
+const yearlyUsd = (p: Perk): number => (!p.valueUsd || p.period === "once" ? 0 : p.valueUsd * (p.period === "month" ? 12 : 1));
+export const yearlyTotal = (perks: Perk[]): number => Math.round(perks.reduce((sum, p) => sum + yearlyUsd(p), 0));
+
 // Dollar totals of claimed perks with a sourced value: recurring ones per year, one-time ones apart.
 export function unlockedUsd(perks: Perk[], claimed: string[]) {
   let perYear = 0;
@@ -61,7 +65,7 @@ export function unlockedUsd(perks: Perk[], claimed: string[]) {
   for (const p of perks) {
     if (!claimed.includes(p.id) || !p.valueUsd) continue;
     if (p.period === "once") once += p.valueUsd;
-    else perYear += p.valueUsd * (p.period === "month" ? 12 : 1);
+    else perYear += yearlyUsd(p);
   }
   return { perYear: Math.round(perYear), once: Math.round(once) };
 }
@@ -69,7 +73,7 @@ export function unlockedUsd(perks: Perk[], claimed: string[]) {
 export function savingsText({ perYear, once }: ReturnType<typeof unlockedUsd>): string {
   const parts = [perYear && `$${perYear} a year`, once && `$${once} one-time`].filter(Boolean);
   // Always one line of text, so claiming the first perk doesn't move the page.
-  return parts.length ? `Savings: about ${parts.join(" + ")}` : "Savings: $0 so far";
+  return parts.length ? `${parts.join(" + ")} you don't pay` : "Tap Got it? on what you already use";
 }
 
 // What we send for a search with no results: no digits or emails, 40 characters at most.

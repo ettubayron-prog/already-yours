@@ -1,6 +1,6 @@
 import { PERKS } from "../data/perks";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanQuery, collegeLabel, moreLikeThis, parseClaimed, parseCollege, progress, read, savingsText, shareText, toggleClaimed, unlockedUsd, write } from "./personal";
+import { cleanQuery, collegeLabel, moreLikeThis, parseClaimed, parseCollege, progress, read, savingsText, shareText, toggleClaimed, unlockedUsd, write, yearlyTotal } from "./personal";
 import type { Perk } from "./types";
 
 const p = (id: string, o: Partial<Perk> = {}): Perk => ({
@@ -69,11 +69,13 @@ describe("claimed progress", () => {
 describe("savings", () => {
   it("keeps recurring per year (month x 12) apart from one-time", () =>
     expect(unlockedUsd(PERKS, ["microsoft-365", "nyt-digital-pass", "intrepid-free-cuny", "whitney-free-25-and-under", "adobe-express"])).toEqual({ perYear: 304, once: 62 }));
+  it("adds up a year of the priced perks and skips one-time ones", () =>
+    expect(yearlyTotal(PERKS.filter((x) => ["microsoft-365", "nyt-digital-pass", "wsj-academic-pass", "intrepid-free-cuny"].includes(x.id)))).toBe(772));
   it("is 0 with nothing claimed", () => expect(unlockedUsd(PERKS, [])).toEqual({ perYear: 0, once: 0 }));
   it("words each case on one line, never empty so the page keeps its height", () => {
-    expect(savingsText({ perYear: 304, once: 62 })).toBe("Savings: about $304 a year + $62 one-time");
-    expect(savingsText({ perYear: 304, once: 0 })).toBe("Savings: about $304 a year");
-    expect(savingsText({ perYear: 0, once: 38 })).toBe("Savings: about $38 one-time");
-    expect(savingsText({ perYear: 0, once: 0 })).toBe("Savings: $0 so far");
+    expect(savingsText({ perYear: 304, once: 62 })).toBe("$304 a year + $62 one-time you don't pay");
+    expect(savingsText({ perYear: 304, once: 0 })).toBe("$304 a year you don't pay");
+    expect(savingsText({ perYear: 0, once: 38 })).toBe("$38 one-time you don't pay");
+    expect(savingsText({ perYear: 0, once: 0 })).toBe("Tap Got it? on what you already use");
   });
 });

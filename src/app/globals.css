@@ -74,7 +74,9 @@ body {
   .btn-text, .link { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 700; text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 3px; text-underline-offset: 3px; }
   .college-line { display: flex; min-height: 2.75rem; align-items: center; gap: 0.25rem; font-size: 1.125rem; }
   .get-bar { position: sticky; bottom: 0; margin-inline: -1rem; padding: 0.75rem 1rem; border-top: 1px solid var(--line); background: var(--bg); }
-  .saved { color: var(--saved); font-weight: 700; }
+  .saved { color: var(--saved); font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+  .was { color: var(--muted); font-weight: 600; text-decoration-thickness: 2px; }
+  .ticket-value .was { font-size: 1rem; }
   html[data-college] .chooser:not(.editing) { visibility: hidden; height: 2.75rem; overflow: hidden; }
 
   @media (min-width: 40rem) {
@@ -101,6 +103,11 @@ body {
   .meter > div { transition: transform 280ms ease-out; }
   .check path { transition: stroke-dashoffset 200ms ease-out; }
   .stamp-in { animation: stamp 220ms ease-out; }
+  /* The stub tears along its dashes, then settles back. */
+  .ticket-stub:has(.just-got) { transform-origin: bottom left; animation: tear 280ms ease-out; }
+}
+@keyframes tear {
+  45% { transform: translateX(5px) rotate(5deg); }
 }
 @keyframes stamp {
   from { transform: rotate(-10deg) scale(1.7); opacity: 0; }

@@ -10,7 +10,7 @@ import SuggestButton from "@/components/SuggestButton";
 import { PERKS } from "@/data/perks";
 import { SITE_URL } from "@/lib/config";
 import { shortDate } from "@/lib/filter";
-import { shareText } from "@/lib/personal";
+import { shareText, yearlyTotal } from "@/lib/personal";
 
 // Pattern from node_modules/next/dist/docs/app/api-reference/file-conventions/dynamic-routes.md (params is a Promise)
 // and .../route-segment-config/dynamicParams.md (false => 404 for ids not in generateStaticParams).
@@ -54,6 +54,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
           )}
           {perk.value}
         </p>
+        {perk.period === "month" && <p className="saved">That&apos;s ${yearlyTotal([perk])} a year you don&apos;t pay.</p>}
         <p>{perk.summary}</p>
         {perk.closed && <p className="font-bold">Not open right now.</p>}
       </header>

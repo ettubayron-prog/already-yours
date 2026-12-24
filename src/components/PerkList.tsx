@@ -4,7 +4,7 @@ import { track } from "@vercel/analytics";
 import { startTransition, useEffect, useRef, useState } from "react";
 import { PERKS } from "@/data/perks";
 import { filterPerks, sortPerks } from "@/lib/filter";
-import { NEEDS, topPicks, type NeedId } from "@/lib/needs";
+import { firstThree, NEEDS, topPicks, type NeedId } from "@/lib/needs";
 import { available, cleanQuery } from "@/lib/personal";
 import CollegePrompt from "./CollegePrompt";
 import GroupedPerks from "./GroupedPerks";
@@ -103,9 +103,9 @@ export default function PerkList() {
         ) : (
           <>
             <section className="space-y-3">
-              <h2 className="section-title">New to CUNY? Do these first</h2>
+              <h2 className="section-title">Start with these three</h2>
               <ul className="tickets">
-                {topPicks(PERKS).map((p) => (
+                {firstThree(PERKS).map((p) => (
                   <PerkCard key={p.id} perk={p} />
                 ))}
               </ul>
