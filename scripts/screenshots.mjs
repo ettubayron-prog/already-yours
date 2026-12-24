@@ -2,7 +2,7 @@
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 
-const SITE = process.env.SITE ?? "https://cuny-perks.vercel.app";
+const SITE = process.env.SITE ?? "https://alreadyyours.vercel.app";
 await mkdir("public/press", { recursive: true });
 const browser = await chromium.launch();
 
