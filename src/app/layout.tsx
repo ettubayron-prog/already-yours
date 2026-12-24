@@ -10,9 +10,9 @@ const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", v
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "CUNY Perks",
-  description: "Perks and discounts for CUNY students. Verified, updated monthly.",
-  appleWebApp: { title: "CUNY Perks" },
+  title: "Already Yours",
+  description: "Free stuff and discounts for CUNY students. Verified, updated monthly.",
+  appleWebApp: { title: "Already Yours" },
 };
 
 export const viewport: Viewport = { themeColor: "#14213d" };

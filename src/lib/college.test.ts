@@ -19,7 +19,7 @@ describe("college pages", () => {
     const metas = COLLEGES.map((c) => collegeMeta(PERKS, c.id));
     expect(new Set(metas.map((m) => m.title)).size).toBe(COLLEGES.length);
     expect(new Set(metas.map((m) => m.description)).size).toBe(COLLEGES.length);
-    expect(collegeMeta(PERKS, "bmcc").title).toBe("BMCC student perks and discounts | CUNY Perks");
+    expect(collegeMeta(PERKS, "bmcc").title).toBe("BMCC student perks and discounts | Already Yours");
     expect(collegeMeta(PERKS, "bmcc").h1).toBe(`${available(PERKS, "bmcc").length} perks and discounts for BMCC students`);
   });
   it("says so when a college has no perks of its own", () => {

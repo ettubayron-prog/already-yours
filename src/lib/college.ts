@@ -19,7 +19,7 @@ export function collegeMeta(perks: Perk[], id: CollegeId) {
     name,
     short,
     h1,
-    title: `${short} student perks and discounts | CUNY Perks`,
+    title: `${short} student perks and discounts | Already Yours`,
     description: `${h1} (${name}): ${split}.`,
   };
 }

@@ -1,4 +1,4 @@
-# CUNY Perks
+# Already Yours
 
 [![CI](https://github.com/ettubayron-prog/cuny-perks/actions/workflows/ci.yml/badge.svg)](https://github.com/ettubayron-prog/cuny-perks/actions/workflows/ci.yml)
 
@@ -6,7 +6,7 @@ A mobile-first site that lists the free perks CUNY students can get (software, t
 
 Accuracy rule: a perk is listed only if an official page confirms it. Every entry links to that page and shows the day it was last checked. If no official page confirms a perk, it stays off the site.
 
-This site is not affiliated with CUNY and uses no CUNY logos.
+Formerly called CUNY Perks. This site is not affiliated with CUNY and uses no CUNY logos. "CUNY" only describes who the perks are for; keep it out of the site's name.
 
 ## Run locally
 
