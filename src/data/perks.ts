@@ -21,7 +21,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/cis/technology-services/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "adobe-express",
@@ -42,7 +42,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/cis/technology-services/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "microsoft-365",
@@ -62,7 +62,7 @@ export const PERKS: Perk[] = [
       "Active CUNY students",
       "Confirm participation with your college"
     ],
-    "summary": "Word, Excel, PowerPoint and Copilot at no cost.",
+    "summary": "Word, Excel and PowerPoint at no cost.",
     "howToClaim": [
       "Open CUNY's Microsoft 365 page",
       "Use Log Into Microsoft 365",
@@ -70,7 +70,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/cis/technology-services/microsoft-office-365-for-education/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-19"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "maplesoft",
@@ -92,7 +92,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/cis/technology-services/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "bmcc-supplemental-instruction",
@@ -117,7 +117,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.bmcc.cuny.edu/students/lrc/si/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "nyt-digital-pass",
@@ -148,7 +148,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://guides.cuny.edu/NYTimesDigitalToolkit",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "cuny-academic-commons",
@@ -168,7 +168,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://guides.cuny.edu/digital-toolkit/exhibits/cuny-academic-commons",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "cuny-library-databases",
@@ -190,7 +190,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/cis/technology-services/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "ccny-bloomberg-lab",
@@ -218,7 +218,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.ccny.cuny.edu/colinpowellschool/bloomberg-lab",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-20"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "lehman-bloomberg-lab",
@@ -244,7 +244,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.lehman.cuny.edu/academics/business/bloomberg-lab/",
     "addedOn": "2026-12-20",
-    "lastVerified": "2026-12-20"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "fair-fares-half-price-transit",
@@ -272,7 +272,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.nyc.gov/site/fairfares/index.page",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "baruch-nj-transit-discount",
@@ -297,7 +297,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://studentaffairs.baruch.cuny.edu/dean-of-students/transit-discounts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "met-museum-pay-what-you-wish",
@@ -324,7 +324,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.metmuseum.org/plan-your-visit",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "whitney-free-cuny",
@@ -346,7 +346,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "whitney-free-25-and-under",
@@ -374,7 +374,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://whitney.org/visit",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "guggenheim-student-rate",
@@ -399,7 +399,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.guggenheim.org/plan-your-visit",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "amnh-pay-what-you-wish",
@@ -425,7 +425,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.amnh.org/plan-your-visit",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "el-museo-free-cuny",
@@ -447,7 +447,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "intrepid-free-cuny",
@@ -473,7 +473,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "jewish-museum-free-cuny",
@@ -496,7 +496,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "mcny-free-cuny",
@@ -518,7 +518,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "museum-jewish-heritage-free-cuny",
@@ -540,7 +540,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "911-museum-free-cuny",
@@ -563,7 +563,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "poster-house-free-cuny",
@@ -586,7 +586,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "the-shed-free-cuny",
@@ -610,7 +610,7 @@ export const PERKS: Perk[] = [
     "hours": "Closed Mondays",
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "leslie-lohman-free-cuny",
@@ -632,7 +632,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "frick-free-tickets-cuny",
@@ -655,7 +655,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "jacques-marchais-free-cuny",
@@ -678,7 +678,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "tdf-reduced-membership-cuny",
@@ -699,7 +699,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "kaufman-music-center-cuny-tickets",
@@ -722,7 +722,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "new-42-free-tickets-cuny",
@@ -745,7 +745,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "cuny-campus-counseling",
@@ -769,7 +769,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/student-affairs/programs-services/counseling/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "cuny-crisis-text-line",
@@ -791,7 +791,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/student-affairs/programs-services/counseling/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "york-uwill-teletherapy",
@@ -817,7 +817,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.york.cuny.edu/counseling-center/uwill",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "bmcc-counseling",
@@ -844,7 +844,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.bmcc.cuny.edu/student-affairs/counseling/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "queens-college-counseling",
@@ -871,7 +871,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.qc.cuny.edu/cs/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "kingsborough-counseling",
@@ -897,7 +897,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.kbcc.cuny.edu/sws/counseling-center.html",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "cuny-snap-help",
@@ -924,7 +924,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/student-affairs/programs-services/snap/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "cuny-resource-centers",
@@ -973,10 +973,11 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://cuny.edu/current-students/student-affairs/cuny-resource-centers",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "baruch-bearcat-food-pantry",
+    "closed": true,
     "name": "Bearcat Food Pantry",
     "category": "Food",
     "colleges": [
@@ -988,7 +989,7 @@ export const PERKS: Perk[] = [
     "emoji": "🥫",
     "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Free groceries at Baruch",
-    "tag": "Any CUNY student",
+    "tag": "Reopens Jan 26",
     "eligibility": [
       "Currently enrolled CUNY students with valid CUNY ID",
       "Appointment only; closed on college holidays and closures",
@@ -996,13 +997,13 @@ export const PERKS: Perk[] = [
     ],
     "summary": "Free groceries for students from any CUNY college.",
     "howToClaim": [
-      "Fill out the online appointment form",
-      "Check current hours on the page (listed: Fall 2026)",
-      "Bring your CUNY ID"
+      "Closed for winter 2027 while it moves; reopens Tuesday, January 26",
+      "New location and hours: @baruch_foodpantry on Instagram",
+      "Then fill out the online appointment form and bring your CUNY ID"
     ],
     "sourceUrl": "https://studentaffairs.baruch.cuny.edu/dean-of-students/bearcat-food-pantry/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "ccny-bennys-food-pantry",
@@ -1030,7 +1031,7 @@ export const PERKS: Perk[] = [
     "hours": "Mon–Fri 10–4",
     "sourceUrl": "https://www.ccny.cuny.edu/bennysfoodpantry",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "city-tech-nest-food-pantry",
@@ -1060,7 +1061,7 @@ export const PERKS: Perk[] = [
     "hours": "Mon–Thu",
     "sourceUrl": "https://www.citytech.cuny.edu/student-life/food-pantry.aspx",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "york-hungry-for-knowledge-pantry",
@@ -1089,7 +1090,7 @@ export const PERKS: Perk[] = [
     "hours": "Mon–Fri 10–4",
     "sourceUrl": "https://www.york.cuny.edu/food-pantry",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "brooklyn-college-food-pantry",
@@ -1116,7 +1117,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.brooklyn.edu/dosa/student-support-services/food-pantry/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "lehman-food-bank",
@@ -1142,7 +1143,7 @@ export const PERKS: Perk[] = [
     "hours": "Wed and Thu",
     "sourceUrl": "https://lcw.lehman.edu/student-affairs/basic-needs-center/food-bank/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "queensborough-lucille-bova-food-pantry",
@@ -1169,7 +1170,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.qcc.cuny.edu/foodPantry/index.html",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "nyc-free-tax-prep",
@@ -1196,7 +1197,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://nyc.gov/taxprep",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "lehman-basic-needs-emergency-grants",
@@ -1226,7 +1227,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.lehman.edu/emergency-grants/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "york-emergency-relief-fund",
@@ -1254,7 +1255,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.york.cuny.edu/emergency-fund",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "queens-student-emergency-grant",
@@ -1284,7 +1285,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.qc.cuny.edu/sl/student-emergency-grant/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "medgar-evers-petrie-emergency-fund",
@@ -1314,7 +1315,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.mec.cuny.edu/student-success/carroll-and-milton-petrie-emergency-fund/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "cuny-law-emergency-grants",
@@ -1342,7 +1343,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.law.cuny.edu/students/student-emergency-grants-funds/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "cuny-reconnect",
@@ -1372,11 +1373,11 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/reconnect/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "cuny-career-launch",
-    "remind": "2027-03-01",
+    "remind": "2027-01-11",
     "limited": true,
     "name": "CUNY Career Launch",
     "category": "Money & careers",
@@ -1387,7 +1388,7 @@ export const PERKS: Perk[] = [
     "keywords": "job, internship",
     "closed": true,
     "blurb": "$20/hour paid summer internship",
-    "tag": "Reopens spring 2027",
+    "tag": "Applications open Jan 11",
     "eligibility": [
       "Ages 18–24, enrolled undergraduate, 2.0+ GPA",
       "No prior paid internship in college",
@@ -1395,12 +1396,12 @@ export const PERKS: Perk[] = [
     ],
     "summary": "19 hours a week for 8 weeks at NYC nonprofits or government.",
     "howToClaim": [
-      "Check back in Spring 2027 for Summer 2027",
+      "Apply from January 11, 2027 for Summer 2027",
       "Questions: css.careerlaunch@qc.cuny.edu, 718-570-0566"
     ],
     "sourceUrl": "https://www.qc.cuny.edu/academics/ee/?p=17832",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "cuny-spring-forward",
@@ -1425,7 +1426,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.qc.cuny.edu/academics/ee/cuny-spring-forward",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "york-handshake-career-platform",
@@ -1451,7 +1452,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.york.cuny.edu/career-services/intern-volunteer/handshake",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "hostos-suited-for-success",
@@ -1476,7 +1477,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://hostos.cuny.edu/Administrative-Offices/Career-Services-Office/Students/Job-Preparation/Suited-for-Success",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "lehman-career-closet",
@@ -1504,7 +1505,7 @@ export const PERKS: Perk[] = [
     "hours": "Wed 10–7:45, Thu 10–4:45",
     "sourceUrl": "https://www.lehman.edu/student-affairs/basic-needs-center/career-closet/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "hostos-financial-empowerment-center",
@@ -1530,7 +1531,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://hostos.cuny.edu/Programs/One-Stop-Resource-Center/FREE-Financial-Info",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "cuny-citizenship-now",
@@ -1554,7 +1555,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/communications-marketing/citizenship-now/about/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "bmcc-student-laptop-loaner",
@@ -1584,7 +1585,7 @@ export const PERKS: Perk[] = [
     "hours": "Pickup Tue–Thu 9:30–4:30",
     "sourceUrl": "https://www.bmcc.cuny.edu/irt/it/student-laptop-loaner",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-18"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "city-tech-device-loan",
@@ -1615,7 +1616,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.citytech.cuny.edu/device-loan",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "baruch-technology-loan",
@@ -1642,7 +1643,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://library.baruch.cuny.edu/students/borrowing-library-materials/technology-loan-service/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-19"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "github-student-developer-pack",
@@ -1664,7 +1665,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://education.github.com/pack",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-19"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "bmcc-panther-pantry",
@@ -1690,7 +1691,7 @@ export const PERKS: Perk[] = [
     "hours": "Mon–Fri 8 a.m.–6:30 p.m. Saturday hours vary, check first.",
     "sourceUrl": "https://www.bmcc.cuny.edu/student-affairs/arc/panther-pantry/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "john-jay-food-pantry",
@@ -1719,7 +1720,7 @@ export const PERKS: Perk[] = [
     "hours": "Mon–Thu 10 a.m.–3 p.m.",
     "sourceUrl": "https://www.jjay.cuny.edu/student-life/wellness-center/food-pantry",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "laguardia-food-pantry",
@@ -1747,7 +1748,7 @@ export const PERKS: Perk[] = [
     "hours": "Mon–Fri 9–5 at C-235",
     "sourceUrl": "https://www.laguardia.edu/cares/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "bcc-hope-market",
@@ -1774,7 +1775,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.bcc.cuny.edu/campus-resources/bcc-hope/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "guttman-grizzly-pantry",
@@ -1800,7 +1801,7 @@ export const PERKS: Perk[] = [
     "hours": "Mon–Fri 9 a.m.–5 p.m.",
     "sourceUrl": "https://guttman.cuny.edu/students/connect-center/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "laguardia-laptop-loan",
@@ -1830,7 +1831,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://library.laguardia.edu/services/media/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "bcc-device-loan",
@@ -1855,7 +1856,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.bcc.cuny.edu/information-technology/technology-support-services-students/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "john-jay-emergency-grant",
@@ -1885,7 +1886,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.jjay.cuny.edu/student-life/wellness-center/emergency-funding",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "bcc-petrie-emergency-grant",
@@ -1913,7 +1914,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.bcc.cuny.edu/campus-resources/bcc-hope/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "guttman-emergency-grant",
@@ -1938,7 +1939,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://guttman.cuny.edu/students/connect-center/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "laguardia-clothing-boutique",
@@ -1963,7 +1964,7 @@ export const PERKS: Perk[] = [
     "hours": "Daily 10 a.m.–3 p.m.",
     "sourceUrl": "https://www.laguardia.edu/cares/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "laguardia-basic-needs-grant",
@@ -1991,7 +1992,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.laguardia.edu/cares/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "guttman-hot-meals",
@@ -2016,7 +2017,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://guttman.cuny.edu/students/connect-center/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "wsj-academic-pass",
@@ -2039,7 +2040,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://guides.cuny.edu/wsj",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23",
+    "lastVerified": "2026-12-28",
     "price": "$39/mo",
     "priceSource": "https://guides.cuny.edu/wsj",
     "valueUsd": 39,
@@ -2068,7 +2069,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.bmcc.cuny.edu/student-affairs/discounts/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "hunter-laptop-loan",
@@ -2102,7 +2103,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://library.hunter.cuny.edu/technology-loans",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "csi-emergency-grant",
@@ -2130,7 +2131,7 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.csi.cuny.edu/campus-life/student-services/emergency-funding",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   },
   {
     "id": "csi-health-center",
@@ -2156,6 +2157,6 @@ export const PERKS: Perk[] = [
     "hours": "Mon–Fri 9–5",
     "sourceUrl": "https://www.csi.cuny.edu/campus-life/student-services/health-and-wellness-services",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-23"
+    "lastVerified": "2026-12-28"
   }
 ];

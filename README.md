@@ -1,6 +1,6 @@
 # Already Yours
 
-[![CI](https://github.com/ettubayron-prog/cuny-perks/actions/workflows/ci.yml/badge.svg)](https://github.com/ettubayron-prog/cuny-perks/actions/workflows/ci.yml)
+[![CI](https://github.com/ettubayron-prog/already-yours/actions/workflows/ci.yml/badge.svg)](https://github.com/ettubayron-prog/already-yours/actions/workflows/ci.yml)
 
 A mobile-first site that lists the free perks CUNY students can get (software, transit, museums, health, food, money help and more), with a college picker, search and "What do you need?" buttons, so students do not have to dig through dozens of college pages.
 
