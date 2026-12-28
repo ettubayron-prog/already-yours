@@ -1,4 +1,5 @@
 import { COLLEGES } from "../data/colleges";
+import { noAccents, SPANISH } from "./spanish";
 import { CATEGORIES, type Category, type CollegeId, type Perk } from "./types";
 
 // A match starts at the start of a word. Spaces and hyphens don't count ("metro card" = "metrocard").
@@ -20,6 +21,9 @@ function matchesText(p: Perk, words: string[]): boolean {
   const tokens = split([p.name, p.blurb, p.summary, p.category, p.keywords ?? "", ...schools, openToAllCuny(p) ? "cuny" : "", p.category === "Food" ? "eat" : ""].join(" "));
   const singulars = tokens.map(singular);
   const has = (w: string) => {
+    const plain = noAccents(w);
+    const spanish = SPANISH.get(plain) ?? SPANISH.get(singular(plain));
+    if (spanish) return spanish(p);
     const alias = ALIASES.get(w);
     if (alias) return tokens.includes(w) || (p.colleges !== "all" && (p.colleges as string[]).includes(alias));
     return inTokens(tokens, w) || inTokens(singulars, singular(w));

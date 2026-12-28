@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { COLLEGES } from "../data/colleges";
 import { PERKS } from "../data/perks";
 import { filterPerks, isNew, lastChecked, shortDate, sortPerks } from "./filter";
+import { NEEDS } from "./needs";
+import { SPANISH } from "./spanish";
 import type { Perk } from "./types";
 
 const base = { howToClaim: ["x"], blurb: "x", cost: "free" as const, value: "Free", emoji: "x", sourceUrl: "https://example.com", lastVerified: "2026-12-18", addedOn: "2026-12-18" };
@@ -201,4 +203,26 @@ describe("word-start search (real data)", () => {
     expect(ids("art")).not.toContain("github-student-developer-pack");
   });
   it("still joins neighbouring words", () => expect(ids("metro card")).toContain("fair-fares-half-price-transit"));
+});
+
+describe("Spanish search (real data)", () => {
+  const ids = (text: string) => filterPerks(PERKS, q({ text })).map((p) => p.id);
+  const need = (id: string) => PERKS.filter(NEEDS.find((n) => n.id === id)!.match).map((p) => p.id);
+  const transit = PERKS.filter((p) => p.category === "Transit").map((p) => p.id);
+  it.each([
+    [["comida", "hambre", "despensa"], need("food")],
+    [["dinero", "plata", "becas"], need("money")],
+    [["trabajo", "empleo", "pasant\u00edas"], need("job")],
+    [["computadora", "port\u00e1til", "ordenador"], need("laptop")],
+    [["salud", "terapia", "psic\u00f3logo"], need("talk")],
+    [["transporte", "tren", "autob\u00fas"], transit],
+  ])("%s find their need", (words, expected) => {
+    expect(expected.length).toBeGreaterThan(0);
+    for (const word of words) expect(ids(word), word).toEqual(expected);
+  });
+  it("treats capitals and missing accents the same", () => expect(ids("PSICOLOGO")).toEqual(ids("psic\u00f3logo")));
+  it("uses no word that our English text uses", () => {
+    const text = PERKS.map((p) => [p.name, p.blurb, p.summary, p.category, p.keywords ?? ""].join(" ")).join(" ").toLowerCase();
+    for (const word of SPANISH.keys()) expect(text, word).not.toMatch(new RegExp(`\\b${word}\\b`));
+  });
 });
