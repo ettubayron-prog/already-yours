@@ -1,6 +1,6 @@
 name: Press screenshots
 
-# Vercel is deployed by hand, so GitHub never hears about a deploy: check once a day, or run it from the Actions tab.
+# Pushing main deploys on Vercel, but no workflow runs when the deploy finishes: check once a day, or run it from the Actions tab.
 on:
   schedule:
     - cron: "17 9 * * *"
