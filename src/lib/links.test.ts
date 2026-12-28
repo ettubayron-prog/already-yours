@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classify, report } from "./links";
+import { classify, report, overdue } from "./links";
 
 describe("classify", () => {
   it("calls only 404, 410 and DNS failures broken", () => {
@@ -22,5 +22,18 @@ describe("report", () => {
     expect(text.body).toContain("- https://a.test (404): x, y");
     expect(text.body).toContain("Check by hand");
     expect(text.body).not.toContain("c.test");
+  });
+});
+
+describe("overdue", () => {
+  const perks = [
+    { id: "at-35", lastVerified: "2026-12-01" },
+    { id: "at-36", lastVerified: "2026-11-30" },
+  ];
+  it("lists only perks checked more than 35 days ago", () => expect(overdue(perks, "2027-01-05").map((p) => p.id)).toEqual(["at-36"]));
+  it("puts them in the report even when no link is broken", () => {
+    const r = report([], overdue(perks, "2027-01-05"));
+    expect(r).toMatchObject({ broken: 0, overdue: 1 });
+    expect(r.body).toContain("- at-36 (last checked 2026-11-30)");
   });
 });

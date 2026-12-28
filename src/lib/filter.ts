@@ -72,4 +72,5 @@ export const isNew = (p: Perk, today: string): boolean => {
 export const shortDate = (iso: string): string =>
   new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
-export const lastChecked = (perks: Perk[]): string => perks.map((p) => p.lastVerified).sort().at(-1) ?? "";
+// The oldest date, so "checked since" is true for every perk.
+export const checkedSince = (perks: Perk[]): string => perks.map((p) => p.lastVerified).sort()[0] ?? "";
