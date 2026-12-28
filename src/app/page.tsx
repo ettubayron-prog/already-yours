@@ -5,7 +5,7 @@ import PerkList from "@/components/PerkList";
 import { COLLEGES } from "@/data/colleges";
 import { PERKS } from "@/data/perks";
 import { lastChecked, shortDate } from "@/lib/filter";
-import { firstThree } from "@/lib/needs";
+import { headlinePerks } from "@/lib/needs";
 import { available, yearlyTotal } from "@/lib/personal";
 
 export const metadata: Metadata = {
@@ -15,14 +15,14 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const three = firstThree(PERKS);
+  const top = headlinePerks(PERKS);
   return (
     <main className="page">
       <PerkList>
         <h1 className="promise">
-          <span><s className="was">${yearlyTotal(three)} a year.</s></span> <span>$0 with your CUNY ID.</span>
+          <span><s className="was">${yearlyTotal(top)} a year.</s></span> <span>$0 with your CUNY ID.</span>
         </h1>
-        <p className="lede">The normal price of {new Intl.ListFormat("en-US").format(three.map((p) => p.name))}.</p>
+        <p className="lede">The normal price of {new Intl.ListFormat("en-US").format(top.map((p) => p.name))}.</p>
       </PerkList>
       <InstallTip />
       <p className="muted mt-10 text-center text-sm">Every perk links to an official page. Latest check: {shortDate(lastChecked(PERKS))}.</p>

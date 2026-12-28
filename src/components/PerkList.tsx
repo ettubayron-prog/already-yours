@@ -4,7 +4,7 @@ import { track } from "@vercel/analytics";
 import { startTransition, useEffect, useRef, useState, type ReactNode } from "react";
 import { PERKS } from "@/data/perks";
 import { filterPerks, sortPerks } from "@/lib/filter";
-import { firstThree, NEEDS, topPicks, type NeedId } from "@/lib/needs";
+import { headlinePerks, NEEDS, topPicks, type NeedId } from "@/lib/needs";
 import { available, cleanQuery, yearlyTotal } from "@/lib/personal";
 import CollegePrompt from "./CollegePrompt";
 import GroupedPerks from "./GroupedPerks";
@@ -37,7 +37,7 @@ export default function PerkList({ children }: { children: ReactNode }) {
     const timer = setTimeout(() => track("search_no_results", { query }), 1000);
     return () => clearTimeout(timer);
   }, [query]);
-  const [first, ...others] = firstThree(PERKS);
+  const [first, ...others] = headlinePerks(PERKS);
 
   function jump(id: NeedId) {
     setText("");
@@ -134,7 +134,7 @@ export default function PerkList({ children }: { children: ReactNode }) {
         ) : (
           <>
             <section className="space-y-3">
-              <h2 className="section-title text-center">The rest of that ${yearlyTotal(firstThree(PERKS))}</h2>
+              <h2 className="section-title text-center">The rest of that ${yearlyTotal(headlinePerks(PERKS))}</h2>
               <ul className="tickets pair">
                 {others.map((p) => (
                   <PerkCard key={p.id} perk={p} />

@@ -27,8 +27,8 @@ export const byCategory = (perks: Perk[]) =>
 
 const PICKS = ["wsj-academic-pass", "nyt-digital-pass", "microsoft-365", "linkedin-learning", "911-museum-free-cuny"];
 export const topPicks = (perks: Perk[]): Perk[] => PICKS.flatMap((id) => perks.filter((p) => p.id === id));
-// The home page opens with the first three: each has a sourced yearly price, so the headline total is real.
-export const firstThree = (perks: Perk[]): Perk[] => topPicks(perks).slice(0, 3);
+// The home page opens with the first two: each has a sourced yearly price, so the headline total is real.
+export const headlinePerks = (perks: Perk[]): Perk[] => topPicks(perks).slice(0, 2);
 
 // Counseling, crisis and emergency money: claiming these gets no celebration.
 export const isSensitive = (p: Perk): boolean => p.category === "Health" || p.cost === "grant" || has(p, "emergency");
