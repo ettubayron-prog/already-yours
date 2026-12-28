@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { COLLEGES } from "../data/colleges";
 import { PERKS } from "../data/perks";
-import { filterPerks, isNew, lastChecked, shortDate, sortPerks } from "./filter";
+import { filterPerks, isNew, checkedSince, shortDate, sortPerks } from "./filter";
 import type { Perk } from "./types";
 
 const base = { howToClaim: ["x"], blurb: "x", cost: "free" as const, value: "Free", emoji: "x", sourceUrl: "https://example.com", lastVerified: "2026-12-18", addedOn: "2026-12-18" };
@@ -59,7 +59,7 @@ describe("BMCC selected (real data)", () => {
     expect(filterPerks(PERKS, q({ college: "lehman" })).map((p) => p.id)).toContain("cuny-campus-counseling"));
 });
 
-describe("sortPerks and lastChecked", () => {
+describe("sortPerks and checkedSince", () => {
   it("puts perks open to all CUNY students before college-specific ones", () => {
     const pantry: Perk = { ...ba, id: "pantry", name: "Pantry", category: "Other", anyCuny: true };
     expect(sortPerks([bm, ba, pantry, all]).map((p) => p.id)).toEqual(["adobe", "pantry", "gym", "metro"]);
@@ -75,8 +75,8 @@ describe("sortPerks and lastChecked", () => {
     expect(isNew(all, "2026-12-19")).toBe(false);
   });
   it("formats dates as Dec 19 without a timezone shift", () => expect(shortDate("2026-12-19")).toBe("Dec 19"));
-  it("returns the most recent verified date", () =>
-    expect(lastChecked([all, { ...bm, lastVerified: "2027-01-02" }])).toBe("2027-01-02"));
+  it("returns the oldest verified date", () =>
+    expect(checkedSince([{ ...all, lastVerified: "2027-01-02" }, bm])).toBe("2026-12-18"));
 });
 
 describe("keyword search (real data)", () => {
