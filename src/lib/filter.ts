@@ -1,7 +1,8 @@
 import { COLLEGES } from "../data/colleges";
+import { noAccents, SPANISH } from "./spanish";
 import { CATEGORIES, type Category, type CollegeId, type Perk } from "./types";
 
-// Spaces and hyphens don't count ("metro card" = "metrocard"), but a match can't start mid-word.
+// A match starts at the start of a word. Spaces and hyphens don't count ("metro card" = "metrocard").
 const split = (s: string) => s.toLowerCase().split(/[\s-]+/).filter(Boolean);
 const FILLER = new Set(["for", "at", "in", "the", "a", "and", "of", "to", "my", "i", "need", "near", "me"]);
 const queryWords = (text: string) => {
@@ -13,17 +14,23 @@ const queryWords = (text: string) => {
 const singular = (w: string) => (w.length > 3 ? w.replace(/ies$/, "y").replace(/(ch|sh|x|ss)es$/, "$1").replace(/([^s])s$/, "$1") : w);
 // Common names like "BC": whole words only, or they would match inside other words.
 const ALIASES = new Map<string, string>(COLLEGES.flatMap((c) => ("aliases" in c ? c.aliases.map((a) => [a.toLowerCase(), c.id] as const) : [])));
-const inTokens = (tokens: string[], w: string) => tokens.some((t, i) => t.includes(w) || tokens.slice(i).join("").startsWith(w));
+const inTokens = (tokens: string[], w: string) => tokens.some((_, i) => tokens.slice(i).join("").startsWith(w));
 
 function matchesText(p: Perk, words: string[]): boolean {
   const schools = p.colleges === "all" ? [] : COLLEGES.filter((c) => p.colleges.includes(c.id)).flatMap((c) => [c.name, c.short]);
-  const tokens = split([p.name, p.blurb, p.summary, p.category, p.keywords ?? "", ...schools, openToAllCuny(p) ? "cuny" : ""].join(" "));
+  const tokens = split([p.name, p.blurb, p.summary, p.category, p.keywords ?? "", ...schools, openToAllCuny(p) ? "cuny" : "", p.category === "Food" ? "eat" : ""].join(" "));
   const singulars = tokens.map(singular);
-  return words.every((w) => {
+  const has = (w: string) => {
+    const plain = noAccents(w);
+    const spanish = SPANISH.get(plain) ?? SPANISH.get(singular(plain));
+    if (spanish) return spanish(p);
     const alias = ALIASES.get(w);
     if (alias) return tokens.includes(w) || (p.colleges !== "all" && (p.colleges as string[]).includes(alias));
     return inTokens(tokens, w) || inTokens(singulars, singular(w));
-  });
+  };
+  // Every query word must match, alone or joined to its neighbours ("metro card" finds "metrocard").
+  const covers = (rest: string[]): boolean => !rest.length || rest.some((_, i) => has(rest.slice(0, i + 1).join("")) && covers(rest.slice(i + 1)));
+  return covers(words);
 }
 
 export function filterPerks(
