@@ -187,3 +187,18 @@ describe("v2 data", () => {
   it.each(["laguardia-clothing-boutique", "laguardia-basic-needs-grant", "guttman-hot-meals", "wsj-academic-pass",
     "bmcc-lunch-discounts", "hunter-laptop-loan", "csi-emergency-grant", "csi-health-center"])("lists %s", (id) => expect(get(id)).toBeDefined());
 });
+
+describe("word-start search (real data)", () => {
+  const find = (text: string) => filterPerks(sortPerks(PERKS), q({ text }));
+  const ids = (text: string) => find(text).map((p) => p.id);
+  it("finds the food perks for eat, food first", () => {
+    expect(find("eat")[0]?.category).toBe("Food");
+    expect(ids("eat")).toEqual(expect.arrayContaining(PERKS.filter((p) => p.category === "Food").map((p) => p.id)));
+    expect(ids("eat")).not.toContain("linkedin-learning");
+  });
+  it("does not match inside words", () => {
+    expect(ids("ice")).not.toContain("microsoft-365");
+    expect(ids("art")).not.toContain("github-student-developer-pack");
+  });
+  it("still joins neighbouring words", () => expect(ids("metro card")).toContain("fair-fares-half-price-transit"));
+});
