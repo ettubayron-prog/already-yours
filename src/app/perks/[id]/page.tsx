@@ -115,8 +115,8 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
         <GetIt id={perk.id} />
       </div>
       <p className="flex flex-wrap gap-2 empty:hidden">
-        <SuggestButton />
-        <SuggestButton label="Report a problem" />
+        <SuggestButton perk={perk.name} />
+        <SuggestButton label="Report a problem" perk={perk.name} />
       </p>
       <MoreLikeThis id={perk.id} />
     </main>

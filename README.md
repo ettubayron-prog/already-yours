@@ -103,7 +103,8 @@ Rules:
 
 Both are in `src/lib/config.ts`.
 
-- `SUGGEST_FORM_URL`: the Google Form. While it is empty, "Suggest a perk" and "Report a problem" are hidden.
+- `SUGGEST_FORM_URL`: the Google Form. While it is empty, "Suggest a perk" and "Report a problem" open an email to `CONTACT_EMAIL`.
+- `CONTACT_EMAIL`: a public address used only for this site. With no form and no email, both buttons are hidden.
 - `PORTFOLIO_URL`: the portfolio link in the footer. It must be a real `https://` URL, or `npm run validate` and `npm run build` fail on purpose.
 
 ## What `npm run validate` checks

@@ -1,8 +1,14 @@
-// TODO: paste the Google Form URL; the suggest and report links stay hidden while this is empty.
+// Suggest and report links use the form when it is set, else an email. Both empty: the links are hidden.
 export const SUGGEST_FORM_URL: string = "";
+export const CONTACT_EMAIL: string = "";
 export const SITE_URL = "https://alreadyyours.vercel.app";
 export const PORTFOLIO_URL = "https://bayroncruz.vercel.app";
 
 export const REPO_URL = "https://github.com/ettubayron-prog/cuny-perks";
 
 export const isRealUrl = (u: string): boolean => u.startsWith("https://");
+
+export const suggestHref = (form: string, email: string, subject: string): string => {
+  if (isRealUrl(form)) return form;
+  return email ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : "";
+};
