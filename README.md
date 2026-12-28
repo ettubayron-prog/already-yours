@@ -27,7 +27,7 @@ npm run check-links   # open every sourceUrl and report dead ones
 
 ## Weekly link check
 
-`.github/workflows/links.yml` runs every Monday. A 404, 410 or unknown domain opens (or updates) one issue called "Broken perk links". 403s and timeouts are listed as "check by hand", because some CUNY sites block bots.
+`.github/workflows/links.yml` runs every Monday. A 404, 410 or unknown domain opens (or updates) one issue called "Broken perk links". 403s and timeouts are listed as "check by hand", because some CUNY sites block bots. The same issue lists perks whose `lastVerified` is more than 35 days old.
 
 ## Add a perk
 
