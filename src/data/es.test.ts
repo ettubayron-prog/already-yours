@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { makeT } from "@/lib/i18n";
 import { searchPerks, withTranslation } from "@/lib/search";
-import { displayStrings } from "@/lib/strings";
+import { codeStrings, displayStrings } from "@/lib/strings";
 import { DEADLINES } from "./deadlines";
 import { ES } from "./es";
 import { PERKS } from "./perks";
@@ -32,6 +32,11 @@ const facts = (text: string) => ({
 });
 
 describe("Spanish", () => {
+  it("reads a whole sentence out of the code, commas and blanks included", () => {
+    expect(codeStrings('t("Checked on or after {date}, {year}.", { date, year })')).toEqual(["Checked on or after {date}, {year}."]);
+    expect(codeStrings('t(n === 1 ? ", {n} perk" : ", {n} perks", { n })')).toEqual([", {n} perk", ", {n} perks"]);
+  });
+
   it("has a version of every sentence the site shows", () => {
     expect(english.filter((s) => !ES[s])).toEqual([]);
   });
@@ -53,6 +58,21 @@ describe("Spanish", () => {
         `${found(es, MONTHS.map(([, m]) => words(m, "iu")))}|${found(es, DAYS.map(([, d]) => words(d, "u")))}`,
     );
     expect(wrong).toEqual([]);
+  });
+
+  // Catches a translation filed under the wrong sentence, which no number check can see.
+  it("keeps a short label short", () => {
+    expect(Object.entries(ES).filter(([en, es]) => es.length > en.length * 2 + 12)).toEqual([]);
+  });
+
+  it("names the same colleges and programs", () => {
+    const names = words("CUNY|BMCC|Baruch|Hunter|Queens College|Queensborough|Kingsborough|Brooklyn College|City College|City Tech|John Jay|LaGuardia|Lehman|Hostos|Guttman|Medgar Evers|IDNYC|SNAP|FAFSA|ASAP|OMNY|MetroCard|Career Launch|Spring Forward|Fair Fares|Reconnect");
+    const named = (text: string) => [...new Set(all(text, names))].join();
+    expect(Object.entries(ES).filter(([en, es]) => named(en) !== named(es))).toEqual([]);
+  });
+
+  it("never says something opened when it is only set to", () => {
+    for (const { label } of DEADLINES) if (label.includes("set to")) expect(ES[label]).toMatch(/prevista/);
   });
 
   it("has no em dashes", () => {

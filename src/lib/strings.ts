@@ -16,8 +16,8 @@ export function perkStrings(p: Perk): string[] {
 export function codeStrings(source: string): string[] {
   const calls = source.match(/\bt\((?:[^()"]|"(?:[^"\\]|\\.)*"|\([^()]*\))*/g) ?? [];
   return calls.flatMap((call) => {
-    // Only the text argument: variables after the comma are not sentences.
-    const first = call.slice(2).split(/,\s*\{/)[0];
+    // Only the text argument: stop at the ", {" of the variables, but not at one inside a sentence.
+    const first = call.slice(2).match(/^(?:"(?:[^"\\]|\\.)*"|,(?!\s*\{)|[^",])*/)![0];
     return [...first.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => JSON.parse(`"${m[1].replace(/\\'/g, "'")}"`) as string);
   });
 }
