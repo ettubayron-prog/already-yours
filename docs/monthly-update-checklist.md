@@ -1,5 +1,9 @@
 # Monthly update checklist
 
+## On the 1st of each month
+
+- [ ] Fill in last month's row in `docs/numbers.md`. The free plan only guarantees one month of data.
+
 ## Re-verify the perks
 
 - [ ] Open every `sourceUrl` in a real browser. Confirm the offer, eligibility, claim steps and colleges still match the entry.
@@ -28,7 +32,6 @@
 - [ ] Run `npm test`.
 - [ ] Run `npm run validate`.
 - [ ] Run `npm run spot-check:pick` and verify the sample in a browser.
-- [ ] Check Vercel Analytics for visitors and top pages.
 - [ ] Commit and push to `main`. Vercel deploys every push, so there is no separate deploy step.
 
 The list of unverified candidates (perks not added because no official page confirmed them) lives in a private file outside this repo. Ask the owner for it.

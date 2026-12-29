@@ -1,13 +1,7 @@
-"use client";
-
-import { track } from "@vercel/analytics";
-import { useEffect } from "react";
-
+// Plain <a>: a full load makes /go count as its own page view, which is how "Get mine" is measured.
 export default function GetIt({ id }: { id: string }) {
-  useEffect(() => track("perk_open", { perk: id }), [id]);
-  // Plain <a>: a full load makes /go count as its own page view.
   return (
-    <a href={`/go/${id}`} onClick={() => track("get_it_click", { perk: id })} className="btn">
+    <a href={`/go/${id}`} className="btn">
       Get mine
     </a>
   );

@@ -1,11 +1,10 @@
 "use client";
 
-import { track } from "@vercel/analytics";
-import { startTransition, useEffect, useRef, useState, type ReactNode } from "react";
+import { startTransition, useRef, useState, type ReactNode } from "react";
 import { PERKS } from "@/data/perks";
 import { filterPerks, sortPerks } from "@/lib/filter";
 import { headlinePerks, NEEDS, topPicks, type NeedId } from "@/lib/needs";
-import { available, cleanQuery, yearlyTotal } from "@/lib/personal";
+import { available, yearlyTotal } from "@/lib/personal";
 import CollegePrompt from "./CollegePrompt";
 import GroupedPerks from "./GroupedPerks";
 import PerkCard from "./PerkCard";
@@ -30,13 +29,6 @@ export default function PerkList({ children }: { children: ReactNode }) {
   const results = matches.filter((p) => !p.closed);
   const closed = matches.filter((p) => p.closed);
   const mine = available(PERKS, choice);
-  const query = matches.length === 0 ? cleanQuery(text) : "";
-  // Wait for typing to stop, so one search is one event.
-  useEffect(() => {
-    if (!query) return;
-    const timer = setTimeout(() => track("search_no_results", { query }), 1000);
-    return () => clearTimeout(timer);
-  }, [query]);
   const [first, ...others] = headlinePerks(PERKS);
 
   function jump(id: NeedId) {
