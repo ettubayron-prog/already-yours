@@ -2027,13 +2027,16 @@ export const PERKS: Perk[] = [
       "guttman"
     ],
     "cost": "free",
+    "closed": true,
+    "reopens": "2027-03-03",
     "value": "Free",
     "emoji": "🍱",
     "keywords": "meal, lunch, food, hungry",
     "blurb": "One hot lunch each week",
     "tag": "At Guttman",
     "eligibility": [
-      "Offered in the Fall 1 and Spring 1 terms"
+      "Offered only in the Fall 1 and Spring 1 terms",
+      "Spring 1 2027 classes begin March 3"
     ],
     "summary": "A prepared hot meal once a week in the Grizzly Pantry.",
     "howToClaim": [
