@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classify, overdue, reopening, report } from "./links";
+import { classify, ending, overdue, reopening, report } from "./links";
 
 describe("classify", () => {
   it("calls only 404, 410 and DNS failures broken", () => {
@@ -49,5 +49,27 @@ describe("reopening", () => {
     const r = report([], [], reopening(perks, "2027-01-04"));
     expect(r).toMatchObject({ broken: 0, reopening: 2 });
     expect(r.body).toContain("- in-7 (2027-01-11)\n- past (2026-12-01)");
+  });
+});
+
+describe("ending", () => {
+  const items = [
+    { id: "long-gone", last: "2026-11-01" },
+    { id: "offer", last: "2027-01-11" },
+    { id: "later", last: "2027-03-01" },
+  ];
+  const ids = (today: string) => ending(items, today).map((x) => x.id);
+  it("lists what ended or ends within 14 days", () => {
+    expect(ids("2026-12-27")).toEqual(["long-gone"]);
+    expect(ids("2026-12-28")).toEqual(["long-gone", "offer"]);
+  });
+  it("keeps listing it the day before, the day of and the day after", () => {
+    for (const day of ["2027-01-10", "2027-01-11", "2027-01-12"]) expect(ids(day)).toEqual(["long-gone", "offer"]);
+  });
+  it("says whether it already ended, even with no broken link", () => {
+    const r = report([], [], [], ending(items, "2027-01-11"), "2027-01-11");
+    expect(r).toMatchObject({ broken: 0, ending: 2 });
+    expect(r.body).toContain("## Expired or ending within 14 days");
+    expect(r.body).toContain("- long-gone (ended 2026-11-01)\n- offer (ends 2027-01-11)");
   });
 });

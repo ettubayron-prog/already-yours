@@ -1,16 +1,14 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { DEADLINES } from "@/data/deadlines";
 import { upcoming } from "@/lib/deadlines";
-import { shortDate } from "@/lib/filter";
-import { subscribe } from "@/lib/personal";
-import { nyDay } from "@/lib/winter";
-import { useCollege } from "./usePersonal";
+import { shortDate } from "@/lib/dates";
+import { useCollege, useToday } from "./usePersonal";
 
 // Empty in the static HTML, so "past" is judged on the visitor's day, not the build's.
 export default function Deadlines() {
-  const today = useSyncExternalStore(subscribe, () => nyDay(new Date()), () => "");
+  const today = useToday();
   const choice = useCollege();
   const [all, setAll] = useState(false);
   const next = today ? upcoming(DEADLINES, today, choice === "all" ? "" : choice) : [];

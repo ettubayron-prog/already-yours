@@ -13,6 +13,7 @@ Formerly called CUNY Perks. This site is not affiliated with CUNY and uses no CU
 ```bash
 npm install
 npm run dev     # http://localhost:3000
+npm run build && npm start   # the built site, as deployed
 npm test        # unit tests
 npm run check-links   # open every sourceUrl and report dead ones
 ```
@@ -25,9 +26,25 @@ npm run check-links   # open every sourceUrl and report dead ones
 - Motion is CSS plus React `ViewTransition`, under 300ms, and off with `prefers-reduced-motion`.
 - `node scripts/icons.mjs` redraws the app icons.
 
+## Dates
+
+Every date is read as a New York day. Nothing on the site needs a deploy when a date passes:
+
+- `expires`: the perk leaves every list the day after, and its page says it ended.
+- `freeUntil`: "Free if you apply by" disappears after that day.
+- Deadlines and "Remind me" buttons disappear after their day.
+- `reopens`: from that day a closed perk says "Set to open ... Check first." Only a person removes `closed`.
+- The winter notice names only closures still to come and ends after Jan 28.
+
+To see the site on another day, build with a fake clock:
+
+```bash
+FAKE_NOW=2027-02-02T12:00:00-05:00 NODE_OPTIONS="--require $PWD/scripts/fake-date.cjs" npm run build
+```
+
 ## Weekly link check
 
-`.github/workflows/links.yml` runs every Monday. A 404, 410 or unknown domain opens (or updates) one issue called "Broken perk links". 403s and timeouts are listed as "check by hand", because some CUNY sites block bots. The same issue lists perks whose `lastVerified` is more than 35 days old.
+`.github/workflows/links.yml` runs every Monday. A 404, 410 or unknown domain opens (or updates) one issue called "Broken perk links". 403s and timeouts are listed as "check by hand", because some CUNY sites block bots. The same issue lists perks whose `lastVerified` is more than 35 days old, closed perks within a week of `reopens`, and offers or deadlines that ended or end within 14 days.
 
 ## Add a perk
 
@@ -118,7 +135,9 @@ It runs before every build (`prebuild`) and exits with an error if any perk has:
 - an empty `eligibility` or `tag`
 - a `sourceUrl` that does not start with `https://`
 - a `lastVerified` that is not a valid `YYYY-MM-DD` date
-- an `expires` that is not a valid date, or is earlier than today (a perk that expires today still passes)
+- an `expires` that is not a valid date
+
+A date that has passed never fails the build. See "Dates" below.
 
 It also fails if `PORTFOLIO_URL` is not an `https://` URL.
 

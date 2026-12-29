@@ -3,6 +3,7 @@ import { ViewTransition } from "react";
 import type { Perk } from "@/lib/types";
 import ClaimedCheckbox from "./ClaimedCheckbox";
 import FreeUntil from "./FreeUntil";
+import { Opening } from "./Until";
 
 const COST: Record<Perk["cost"], string> = { free: "Free", paid: "Paid", grant: "Grant", discount: "Discount", unlisted: "" };
 
@@ -29,6 +30,7 @@ export default function PerkCard({ perk, hidden, morph }: { perk: Perk; hidden?:
           {showLabel && <span className="ticket-cost"> · {label}</span>}
         </span>
         {perk.tag && <span className="ticket-tag">{perk.tag}</span>}
+        {perk.closed && perk.reopens && <Opening date={perk.reopens} className="ticket-tag" />}
         {perk.freeUntil && <FreeUntil date={perk.freeUntil} className="ticket-tag" />}
       </Link>
       <div className="ticket-stub">

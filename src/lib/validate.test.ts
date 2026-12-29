@@ -19,7 +19,7 @@ const ok = (o: Partial<Perk> = {}): Perk => ({
   addedOn: "2026-12-01",
   ...o,
 });
-const v = (perks: Perk[], url = "https://example.com") => validatePerks(perks, url, TODAY);
+const v = (perks: Perk[], url = "https://example.com") => validatePerks(perks, url);
 const bad = (o: object) => ok(o as Partial<Perk>);
 
 describe("validatePerks", () => {
@@ -97,11 +97,8 @@ describe("validatePerks", () => {
     expect(v([ok({ expires: "soon" })]).length).toBe(1);
     expect(v([ok({ expires: "2026-13-01" })]).length).toBe(1);
   });
-  it("rejects expires before today", () => {
-    const e = v([ok({ expires: "2026-12-17" })]);
-    expect(e.length).toBe(1);
-    expect(e[0]).toContain("adobe-cc");
-  });
+  // An offer that ran out must never stop a deploy: the site hides it (dates.test.ts) and the weekly check lists it.
+  it("accepts an offer that already expired", () => expect(v([ok({ expires: "2026-12-17" })])).toEqual([]));
   it("accepts expires equal to today", () => expect(v([ok({ expires: TODAY })])).toEqual([]));
   it("rejects placeholder PORTFOLIO_URL", () => {
     const e = v([ok()], "PORTFOLIO_URL");

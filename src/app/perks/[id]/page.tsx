@@ -10,6 +10,7 @@ import MoreLikeThis from "@/components/MoreLikeThis";
 import NewBadge from "@/components/NewBadge";
 import ShareButton from "@/components/ShareButton";
 import SuggestButton from "@/components/SuggestButton";
+import Until, { Opening } from "@/components/Until";
 import WinterNotice from "@/components/WinterNotice";
 import { PERKS } from "@/data/perks";
 import { SITE_URL } from "@/lib/config";
@@ -71,22 +72,25 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       </ViewTransition>
       <div className="space-y-2">
         <p className="text-xl leading-snug">{perk.summary}</p>
-        {perk.freeUntil && <FreeUntil date={perk.freeUntil} className="flex font-bold" />}
+        {perk.freeUntil && <FreeUntil date={perk.freeUntil} className="flex font-bold" withAfter />}
+        {perk.expires && <Until date={perk.expires} after={<p className="font-bold">This ended on {shortDate(perk.expires)}. Check the official page.</p>} />}
         {perk.period === "month" && <p className="muted">That&apos;s ${yearlyTotal([perk])} a year you don&apos;t pay.</p>}
         {perk.closed && (
-          <p className="font-bold">{perk.reopens ? `Opens ${shortDate(perk.reopens)}. Check the official page before you go.` : "Not open right now."}</p>
+          <p className="font-bold">{perk.reopens ? <Opening date={perk.reopens} className="" onPage /> : "Not open right now."}</p>
         )}
         {perk.closed && perk.category === "Food" && (
           <div>
-            <p>Need food before then? These pantries take any CUNY student:</p>
+            <p>Need food right now? These pantries take any CUNY student:</p>
             <ul>
               {PERKS.filter((p) => p.pantry && p.anyCuny && !p.closed).map((p) => (
-                <li key={p.id}>
-                  <Link href={`/perks/${p.id}`} className="link">
-                    {p.name}
-                    {p.hours && `, ${p.hours}`}
-                  </Link>
-                </li>
+                <Until key={p.id} date={p.expires}>
+                  <li>
+                    <Link href={`/perks/${p.id}`} className="link">
+                      {p.name}
+                      {p.hours && `, ${p.hours}`}
+                    </Link>
+                  </li>
+                </Until>
               ))}
             </ul>
           </div>
@@ -128,27 +132,44 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
           ))}
         </ul>
         <p className="muted">
-          Checked {shortDate(perk.lastVerified)}.{perk.expires && <> Expires {shortDate(perk.expires)}.</>}
+          Checked {shortDate(perk.lastVerified)}.
+          {perk.expires && (
+            <Until date={perk.expires} after={<> Ended {shortDate(perk.expires)}.</>}>
+              {" "}
+              Expires {shortDate(perk.expires)}.
+            </Until>
+          )}
         </p>
       </section>
       <ShareButton text={shareText(perk)} url={`${SITE_URL}/perks/${perk.id}`} />
       {perk.remind && (
-        <div className="space-y-1">
-          <a href={`/remind/${perk.id}.ics`} download className="btn-line">
-            Remind me
-          </a>
-          <p className="muted">Adds a calendar note on {shortDate(perk.remind)}, {perk.remind.slice(0, 4)} to check if applications opened.</p>
-        </div>
+        <Until date={perk.remind}>
+          <div className="space-y-1">
+            <a href={`/remind/${perk.id}.ics`} download className="btn-line">
+              Remind me
+            </a>
+            <p className="muted">Adds a calendar note on {shortDate(perk.remind)}, {perk.remind.slice(0, 4)} to check if applications opened.</p>
+          </div>
+        </Until>
       )}
       {/* Sticks to the bottom of a phone screen while the page is read. */}
       <div className="get-bar">
-        {perk.closed ? (
-          <a href={perk.sourceUrl} className="btn-line">
-            See official page
-          </a>
-        ) : (
-          <GetIt id={perk.id} label={perk.pantry ? "Hours and official page" : undefined} />
-        )}
+        <Until
+          date={perk.expires}
+          after={
+            <a href={perk.sourceUrl} className="btn-line">
+              See official page
+            </a>
+          }
+        >
+          {perk.closed ? (
+            <a href={perk.sourceUrl} className="btn-line">
+              See official page
+            </a>
+          ) : (
+            <GetIt id={perk.id} label={perk.pantry ? "Hours and official page" : undefined} />
+          )}
+        </Until>
       </div>
       <p className="flex flex-wrap gap-2 empty:hidden">
         <SuggestButton perk={perk.name} />

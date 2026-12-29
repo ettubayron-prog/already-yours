@@ -1024,14 +1024,14 @@ export const PERKS: Perk[] = [
     "emoji": "🥫",
     "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Free groceries at Baruch",
-    "tag": "Reopens Jan 26",
+    "tag": "Any CUNY student",
     "eligibility": [
       "Currently enrolled CUNY students with valid CUNY ID",
       "While supplies last, per-student limits"
     ],
     "summary": "Free groceries for students from any CUNY college.",
     "howToClaim": [
-      "Closed for winter 2027 while it moves; reopens Tuesday, January 26",
+      "Closed for winter 2027 while it moves. Reopening is set for Tuesday, January 26",
       "New location and hours: @baruch_foodpantry on Instagram",
       "Then fill out the online appointment form and bring your CUNY ID"
     ],
@@ -1039,7 +1039,7 @@ export const PERKS: Perk[] = [
     "phone": "646-312-4570",
     "sourceUrl": "https://studentaffairs.baruch.cuny.edu/dean-of-students/bearcat-food-pantry/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28",
+    "lastVerified": "2026-12-29",
     "hours": "Appointment only; closed on college holidays and closures"
   },
   {
@@ -1467,7 +1467,7 @@ export const PERKS: Perk[] = [
     "closed": true,
     "reopens": "2027-01-11",
     "blurb": "$20/hour paid summer internship",
-    "tag": "Applications open Jan 11",
+    "tag": "Ages 18–24",
     "eligibility": [
       "Ages 18–24, enrolled undergraduate, 2.0+ GPA",
       "No prior paid internship in college",
@@ -1475,12 +1475,13 @@ export const PERKS: Perk[] = [
     ],
     "summary": "A paid summer internship at NYC nonprofits or government.",
     "howToClaim": [
+      "Fill out the interest form to get the application link by email",
       "Apply from January 11, 2027 for Summer 2027",
       "Questions: css.careerlaunch@qc.cuny.edu, 718-570-0566"
     ],
     "sourceUrl": "https://www.qc.cuny.edu/academics/ee/?p=17832",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28",
+    "lastVerified": "2026-12-29",
     "gets": [
       "$20 an hour before taxes",
       "19 hours a week for 8 weeks, early July to mid August, including one week of training"
@@ -2495,11 +2496,11 @@ export const PERKS: Perk[] = [
     "howToClaim": [
       "Meet the requirements on the Student Emergency Fund page",
       "Apply there, then meet with the Dean of Students office",
-      "Not reviewed in Winter 2027; reopens Jan 27, 2027"
+      "Requests are not reviewed in Winter 2027. Reopening is set for Jan 27, 2027"
     ],
     "sourceUrl": "https://studentaffairs.baruch.cuny.edu/dean-of-students/emergencyfunds/",
     "addedOn": "2026-12-28",
-    "lastVerified": "2026-12-28",
+    "lastVerified": "2026-12-29",
     "gets": [
       "Amount not published. Ask the office.",
       "Not covered: tuition or college debts"
@@ -3026,11 +3027,15 @@ export const PERKS: Perk[] = [
     "summary": "New York City's photo ID card.",
     "howToClaim": [
       "Check the documents IDNYC accepts",
+      "Book an appointment online or call 311; some centers take walk-ins",
       "Apply with proof of identity and NYC residency"
+    ],
+    "ends": [
+      "Replacing a lost or stolen card costs $10; ask for a hardship waiver if you cannot pay"
     ],
     "sourceUrl": "https://www.nyc.gov/site/idnyc/frequently-asked-questions/frequently-asked-questions.page",
     "addedOn": "2026-12-28",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-29"
   },
   {
     "id": "culture-pass",

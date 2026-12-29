@@ -1,9 +1,10 @@
 "use client";
 
 import { PERKS } from "@/data/perks";
+import { current } from "@/lib/dates";
 import { collegeLabel, parseClaimed, progress, savingsText, unlockedUsd, type Choice } from "@/lib/personal";
 import { useCountUp } from "./useCountUp";
-import { useClaimedRaw, useCollege } from "./usePersonal";
+import { useClaimedRaw, useCollege, useDay } from "./usePersonal";
 
 export default function Progress() {
   const college = useCollege();
@@ -13,8 +14,9 @@ export default function Progress() {
 }
 
 function Meter({ college, claimed }: { college: Choice; claimed: string[] }) {
-  const { done, total } = progress(PERKS, college, claimed);
-  const usd = unlockedUsd(PERKS, claimed);
+  const perks = current(PERKS, useDay());
+  const { done, total } = progress(perks, college, claimed);
+  const usd = unlockedUsd(perks, claimed);
   const count = useCountUp(done);
   const perYear = useCountUp(usd.perYear);
   const once = useCountUp(usd.once);

@@ -2,6 +2,7 @@
 
 import { startTransition, useRef, useState, type ReactNode } from "react";
 import { PERKS } from "@/data/perks";
+import { current } from "@/lib/dates";
 import { filterPerks, sortPerks } from "@/lib/filter";
 import { headlinePerks, NEEDS, topPicks, type NeedId } from "@/lib/needs";
 import { available, yearlyTotal } from "@/lib/personal";
@@ -12,7 +13,7 @@ import PerkCard from "./PerkCard";
 import Progress from "./Progress";
 import SuggestButton from "./SuggestButton";
 import WinterNotice from "./WinterNotice";
-import { useCollege } from "./usePersonal";
+import { useCollege, useDay } from "./usePersonal";
 
 const SORTED = sortPerks(PERKS);
 
@@ -26,13 +27,15 @@ export default function PerkList({ children }: { children: ReactNode }) {
   const choice = useCollege();
   const college = choice === "all" ? "" : choice;
   const filtering = !!(text.trim() || need);
+  const today = useDay();
+  const perks = current(SORTED, today);
   const wanted = NEEDS.find((n) => n.id === need);
-  const matches = filterPerks(SORTED, { text: text, category: "", college }).filter((p) => !wanted || wanted.match(p));
+  const matches = filterPerks(perks, { text: text, category: "", college }).filter((p) => !wanted || wanted.match(p));
   const results = matches.filter((p) => !p.closed);
   // Hungry comes before thrifty: free food ahead of discounts.
   if (need === "food") results.sort((a, b) => Number(a.cost !== "free") - Number(b.cost !== "free"));
   const closed = matches.filter((p) => p.closed);
-  const mine = available(PERKS, choice);
+  const mine = available(current(PERKS, today), choice);
   const [first, ...others] = headlinePerks(PERKS);
 
   function jump(id: NeedId) {
@@ -118,7 +121,7 @@ export default function PerkList({ children }: { children: ReactNode }) {
               <>
                 <p>{text.trim() ? `Nothing for '${text.trim()}' yet.` : "Nothing here yet."} Try one word, like food or laptop. Or start with these:</p>
                 <ul className="tickets">
-                  {topPicks(PERKS).map((p) => (
+                  {topPicks(perks).map((p) => (
                     <PerkCard key={p.id} perk={p} />
                   ))}
                 </ul>
@@ -151,7 +154,7 @@ export default function PerkList({ children }: { children: ReactNode }) {
         )}
         {closed.length > 0 && (
           <details>
-            <summary className="min-h-11 cursor-pointer content-center font-semibold">Coming back soon ({closed.length})</summary>
+            <summary className="min-h-11 cursor-pointer content-center font-semibold">Closed or reopening ({closed.length})</summary>
             <ul className="tickets">
               {closed.map((p) => (
                 <PerkCard key={p.id} perk={p} morph />

@@ -1,14 +1,16 @@
 "use client";
 
 import { PERKS } from "@/data/perks";
+import { current } from "@/lib/dates";
 import { moreLikeThis } from "@/lib/personal";
 import PerkCard from "./PerkCard";
-import { useCollege } from "./usePersonal";
+import { useCollege, useDay } from "./usePersonal";
 
 export default function MoreLikeThis({ id }: { id: string }) {
   const college = useCollege();
+  const today = useDay();
   const perk = PERKS.find((p) => p.id === id);
-  const more = perk ? moreLikeThis(PERKS, perk, college) : [];
+  const more = perk ? moreLikeThis(current(PERKS, today), perk, college) : [];
   if (!more.length) return null;
   return (
     <section className="space-y-2">
