@@ -52,3 +52,13 @@ One line per choice made without asking, newest section last.
 - The college name is sent as that marker when a student taps it. Nothing links it to a person. This replaces the old rule that the college never leaves the phone.
 - The query string is removed before sending, so search words never leave the phone.
 - The owner opts a device out with `?count=off`. No setting on the page for students.
+
+## Speed, sharing and offline (Phase 6)
+
+- Offline: pages come from the network when there is one and from the phone when there is not. No "install" or "update" prompt.
+- A perk that several colleges share is not named after one of them in the share message. A condition that matters to a friend is in parentheses.
+- Structured data is only the site name and breadcrumbs. A perk is not a product or an offer we sell, and organization markup could read as a link to CUNY.
+
+## Upkeep (Phase 7)
+
+- The monthly checklist is five steps, and the checking itself is one prompt to paste into Claude Code.
