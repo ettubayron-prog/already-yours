@@ -1741,13 +1741,17 @@ export const PERKS: Perk[] = [
     "ends": [
       "Lost device: you pay its original price",
       "Damage: you pay the repair cost",
-      "Unpaid costs put a hold on your account"
+      "Not returning it can mean paying for a replacement, losing the right to borrow and a hold on your account"
     ],
     "gets": [
-      "An iPad for as long as you are enrolled"
+      "An iPad to use while you are enrolled"
     ],
     "keep": [
-      "Report a lost or stolen device to IT right away"
+      "Return it at the end of each academic year, or right away if you withdraw",
+      "Report a lost or stolen device to the college right away"
+    ],
+    "moreSources": [
+      "https://www.citytech.cuny.edu/loaner/"
     ]
   },
   {
@@ -1985,10 +1989,14 @@ export const PERKS: Perk[] = [
     ],
     "ends": [
       "$15 per day late fee",
-      "You pay for loss or damage"
+      "You pay repair or replacement if it is lost, damaged or stolen",
+      "A lost item also costs you your technology borrowing privileges"
     ],
     "keep": [
-      "Return it within 7 days with the case and power supply"
+      "Return it within 7 days with the case and power supply (iPads also need the cover and cable), or it counts as late"
+    ],
+    "moreSources": [
+      "https://library.laguardia.edu/services/media/equipment-loan-guidelines/"
     ]
   },
   {
@@ -2302,8 +2310,8 @@ export const PERKS: Perk[] = [
     "ends": [
       "Late laptop: $40 per hour, plus $10 per 15 minutes",
       "Late iPad: $50 per day",
-      "Lost or damaged laptop: $1,000 to $2,000",
-      "Lost or damaged iPad: $500"
+      "Lost or damaged laptop: $1,000 (Dell, Lenovo, Chromebook) or $2,000 (MacBook)",
+      "Lost or damaged iPad: $500; iPad charger: $40"
     ],
     "gets": [
       "Short loans: laptops for 3 hours or all day, iPads for 3 days",

@@ -74,7 +74,7 @@ describe("final fixes", () => {
   it("states Hunter's real fines", () => {
     const { eligibility = [], ends = [] } = get("hunter-laptop-loan");
     const text = [...eligibility, ...ends].join(" ");
-    for (const part of ["$40 per hour", "$10 per 15 minutes", "$50 per day", "$1,000 to $2,000", "degree program"]) expect(text).toContain(part);
+    for (const part of ["$40 per hour", "$10 per 15 minutes", "$50 per day", "$1,000 (Dell, Lenovo, Chromebook) or $2,000 (MacBook)", "degree program"]) expect(text).toContain(part);
   });
   it("keeps opening hours out of the numbered steps", () => {
     for (const p of PERKS) for (const step of p.howToClaim) expect(step, p.id).not.toMatch(/\b(Mon|Tue|Wed|Thu|Fri)\b|Open daily|\d [ap]\.m\./);
