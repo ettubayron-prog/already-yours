@@ -6,6 +6,7 @@ import { current } from "@/lib/dates";
 import { filterPerks, sortPerks } from "@/lib/filter";
 import { headlinePerks, NEEDS, topPicks, type NeedId } from "@/lib/needs";
 import { available, yearlyTotal } from "@/lib/personal";
+import BoxHint from "./BoxHint";
 import CollegePrompt from "./CollegePrompt";
 import Deadlines from "./Deadlines";
 import GroupedPerks from "./GroupedPerks";
@@ -52,15 +53,19 @@ export default function PerkList({ children }: { children: ReactNode }) {
     <>
       <header className="hero">
         {children}
-        <ul className="hero-ticket">
-          <PerkCard perk={first} />
-        </ul>
+        {/* Above the ticket: someone who needs food today sees this before the newspapers. */}
         <div className="shortcuts">
           {URGENT.map((n) => (
             <button key={n.id} type="button" className="btn" onClick={() => jump(n.id)}>
               {n.label}
             </button>
           ))}
+        </div>
+        <div className="hero-ticket">
+          <ul>
+            <PerkCard perk={first} />
+          </ul>
+          <BoxHint />
         </div>
       </header>
 

@@ -14,3 +14,11 @@ One line per choice made without asking, newest section last.
 ## Press screenshots (Phase 1)
 
 - Moved from macOS to Linux: macOS runners queued 5 to 10 minutes and twice never started. The screenshots now use Inter instead of Apple's font.
+
+## First screen (Phase 2)
+
+- Food and Money help now sit above the newspaper ticket. The $672 headline and its one-line explanation are unchanged.
+- "Got it?" keeps its words. A line under the first ticket says "Already have it? Check the box." It is always there, so there is no pop-up, no tour and nothing to remember.
+- A ticket's checkbox is still named "Got it? <perk>", because a list of 95 boxes called "Got it?" would be useless with a screen reader. The category and the loose second copy of the name are gone.
+- The hero fills the screen only on phones. On wide screens that left a blank screen above Deadlines.
+- The transfer fee waiver ticket reads "$70 crossed out, No fee".

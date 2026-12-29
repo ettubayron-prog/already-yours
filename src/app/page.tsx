@@ -25,7 +25,7 @@ export default function Home() {
         <p className="lede">The normal price of {new Intl.ListFormat("en-US").format(top.map((p) => p.name))}.</p>
       </PerkList>
       <InstallTip />
-      <p className="muted mt-10 text-center text-sm">Every perk links to an official page. Every perk checked since {shortDate(checkedSince(PERKS))}.</p>
+      <p className="muted mt-10 text-center text-sm">Every perk links to an official page. Each one was last checked on or after {shortDate(checkedSince(PERKS))}, {checkedSince(PERKS).slice(0, 4)}.</p>
       <nav aria-labelledby="by-college" className="block text-center">
         <h2 id="by-college" className="section-title mb-4">Perks by college</h2>
         <ul className="column grid grid-cols-2 gap-x-4 sm:grid-cols-4">

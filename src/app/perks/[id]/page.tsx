@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
+import BoxHint from "@/components/BoxHint";
 import ClaimedCheckbox from "@/components/ClaimedCheckbox";
 import CollegeRules from "@/components/CollegeRules";
 import FreeUntil from "@/components/FreeUntil";
@@ -45,6 +46,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       <Link href="/" className="link">
         Back to all perks
       </Link>
+      <div>
       <ViewTransition name={`ticket-${perk.id}`}>
       <header className="ticket">
         <div className="ticket-body py-6">
@@ -57,12 +59,11 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
           <p className="ticket-value mt-2">
             {perk.price && (
               <>
-                <span className="sr-only">Normally </span>
-                <s className="was">{perk.price}</s>
-                <span className="sr-only">, now </span>{" "}
+                <s aria-hidden="true" className="was">{perk.price}</s>{" "}
               </>
             )}
             {perk.value}
+            {perk.price && <span className="sr-only">, normally {perk.price}</span>}
           </p>
         </div>
         <div className="ticket-stub">
@@ -70,6 +71,8 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
         </div>
       </header>
       </ViewTransition>
+      {!perk.closed && <BoxHint />}
+      </div>
       <div className="space-y-2">
         <p className="text-xl leading-snug">{perk.summary}</p>
         {perk.freeUntil && <FreeUntil date={perk.freeUntil} className="flex font-bold" withAfter />}

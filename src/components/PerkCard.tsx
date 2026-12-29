@@ -16,18 +16,17 @@ export default function PerkCard({ perk, hidden, morph }: { perk: Perk; hidden?:
   const ticket = (
     <li className="ticket" hidden={hidden}>
       <Link href={`/perks/${perk.id}`} className="ticket-body">
-        <span className="sr-only">{perk.category}: </span>
         <span className="ticket-name">{perk.name}</span>
         <span className="ticket-value">
+          {/* Read aloud as "Free, normally $39/mo": the price is said once. */}
           {perk.price && (
             <>
-              <span className="sr-only">Normally </span>
-              <s className="was">{perk.price}</s>
-              <span className="sr-only">, now </span>{" "}
+              <s aria-hidden="true" className="was">{perk.price}</s>{" "}
             </>
           )}
           {perk.value}
           {showLabel && <span className="ticket-cost"> · {label}</span>}
+          {perk.price && <span className="sr-only">, normally {perk.price}</span>}
         </span>
         {perk.tag && <span className="ticket-tag">{perk.tag}</span>}
         {perk.closed && perk.reopens && <Opening date={perk.reopens} className="ticket-tag" />}

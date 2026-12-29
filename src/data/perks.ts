@@ -2920,7 +2920,7 @@ export const PERKS: Perk[] = [
     "category": "Money & careers",
     "colleges": "all",
     "cost": "free",
-    "value": "$70 waived",
+    "value": "No fee",
     "emoji": "🔀",
     "keywords": "transfer, application, money",
     "tag": "Transfer with no gap",

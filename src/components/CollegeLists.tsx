@@ -4,6 +4,7 @@ import { COLLEGES, type CollegeId } from "@/data/colleges";
 import { PERKS } from "@/data/perks";
 import { collegeMeta, collegePerks } from "@/lib/college";
 import { current } from "@/lib/dates";
+import BoxHint from "./BoxHint";
 import GroupedPerks from "./GroupedPerks";
 import PerkCard from "./PerkCard";
 import { useDay } from "./usePersonal";
@@ -16,7 +17,10 @@ export default function CollegeLists({ id }: { id: CollegeId }) {
   const { own, cuny } = collegePerks(perks, id);
   return (
     <>
-      <h1 className="page-title">{h1}</h1>
+      <div>
+        <h1 className="page-title">{h1}</h1>
+        <BoxHint list />
+      </div>
       {own.length ? (
         <section className="space-y-2">
           <h2 className="section-title">
