@@ -67,6 +67,10 @@ describe("validatePerks", () => {
     expect(v([ok({ closed: true, reopens: "2027-02-30" })])).toHaveLength(1);
     expect(v([ok({ reopens: "2027-01-26" })])).toHaveLength(1);
   });
+  it("takes a phone only as 212-555-0100", () => {
+    expect(v([ok({ phone: "212-555-0100" })])).toEqual([]);
+    expect(v([ok({ phone: "(212) 555-0100" })])).toHaveLength(1);
+  });
   it("rejects empty summary or howToClaim", () => {
     expect(v([ok({ summary: " " })]).length).toBe(1);
     expect(v([ok({ howToClaim: [] })]).length).toBe(1);

@@ -42,6 +42,7 @@ export function validatePerks(
     if (p.valueUsd !== undefined ? !["year", "month", "once"].includes(p.period!) : p.period !== undefined) e('period must be "year", "month" or "once", and only set with valueUsd');
     if (!isDate(p.addedOn)) e(`addedOn "${p.addedOn}" is not a valid YYYY-MM-DD date`);
     if (p.remind !== undefined && !isDate(p.remind)) e(`remind "${p.remind}" is not a valid YYYY-MM-DD date`);
+    if (p.phone !== undefined && !/^\d{3}-\d{3}-\d{4}$/.test(p.phone)) e(`phone "${p.phone}" must look like 212-555-0100`);
     if (p.reopens !== undefined && !(p.closed && isDate(p.reopens))) e("reopens must be a YYYY-MM-DD date on a closed perk");
     if (!isDate(p.lastVerified)) e(`lastVerified "${p.lastVerified}" is not a valid YYYY-MM-DD date`);
     if (p.expires !== undefined) {

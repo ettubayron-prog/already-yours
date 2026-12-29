@@ -40,6 +40,9 @@ export type Perk = {
   expires?: string; // YYYY-MM-DD, only when the source states an end date
   summary: string; // one line
   hours?: string; // opening or pickup hours, shown apart from the steps
+  phone?: string; // "212-555-0100", only as printed for this service on an official page
+  pantry?: boolean; // food pantry: winter notice, and the button says where the hours are
+  winterNote?: string; // what the source says changes in winter session
   howToClaim: string[];
   sourceUrl: string; // https only
   addedOn: string; // YYYY-MM-DD, the day the perk entered this list

@@ -8,6 +8,7 @@ import MoreLikeThis from "@/components/MoreLikeThis";
 import NewBadge from "@/components/NewBadge";
 import ShareButton from "@/components/ShareButton";
 import SuggestButton from "@/components/SuggestButton";
+import WinterNotice from "@/components/WinterNotice";
 import { PERKS } from "@/data/perks";
 import { SITE_URL } from "@/lib/config";
 import { shortDate } from "@/lib/filter";
@@ -76,7 +77,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
           <div>
             <p>Need food before then? These pantries take any CUNY student:</p>
             <ul>
-              {PERKS.filter((p) => p.category === "Food" && p.anyCuny && !p.closed && p.id.endsWith("pantry")).map((p) => (
+              {PERKS.filter((p) => p.pantry && p.anyCuny && !p.closed).map((p) => (
                 <li key={p.id}>
                   <Link href={`/perks/${p.id}`} className="link">
                     {p.name}
@@ -88,6 +89,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
           </div>
         )}
       </div>
+      {perk.pantry && <WinterNotice extra={perk.winterNote} />}
       <section>
         <h2 className="group-title mb-2">Who can get it</h2>
         <ul className="list-disc space-y-1 pl-5">
@@ -107,6 +109,11 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
           <p className="mt-2">
             <b>Hours:</b> {keepRooms(perk.hours)}
           </p>
+        )}
+        {perk.phone && (
+          <a href={`tel:+1${perk.phone.replaceAll("-", "")}`} className="link">
+            Call {perk.phone}
+          </a>
         )}
       </section>
       <section>
@@ -134,7 +141,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
             See official page
           </a>
         ) : (
-          <GetIt id={perk.id} />
+          <GetIt id={perk.id} label={perk.pantry ? "Hours and official page" : undefined} />
         )}
       </div>
       <p className="flex flex-wrap gap-2 empty:hidden">

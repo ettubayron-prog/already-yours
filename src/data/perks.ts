@@ -1002,6 +1002,8 @@ export const PERKS: Perk[] = [
       "New location and hours: @baruch_foodpantry on Instagram",
       "Then fill out the online appointment form and bring your CUNY ID"
     ],
+    "pantry": true,
+    "phone": "646-312-4570",
     "sourceUrl": "https://studentaffairs.baruch.cuny.edu/dean-of-students/bearcat-food-pantry/",
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-28"
@@ -1030,6 +1032,7 @@ export const PERKS: Perk[] = [
       "Go to Hoffman Lounge, NAC building"
     ],
     "hours": "Mon–Fri 10–4",
+    "pantry": true,
     "sourceUrl": "https://www.ccny.cuny.edu/bennysfoodpantry",
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-28"
@@ -1060,6 +1063,9 @@ export const PERKS: Perk[] = [
       "Bring your CUNY ID"
     ],
     "hours": "Mon–Thu",
+    "pantry": true,
+    "phone": "718-260-5764",
+    "winterNote": "City Tech: winter session is walk-in, no appointment needed.",
     "sourceUrl": "https://www.citytech.cuny.edu/student-life/food-pantry.aspx",
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-28"
@@ -1089,6 +1095,8 @@ export const PERKS: Perk[] = [
       "After hours: email foodpantry@york.cuny.edu"
     ],
     "hours": "Mon–Fri 10–4",
+    "pantry": true,
+    "phone": "718-262-2008",
     "sourceUrl": "https://www.york.cuny.edu/food-pantry",
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-28"
@@ -1116,6 +1124,9 @@ export const PERKS: Perk[] = [
       "Fill out the intake form before or at your first visit",
       "Go to Student Center Room 312 or call 718-951-5059"
     ],
+    "hours": "Mon, Tue and Thu 11:30 a.m.–4 p.m. Wed 11:30 a.m.–6:30 p.m.",
+    "pantry": true,
+    "phone": "718-951-5059",
     "sourceUrl": "https://www.brooklyn.edu/dosa/student-support-services/food-pantry/",
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-28"
@@ -1141,7 +1152,9 @@ export const PERKS: Perk[] = [
       "Book a pickup with the online scheduler",
       "Old Gym Building B015A"
     ],
-    "hours": "Wed and Thu",
+    "hours": "Wed 10 a.m.–7:45 p.m. Thu 10 a.m.–4:45 p.m.",
+    "pantry": true,
+    "phone": "718-960-5639",
     "sourceUrl": "https://lcw.lehman.edu/student-affairs/basic-needs-center/food-bank/",
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-28"
@@ -1169,6 +1182,7 @@ export const PERKS: Perk[] = [
       "Go to A-119 with your own bag",
       "Closed? Get a bag at the library reference desk, or ask library Room 440"
     ],
+    "pantry": true,
     "sourceUrl": "https://www.qcc.cuny.edu/foodPantry/index.html",
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-28"
@@ -1690,7 +1704,9 @@ export const PERKS: Perk[] = [
       "Walk into the ARC, 199 Chambers St., Room S-230",
       "Meet with staff to be assessed"
     ],
-    "hours": "Mon–Fri 8 a.m.–6:30 p.m. Saturday hours vary, check first.",
+    "hours": "Mon–Fri 8 a.m.–6:30 p.m. Sat 10 a.m.–1 p.m., pre-packed bags only.",
+    "pantry": true,
+    "phone": "212-220-8195",
     "sourceUrl": "https://www.bmcc.cuny.edu/student-affairs/arc/panther-pantry/",
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-28"
@@ -1720,6 +1736,7 @@ export const PERKS: Perk[] = [
       "Do the short check-in interview"
     ],
     "hours": "Mon–Thu 10 a.m.–3 p.m.",
+    "pantry": true,
     "sourceUrl": "https://www.jjay.cuny.edu/student-life/wellness-center/food-pantry",
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-28"
@@ -1748,6 +1765,8 @@ export const PERKS: Perk[] = [
       "Pick up at C-235, or from evening lockers"
     ],
     "hours": "Mon–Fri 9–5 at C-235",
+    "pantry": true,
+    "phone": "718-482-5135",
     "sourceUrl": "https://www.laguardia.edu/cares/",
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-28"
@@ -1775,6 +1794,8 @@ export const PERKS: Perk[] = [
       "Check the Market schedule for the next date",
       "Pick up at Nichols Hall, Room 103"
     ],
+    "pantry": true,
+    "phone": "718-289-5179",
     "sourceUrl": "https://www.bcc.cuny.edu/campus-resources/bcc-hope/",
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-28"
@@ -1801,6 +1822,8 @@ export const PERKS: Perk[] = [
       "Go to room LL006A"
     ],
     "hours": "Mon–Fri 9 a.m.–5 p.m.",
+    "pantry": true,
+    "phone": "646-313-8857",
     "sourceUrl": "https://guttman.cuny.edu/students/connect-center/",
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-28"

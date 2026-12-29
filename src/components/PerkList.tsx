@@ -10,6 +10,7 @@ import GroupedPerks from "./GroupedPerks";
 import PerkCard from "./PerkCard";
 import Progress from "./Progress";
 import SuggestButton from "./SuggestButton";
+import WinterNotice from "./WinterNotice";
 import { useCollege } from "./usePersonal";
 
 const SORTED = sortPerks(PERKS);
@@ -109,6 +110,7 @@ export default function PerkList({ children }: { children: ReactNode }) {
             </h2>
             {/* Jumping to the results skips the question above, so it moves down here with them. */}
             <CollegePrompt />
+            {need === "food" && <WinterNotice />}
             {matches.length === 0 ? (
               <>
                 <p>{text.trim() ? `Nothing for '${text.trim()}' yet.` : "Nothing here yet."} Try one word, like food or laptop. Or start with these:</p>

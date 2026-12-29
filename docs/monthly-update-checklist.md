@@ -24,9 +24,7 @@
 
 ## Suggestions
 
-- [ ] While there is no form, read suggestions and reports sent to `CONTACT_EMAIL`.
-- [ ] Once `SUGGEST_FORM_URL` is set, read new suggestions from the Google Form. Verify each one on an official page before adding it.
-- [ ] Set `SUGGEST_FORM_URL` in `src/lib/config.ts` when the form exists.
+- [ ] Read new suggestions and problem reports in the Google Form (`SUGGEST_FORM_URL` in `src/lib/config.ts`). Verify each one on an official page before changing anything.
 
 ## Check and ship
 
