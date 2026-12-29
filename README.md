@@ -114,7 +114,7 @@ Rules:
 
 ## Press screenshots
 
-`.github/workflows/screenshots.yml` takes two screenshots of the live site once a day (or from the Actions tab) and commits them to `public/press/` when they change. Run `git pull` before you push. Pushing `main` deploys to Vercel, so they show a new version on the next run after that.
+`.github/workflows/screenshots.yml` takes two screenshots of the live site once a day (or from the Actions tab) and commits them to `public/press/` when they change. It runs on Linux with the Inter font (macOS runners were slow to start and sometimes never did) and gives up after 5 minutes. Run on another branch, it only attaches the pictures to the run. Run `git pull` before you push. Pushing `main` deploys to Vercel, so they show a new version on the next run after that.
 
 ## SUGGEST_FORM_URL and PORTFOLIO_URL
 
