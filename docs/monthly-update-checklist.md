@@ -1,36 +1,24 @@
 # Monthly update checklist
 
-## On the 1st of each month
+Do this on the 1st. Five steps.
 
-- [ ] Fill in last month's row in `docs/numbers.md`. The free plan only guarantees one month of data.
+1. **Write down last month's numbers** in [numbers.md](numbers.md). Vercel deletes them after a month.
+2. **Open the "Broken perk links" issue** on GitHub. It lists dead links, pages to check by hand, perks not checked in 35 days, programs about to reopen and offers ending soon.
+3. **Ask Claude Code to do the check.** Paste this:
 
-## Re-verify the perks
+   > Do the monthly check: open the official page of every perk in the "Broken perk links" issue and of the `npm run spot-check:pick` sample, plus every item under "This month" in docs/monthly-update-checklist.md. Fix what changed, set lastVerified only on pages you opened, update src/data/es.ts to match, run lint, typecheck, validate, test and build, and push a branch. Do not push to main.
 
-- [ ] Open every `sourceUrl` in a real browser. Confirm the offer, eligibility, claim steps and colleges still match the entry.
-- [ ] Update `lastVerified` only for perks you re-read.
-- [ ] Fix or remove perks whose page is gone, stale (for example a past semester in the text) or changed.
-- [ ] Re-check every `eligibility` note and `expires` date.
-- [ ] Open every `priceSource` and confirm `price`, `valueUsd` and `period`.
-- [ ] Move each past `remind` date forward, or remove it.
-- [ ] Remove perks that expired or expire this month. The site already hides them; the weekly issue lists them.
+4. **Read your suggestions** and problem reports (`SUGGEST_FORM_URL` in `src/lib/config.ts`, or the site's email). A report counts only if an official page confirms it.
+5. **Look at the change and merge it.** Merging into `main` publishes the site.
 
-## Seasonal items
+## This month
 
-- [ ] NYC Free Tax Prep and campus VITA sites open in January.
-- [ ] Career Launch and Spring Forward application windows.
-- [ ] Food pantry hours for the current term.
-- [ ] Closed perks with a `reopens` date: the weekly issue lists them a week before. Check the official page, then remove `closed` and `reopens` by hand.
-- [ ] Food pantry and counseling pages that name a semester.
+- January: NYC Free Tax Prep and campus VITA sites open. Winter pantry hours.
+- When a page names a new term: food pantry and counseling hours.
+- Any time: Career Launch and Spring Forward application windows. A closed perk stays closed until a person checks its page and removes `closed` and `reopens`.
+- Every `remind` date that passed: move it forward or remove it.
+- Every `price` and `valueUsd`: open its `priceSource`.
 
-## Suggestions
+Pages that refuse automated visits are listed in [needs-check.md](needs-check.md): open those in your own browser.
 
-- [ ] Read new suggestions and problem reports in the Google Form (`SUGGEST_FORM_URL` in `src/lib/config.ts`). Verify each one on an official page before changing anything.
-
-## Check and ship
-
-- [ ] Run `npm test`.
-- [ ] Run `npm run validate`.
-- [ ] Run `npm run spot-check:pick` and verify the sample in a browser.
-- [ ] Commit and push to `main`. Vercel deploys every push, so there is no separate deploy step.
-
-The list of unverified candidates (perks not added because no official page confirmed them) lives in a private file outside this repo. Ask the owner for it.
+The list of unverified candidates (perks not added because no official page confirmed them) lives in a private file outside this repo.

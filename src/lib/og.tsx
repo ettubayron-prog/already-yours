@@ -7,12 +7,12 @@ import { headlinePerks } from "./needs";
 import { available, yearlyTotal } from "./personal";
 import { serverT } from "./server-t";
 
-export const size = { width: 1200, height: 630 };
+const size = { width: 1200, height: 630 };
 
 const notch = { position: "absolute" as const, left: 858, width: 60, height: 60, borderRadius: 30, background: "#ffffff", display: "flex" };
 
 // Shared layout for the Open Graph and Twitter images: one big ticket on white.
-export const ogImage = (big: string, small: string) =>
+const ogImage = (big: string, small: string) =>
   new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#ffffff", padding: 60, color: "#1d1d1f" }}>
