@@ -92,6 +92,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
         )}
       </div>
       {perk.pantry && <WinterNotice extra={perk.winterNote} />}
+      {perk.gets && <Bullets title="What you get" items={perk.gets} />}
       <section>
         <h2 className="group-title mb-2">Who can get it</h2>
         <ul className="list-disc space-y-1 pl-5">
@@ -118,6 +119,15 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
           </a>
         )}
       </section>
+      {perk.keep && (
+        <Bullets title="To keep it" items={perk.keep}>
+          {perk.keepUrl && (
+            <a href={perk.keepUrl} className="link">
+              Requirements on {new URL(perk.keepUrl).hostname.replace(/^www\./, "")}
+            </a>
+          )}
+        </Bullets>
+      )}
       <section>
         <h2 className="group-title mb-2">Official source</h2>
         <a href={perk.sourceUrl} className="link wrap-anywhere">
@@ -152,5 +162,19 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       </p>
       <MoreLikeThis id={perk.id} />
     </main>
+  );
+}
+
+function Bullets({ title, items, children }: { title: string; items: string[]; children?: React.ReactNode }) {
+  return (
+    <section>
+      <h2 className="group-title mb-2">{title}</h2>
+      <ul className="list-disc space-y-1 pl-5">
+        {items.map((i) => (
+          <li key={i}>{i}</li>
+        ))}
+      </ul>
+      {children}
+    </section>
   );
 }

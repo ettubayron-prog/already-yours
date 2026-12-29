@@ -47,6 +47,9 @@ export type Perk = {
   phone?: string; // "212-555-0100", only as printed for this service on an official page
   pantry?: boolean; // food pantry: winter notice, and the button says where the hours are
   winterNote?: string; // what the source says changes in winter session
+  gets?: string[]; // exactly what the student receives
+  keep?: string[]; // what the source says you must do to keep it
+  keepUrl?: string; // https page that states keep, when it is not sourceUrl
   howToClaim: string[];
   sourceUrl: string; // https only
   addedOn: string; // YYYY-MM-DD, the day the perk entered this list

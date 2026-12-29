@@ -45,6 +45,8 @@ export function validatePerks(
     if (p.phone !== undefined && !/^\d{3}-\d{3}-\d{4}$/.test(p.phone)) e(`phone "${p.phone}" must look like 212-555-0100`);
     if (p.freeUntil !== undefined && !(p.cost === "unlisted" && isDate(p.freeUntil))) e("freeUntil must be a YYYY-MM-DD date on an unlisted perk");
     for (const c of p.also ?? []) if (c === p.category || !(CATEGORIES as readonly string[]).includes(c)) e(`bad extra category "${c}"`);
+    for (const list of [p.gets, p.keep]) if (list && (!list.length || list.some(blank))) e("gets and keep need text (omit them instead)");
+    if (p.keepUrl !== undefined && !(p.keep && p.keepUrl.startsWith("https://"))) e("keepUrl must be https and needs keep");
     if (p.reopens !== undefined && !(p.closed && isDate(p.reopens))) e("reopens must be a YYYY-MM-DD date on a closed perk");
     if (!isDate(p.lastVerified)) e(`lastVerified "${p.lastVerified}" is not a valid YYYY-MM-DD date`);
     if (p.expires !== undefined) {

@@ -2549,6 +2549,23 @@ export const PERKS: Perk[] = [
     ],
     "blurb": "Support to finish your degree",
     "summary": "OMNY cards, textbook help and advisors for associate students.",
+    "gets": [
+      "Unlimited-ride OMNY card",
+      "Money toward textbooks",
+      "Tuition and fee gap award (needs Pell or TAP aid)",
+      "Your own advisor, plus career support and tutoring",
+      "Priority class registration"
+    ],
+    "keep": [
+      "Enroll full time every semester and stay in good academic standing",
+      "Take any developmental courses right away, without stopping",
+      "Meet regularly with your advisor, career specialist and tutors",
+      "Attend the required enrichment activities",
+      "File FAFSA (the federal financial aid form) and TAP (state aid) every year",
+      "Finish your associate degree within six semesters of joining",
+      "At BMCC: 12+ credits, advisor twice a month, required workshops and tutoring, developmental courses in your first two semesters"
+    ],
+    "keepUrl": "https://www.bmcc.cuny.edu/academics/success-programs/asap/application-and-requirements/",
     "howToClaim": [
       "Choose your college on the ASAP page",
       "File the FAFSA (the federal financial aid form) and TAP (state aid) each year",
@@ -2591,6 +2608,22 @@ export const PERKS: Perk[] = [
     ],
     "blurb": "Support to finish your bachelor's",
     "summary": "OMNY cards, textbook help and advisors for bachelor's students.",
+    "gets": [
+      "Unlimited-ride OMNY card",
+      "Money toward textbooks",
+      "Tuition and fee gap award (needs Pell or TAP aid)",
+      "Your own advisor, plus career support and tutoring",
+      "Priority class registration"
+    ],
+    "keep": [
+      "Enroll full time every semester and stay in good academic standing",
+      "Take any developmental courses right away, without stopping",
+      "Meet regularly with your advisor, career specialist and tutors",
+      "Attend the required enrichment activities",
+      "File FAFSA (the federal financial aid form) and TAP (state aid) every year",
+      "Finish within 8 semesters, or 4 if you enter as a two-year transfer"
+    ],
+    "keepUrl": "https://www.cuny.edu/about/administration/offices/student-success-initiatives/asap/join/",
     "howToClaim": [
       "Choose your college on the ASAP page",
       "File the FAFSA (the federal financial aid form) and TAP (state aid) each year",
