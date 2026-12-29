@@ -25,6 +25,7 @@ export type Perk = {
   replaces?: string; // id of a general perk hidden when this college is selected
   cost: "free" | "discount" | "paid" | "grant";
   closed?: boolean; // closed or reopening later: listed under "Coming back soon"
+  reopens?: string; // YYYY-MM-DD the official page gives for a closed perk; a person reopens it
   value: string; // shown large on the card, taken from the verified description
   price?: string; // normal public price, shown struck through on perk pages
   priceSource?: string; // https page that states price or valueUsd

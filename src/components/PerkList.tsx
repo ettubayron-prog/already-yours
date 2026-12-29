@@ -27,6 +27,8 @@ export default function PerkList({ children }: { children: ReactNode }) {
   const wanted = NEEDS.find((n) => n.id === need);
   const matches = filterPerks(SORTED, { text: text, category: "", college }).filter((p) => !wanted || wanted.match(p));
   const results = matches.filter((p) => !p.closed);
+  // Hungry comes before thrifty: free food ahead of discounts.
+  if (need === "food") results.sort((a, b) => Number(a.cost !== "free") - Number(b.cost !== "free"));
   const closed = matches.filter((p) => p.closed);
   const mine = available(PERKS, choice);
   const [first, ...others] = headlinePerks(PERKS);
@@ -92,7 +94,7 @@ export default function PerkList({ children }: { children: ReactNode }) {
             </button>
           )}
         </div>
-        <CollegePrompt />
+        {!filtering && <CollegePrompt />}
       </div>
 
       <div id="results" className="mt-10 min-w-0 space-y-16">
@@ -105,6 +107,8 @@ export default function PerkList({ children }: { children: ReactNode }) {
                 , {results.length} {results.length === 1 ? "perk" : "perks"}
               </span>
             </h2>
+            {/* Jumping to the results skips the question above, so it moves down here with them. */}
+            <CollegePrompt />
             {matches.length === 0 ? (
               <>
                 <p>{text.trim() ? `Nothing for '${text.trim()}' yet.` : "Nothing here yet."} Try one word, like food or laptop. Or start with these:</p>

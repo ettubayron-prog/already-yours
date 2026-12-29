@@ -69,7 +69,24 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       <div className="space-y-2">
         <p className="text-xl leading-snug">{perk.summary}</p>
         {perk.period === "month" && <p className="muted">That&apos;s ${yearlyTotal([perk])} a year you don&apos;t pay.</p>}
-        {perk.closed && <p className="font-bold">Not open right now.</p>}
+        {perk.closed && (
+          <p className="font-bold">{perk.reopens ? `Opens ${shortDate(perk.reopens)}. Check the official page before you go.` : "Not open right now."}</p>
+        )}
+        {perk.closed && perk.category === "Food" && (
+          <div>
+            <p>Need food before then? These pantries take any CUNY student:</p>
+            <ul>
+              {PERKS.filter((p) => p.category === "Food" && p.anyCuny && !p.closed && p.id.endsWith("pantry")).map((p) => (
+                <li key={p.id}>
+                  <Link href={`/perks/${p.id}`} className="link">
+                    {p.name}
+                    {p.hours && `, ${p.hours}`}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
       <section>
         <h2 className="group-title mb-2">Who can get it</h2>
@@ -112,11 +129,17 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       )}
       {/* Sticks to the bottom of a phone screen while the page is read. */}
       <div className="get-bar">
-        <GetIt id={perk.id} />
+        {perk.closed ? (
+          <a href={perk.sourceUrl} className="btn-line">
+            See official page
+          </a>
+        ) : (
+          <GetIt id={perk.id} />
+        )}
       </div>
       <p className="flex flex-wrap gap-2 empty:hidden">
         <SuggestButton perk={perk.name} />
-        <SuggestButton label="Report a problem" perk={perk.name} />
+        <SuggestButton label="Report a problem" perk={perk.name} report />
       </p>
       <MoreLikeThis id={perk.id} />
     </main>

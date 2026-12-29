@@ -1,7 +1,7 @@
-// Checks every sourceUrl. Writes link-report.md and, in Actions, sets `broken` (dead links) and `overdue` (old checks).
+// Checks every sourceUrl. Writes link-report.md and, in Actions, sets `broken` (dead links) `overdue` (old checks) and `reopening`.
 import { appendFileSync, writeFileSync } from "node:fs";
 import { PERKS } from "../src/data/perks";
-import { overdue, report, type Result } from "../src/lib/links";
+import { overdue, reopening, report, type Result } from "../src/lib/links";
 
 async function check(url: string): Promise<Result> {
   try {
@@ -21,10 +21,11 @@ async function main() {
   for (let i = 0; i < urls.length; i += 5)
     results.push(...(await Promise.all(urls.slice(i, i + 5).map(async (url) => ({ url, ids: PERKS.filter((p) => p.sourceUrl === url).map((p) => p.id), ...(await check(url)) })))));
 
-  const { broken, overdue: late, body } = report(results, overdue(PERKS, new Date().toISOString().slice(0, 10)));
+  const today = new Date().toISOString().slice(0, 10);
+  const { broken, overdue: late, reopening: soon, body } = report(results, overdue(PERKS, today), reopening(PERKS, today));
   writeFileSync("link-report.md", body + "\n");
   console.log(body);
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `broken=${broken}\noverdue=${late}\n`);
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `broken=${broken}\noverdue=${late}\nreopening=${soon}\n`);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, body + "\n");
 }
 
