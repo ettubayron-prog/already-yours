@@ -1,7 +1,7 @@
 import type { Category, Perk } from "./types";
 
 const has = (p: Perk, word: string) => !!p.keywords?.includes(word);
-const MONEY = ["nyc-free-tax-prep", "cuny-snap-help", "cuny-resource-centers", "fair-fares-half-price-transit", "hostos-financial-empowerment-center"];
+const MONEY = ["nyc-free-tax-prep", "cuny-snap-help", "cuny-resource-centers", "fair-fares-half-price-transit", "hostos-financial-empowerment-center", "cuny-asap", "cuny-ace", "cuny-transfer-fee-waiver"];
 const JOBS = ["cuny-career-launch", "cuny-spring-forward", "york-handshake-career-platform", "hostos-suited-for-success", "lehman-career-closet", "github-student-developer-pack", "linkedin-learning"];
 
 export const NEEDS = [

@@ -2,4 +2,5 @@
 export const WINTER_NOTICE = "Winter break: hours may change. Colleges are closed Dec 31, Jan 1 and Jan 18. Call before you go.";
 
 // The New York day, so the notice lasts through Jan 28 there and then goes away without a deploy.
-export const showWinter = (now: Date): boolean => now.toLocaleDateString("en-CA", { timeZone: "America/New_York" }) <= "2027-01-28";
+export const nyDay = (now: Date): string => now.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+export const showWinter = (now: Date): boolean => nyDay(now) <= "2027-01-28";

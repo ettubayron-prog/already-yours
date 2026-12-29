@@ -6,6 +6,7 @@ import { filterPerks, sortPerks } from "@/lib/filter";
 import { headlinePerks, NEEDS, topPicks, type NeedId } from "@/lib/needs";
 import { available, yearlyTotal } from "@/lib/personal";
 import CollegePrompt from "./CollegePrompt";
+import Deadlines from "./Deadlines";
 import GroupedPerks from "./GroupedPerks";
 import PerkCard from "./PerkCard";
 import Progress from "./Progress";
@@ -59,6 +60,8 @@ export default function PerkList({ children }: { children: ReactNode }) {
           ))}
         </div>
       </header>
+
+      {!filtering && <Deadlines />}
 
       <div className="block column space-y-4">
         <section aria-labelledby="need-q" className="space-y-4">

@@ -2183,5 +2183,569 @@ export const PERKS: Perk[] = [
     "sourceUrl": "https://www.csi.cuny.edu/campus-life/student-services/health-and-wellness-services",
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "ccny-emergency-grant",
+    "name": "City College emergency grant",
+    "category": "Money & careers",
+    "colleges": [
+      "city"
+    ],
+    "cost": "grant",
+    "value": "Grant",
+    "emoji": "🧰",
+    "keywords": "money, emergency, rent",
+    "tag": "City College only",
+    "eligibility": [
+      "Matriculated (in a degree program), 2.0+ GPA (3.0 for graduate students)",
+      "You do not owe City College tuition",
+      "One grant during your time at City College",
+      "Not tuition, fees or old college debt"
+    ],
+    "blurb": "Help in a money emergency",
+    "summary": "One-time help with a sudden, short-term money crisis.",
+    "howToClaim": [
+      "Read the rules on the Emergency Grants page",
+      "Apply with documents; reviews are rolling until funds run out"
+    ],
+    "sourceUrl": "https://www.ccny.cuny.edu/health-wellness/emergency-grants-program",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "brooklyn-college-emergency-grant",
+    "name": "Brooklyn College emergency grant",
+    "category": "Money & careers",
+    "colleges": [
+      "brooklyn"
+    ],
+    "cost": "grant",
+    "value": "Up to $1,500",
+    "emoji": "🪂",
+    "keywords": "money, emergency, rent",
+    "tag": "Brooklyn College only",
+    "eligibility": [
+      "Enrolled, tuition paid, good conduct record",
+      "2.0+ GPA (3.0 for graduate students)",
+      "One grant during your time at the college",
+      "Not tuition, college debts or legal help"
+    ],
+    "blurb": "Help in a money emergency",
+    "summary": "One-time grant for an unexpected emergency.",
+    "howToClaim": [
+      "Open the Student Emergency Grant page",
+      "Apply and attach documents for your emergency"
+    ],
+    "sourceUrl": "https://www.brooklyn.edu/dosa/student-support-services/student-emergency-grant/",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "sps-emergency-grant",
+    "name": "SPS emergency grant",
+    "category": "Money & careers",
+    "colleges": [
+      "professional-studies"
+    ],
+    "cost": "grant",
+    "value": "Up to $3,000",
+    "emoji": "🧷",
+    "keywords": "money, emergency, rent",
+    "tag": "SPS only",
+    "eligibility": [
+      "Registered this semester in a bachelor's or master's program",
+      "Certificate and non-degree students cannot apply",
+      "Hardship within the past 3 months, living in the U.S.",
+      "One award every 12 months, while funds last"
+    ],
+    "blurb": "Help in a money emergency",
+    "summary": "Help with a sudden money emergency.",
+    "howToClaim": [
+      "Read the rules on the Student Emergency Grant page",
+      "Apply with documents that show the hardship"
+    ],
+    "sourceUrl": "https://sps.cuny.edu/financial-aid-and-tuition/short-term-assistance/student-emergency-grant",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "bmcc-emergency-grant",
+    "name": "BMCC emergency grant",
+    "category": "Money & careers",
+    "colleges": [
+      "bmcc"
+    ],
+    "cost": "grant",
+    "value": "Grant",
+    "emoji": "🫂",
+    "keywords": "money, emergency, rent",
+    "tag": "BMCC only",
+    "eligibility": [
+      "Currently enrolled, matriculated (in a degree program)",
+      "Not tuition",
+      "Fall 2026 requests closed Nov 6; the page gives no spring date yet"
+    ],
+    "blurb": "Help in a money emergency",
+    "summary": "Help with rent, utilities, textbooks and other emergencies.",
+    "howToClaim": [
+      "Email ARC@bmcc.cuny.edu with the subject: Requesting Emergency Grant Application",
+      "Include your name, CUNYfirst number and phone number"
+    ],
+    "sourceUrl": "https://www.bmcc.cuny.edu/student-affairs/arc/",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "baruch-emergency-fund",
+    "name": "Baruch emergency fund",
+    "category": "Money & careers",
+    "colleges": [
+      "baruch"
+    ],
+    "cost": "grant",
+    "value": "Grant",
+    "emoji": "🕰️",
+    "keywords": "money, emergency, rent",
+    "tag": "Baruch only",
+    "eligibility": [
+      "Enrolled this semester, good conduct record",
+      "2.0+ GPA (3.0 for graduate students)",
+      "Not tuition or college debts",
+      "Not reviewed in Winter 2027; reopens Jan 27, 2027"
+    ],
+    "blurb": "Help in a money emergency",
+    "summary": "One-time grant for a short-term emergency.",
+    "howToClaim": [
+      "Meet the requirements on the Student Emergency Fund page",
+      "Apply there, then meet with the Dean of Students office"
+    ],
+    "sourceUrl": "https://studentaffairs.baruch.cuny.edu/dean-of-students/emergencyfunds/",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "city-tech-emergency-grant",
+    "name": "City Tech emergency grant",
+    "category": "Money & careers",
+    "colleges": [
+      "city-tech"
+    ],
+    "cost": "grant",
+    "value": "Grant",
+    "emoji": "💵",
+    "keywords": "money, emergency, rent",
+    "tag": "City Tech only",
+    "eligibility": [
+      "Enrolled this semester, 2.0+ GPA, good conduct",
+      "Not tuition or college debts"
+    ],
+    "blurb": "Help in a money emergency",
+    "summary": "Petrie grant for an unexpected hardship.",
+    "howToClaim": [
+      "Open the Student Emergency Grant page",
+      "Fill out the CUNY Petrie application"
+    ],
+    "sourceUrl": "https://www.citytech.cuny.edu/relief/",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "hunter-emergency-funding",
+    "name": "Hunter emergency funding",
+    "category": "Money & careers",
+    "colleges": [
+      "hunter"
+    ],
+    "cost": "grant",
+    "value": "Grant",
+    "emoji": "🪜",
+    "keywords": "money, emergency, rent",
+    "tag": "Hunter only",
+    "eligibility": [
+      "Matriculated (in a degree program) and in classes that semester",
+      "Upload your Hunter ID and State ID"
+    ],
+    "blurb": "Help in a money emergency",
+    "summary": "Help to stay in school during a short-term money emergency.",
+    "howToClaim": [
+      "Open Emergency Support and Resources",
+      "Submit the Emergency Funding Application"
+    ],
+    "sourceUrl": "https://www.hunter.cuny.edu/students/health-wellness/emergency-support-resources/",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "hostos-emergency-grant",
+    "name": "Hostos emergency grant",
+    "category": "Money & careers",
+    "colleges": [
+      "hostos"
+    ],
+    "cost": "grant",
+    "value": "Grant",
+    "emoji": "🧭",
+    "keywords": "money, emergency, rent",
+    "tag": "Hostos only",
+    "eligibility": [
+      "Hostos students; ask Single Stop what applies to you"
+    ],
+    "blurb": "Help in a money emergency",
+    "summary": "Petrie and Gerstner emergency help through Single Stop.",
+    "howToClaim": [
+      "Contact Single Stop at Hostos",
+      "Ask about the Petrie Student Emergency Grant"
+    ],
+    "sourceUrl": "https://www.hostos.cuny.edu/Programs/Single-Stop-USA-Resource-Center/Hostos-Supplemental-Resources",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "kingsborough-emergency-fund",
+    "name": "Kingsborough emergency fund",
+    "category": "Money & careers",
+    "colleges": [
+      "kingsborough"
+    ],
+    "cost": "grant",
+    "value": "Grant",
+    "emoji": "🔑",
+    "keywords": "money, emergency, rent",
+    "tag": "Kingsborough only",
+    "eligibility": [
+      "Matriculated (in a degree program) and registered this semester",
+      "Not tuition, college debts or legal fees",
+      "Not if you already had a Petrie or KCC COVID-19 emergency grant",
+      "Thank-you letter due in 30 days, or you cannot register",
+      "$600 or more may be reported on a tax form"
+    ],
+    "blurb": "Help in a money emergency",
+    "summary": "One-time grant for a short-term money emergency.",
+    "howToClaim": [
+      "Complete the Scholarship Application",
+      "Upload proof, like bills or an employer letter"
+    ],
+    "sourceUrl": "https://www.kbcc.cuny.edu/financialaid/other-grants-scholarships.html",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "queensborough-emergency-grant",
+    "name": "Queensborough emergency grant",
+    "category": "Money & careers",
+    "colleges": [
+      "queensborough"
+    ],
+    "cost": "grant",
+    "value": "Grant",
+    "emoji": "🛡️",
+    "keywords": "money, emergency, rent",
+    "tag": "Queensborough only",
+    "eligibility": [
+      "Enrolled and in good academic standing",
+      "Not tuition, fees, old debt or legal help"
+    ],
+    "blurb": "Help in a money emergency",
+    "summary": "One-time Petrie grant for a short-term emergency.",
+    "howToClaim": [
+      "Apply online for the Petrie Emergency Grant",
+      "Questions: ARC@qcc.cuny.edu"
+    ],
+    "sourceUrl": "https://www.qcc.cuny.edu/scholarships/",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "slu-emergency-fund",
+    "name": "SLU emergency fund",
+    "category": "Money & careers",
+    "colleges": [
+      "labor-urban-studies"
+    ],
+    "cost": "grant",
+    "value": "Up to $1,500",
+    "emoji": "🧲",
+    "keywords": "money, emergency, rent",
+    "tag": "SLU only",
+    "eligibility": [
+      "Current SLU students",
+      "Up to $1,500 a semester, two awards a year at most",
+      "Not tuition or fees"
+    ],
+    "blurb": "Help in a money emergency",
+    "summary": "Help for a temporary money crisis.",
+    "howToClaim": [
+      "Read the Emergency Funding page",
+      "Follow its steps to apply for the YLB Fund"
+    ],
+    "sourceUrl": "https://slu.cuny.edu/tuition-and-financial-aid/education-financing/emergency-funding/",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "graduate-center-emergency-grants",
+    "name": "Grad Center emergency grants",
+    "category": "Money & careers",
+    "colleges": [
+      "graduate-center"
+    ],
+    "cost": "grant",
+    "value": "Up to $3,000",
+    "emoji": "🐝",
+    "keywords": "money, emergency, rent",
+    "tag": "Grad Center only",
+    "eligibility": [
+      "Graduate Center students",
+      "One application per emergency",
+      "Not tuition, books, card debt, or phone and internet bills"
+    ],
+    "blurb": "Help in a money emergency",
+    "summary": "Quick-response funds for unexpected emergencies.",
+    "howToClaim": [
+      "Press Apply Now on the Student Emergency Grants page",
+      "Apply before paying the bill: Helping Hands pays the vendor"
+    ],
+    "sourceUrl": "https://www.gc.cuny.edu/fellowships-and-financial-aid/student-emergency-grants",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "cuny-asap",
+    "name": "ASAP (associate)",
+    "category": "Money & careers",
+    "colleges": [
+      "bmcc",
+      "bronx",
+      "hostos",
+      "kingsborough",
+      "laguardia",
+      "queensborough",
+      "medgar-evers",
+      "city-tech",
+      "csi"
+    ],
+    "cost": "free",
+    "value": "Free OMNY",
+    "emoji": "🎒",
+    "limited": true,
+    "keywords": "money, metrocard, textbooks, tuition",
+    "tag": "Full-time, NY residents",
+    "eligibility": [
+      "Current or newly accepted student at a participating college",
+      "NYC or New York State resident",
+      "Enroll full-time in an approved major",
+      "Limits on credits already earned apply: check your college",
+      "Tuition gap award needs Pell or TAP; other benefits do not"
+    ],
+    "blurb": "Support to finish your degree",
+    "summary": "OMNY cards, textbook help and advisors for associate students.",
+    "howToClaim": [
+      "Choose your college on the ASAP page",
+      "File the FAFSA (the federal financial aid form) and TAP (state aid) each year",
+      "Attend an info session or contact your campus recruiter"
+    ],
+    "sourceUrl": "https://www.cuny.edu/about/administration/offices/student-success-initiatives/asap/join/",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "cuny-ace",
+    "name": "ASAP (bachelor's), was ACE",
+    "category": "Money & careers",
+    "colleges": [
+      "brooklyn",
+      "city",
+      "csi",
+      "hunter",
+      "john-jay",
+      "lehman",
+      "city-tech",
+      "queens",
+      "york"
+    ],
+    "cost": "free",
+    "value": "Free OMNY",
+    "emoji": "🏅",
+    "limited": true,
+    "keywords": "money, metrocard, textbooks, tuition, ace",
+    "tag": "Full-time, NY residents",
+    "eligibility": [
+      "Current or newly accepted student at a participating college",
+      "NYC or New York State resident",
+      "Enroll full-time, at least 12 credits",
+      "Tuition scholarship needs Pell or TAP; other benefits do not"
+    ],
+    "blurb": "Support to finish your bachelor's",
+    "summary": "OMNY cards, textbook help and advisors for bachelor's students.",
+    "howToClaim": [
+      "Choose your college on the ASAP page",
+      "File the FAFSA (the federal financial aid form) and TAP (state aid) each year",
+      "Contact your campus program"
+    ],
+    "sourceUrl": "https://www.cuny.edu/wp-content/uploads/sites/4/media-assets/Financial-Award-Program-Guide-2026-2027_Final.pdf",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "cuny-zero-textbook-cost",
+    "name": "Zero Textbook Cost classes",
+    "category": "Research & academic",
+    "colleges": "all",
+    "cost": "free",
+    "value": "$0 books",
+    "emoji": "📘",
+    "keywords": "textbooks, books, ztc, free",
+    "blurb": "Classes with no textbook to buy",
+    "summary": "Filter the class search to sections marked ZERO Textbook Cost.",
+    "howToClaim": [
+      "Open CUNY Global Search, tick your college, pick the term, press Next",
+      "Choose a Subject",
+      "In Course Attribute, choose ZERO Textbook Cost, then search",
+      "Register for the section in CUNYfirst"
+    ],
+    "sourceUrl": "https://globalsearch.cuny.edu/CFGlobalSearchTool/search.jsp",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "cuny-transfer-fee-waiver",
+    "name": "CUNY transfer fee waiver",
+    "category": "Money & careers",
+    "colleges": "all",
+    "cost": "free",
+    "value": "$70 waived",
+    "emoji": "🔀",
+    "keywords": "transfer, application, money",
+    "tag": "Transfer with no gap",
+    "eligibility": [
+      "Currently enrolled at a CUNY college",
+      "Transferring without a gap in enrollment"
+    ],
+    "price": "$70",
+    "priceSource": "https://www.cuny.edu/admissions/undergraduate/apply/",
+    "valueUsd": 70,
+    "period": "once",
+    "blurb": "Transfer inside CUNY, no fee",
+    "summary": "Current CUNY students can transfer to another CUNY without the fee.",
+    "howToClaim": [
+      "On the application, answer the CUNY Enrollment question",
+      "Add the courses you are taking now",
+      "Fall priority deadline: February 1"
+    ],
+    "sourceUrl": "https://www.cuny.edu/admissions/undergraduate/apply/",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "cuny-child-care",
+    "name": "Campus child care",
+    "category": "Other",
+    "colleges": [
+      "baruch",
+      "bmcc",
+      "bronx",
+      "brooklyn",
+      "csi",
+      "graduate-center",
+      "hostos",
+      "hunter",
+      "john-jay",
+      "kingsborough",
+      "laguardia",
+      "lehman",
+      "medgar-evers",
+      "city-tech",
+      "city",
+      "queens",
+      "york",
+      "law"
+    ],
+    "cost": "discount",
+    "value": "Child care",
+    "emoji": "🧸",
+    "limited": true,
+    "keywords": "childcare, daycare, kids, parents",
+    "tag": "Student parents",
+    "eligibility": [
+      "Baruch: 4 months to 5 years",
+      "BMCC: 3 months to 12 years",
+      "Bronx: 6 weeks to 12 years",
+      "Brooklyn College: 4 months to 5 years",
+      "City College: 2 to 5 years",
+      "City Tech: 2 to 12 years",
+      "CSI: 6 months to 9 years",
+      "Grad Center: 2 to 5 years",
+      "Hostos: 6 weeks to 5 years",
+      "Hunter: 2 to 12 years",
+      "John Jay: 6 months to 5 years",
+      "Kingsborough: 2 to 10 years",
+      "LaGuardia (also CUNY Law parents): 6 months to 12 years",
+      "Lehman: 2 to 12 years",
+      "Medgar Evers: 2 to 12 years",
+      "Queens College: 30 months to 10 years",
+      "York: 6 months to 10 years"
+    ],
+    "blurb": "Child care at your college",
+    "summary": "CUNY's 17 campus child care centers for student parents.",
+    "howToClaim": [
+      "Open Child Care at CUNY",
+      "Find your college's center and its hours",
+      "Fill out the form so the center contacts you"
+    ],
+    "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/office-of-early-childhood-initiatives/childhood/",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "idnyc",
+    "name": "IDNYC",
+    "category": "Other",
+    "colleges": "all",
+    "cost": "free",
+    "value": "City ID",
+    "emoji": "🪪",
+    "openToAll": true,
+    "keywords": "id, identification, memberships",
+    "tag": "Free by Dec 31, 2026",
+    "eligibility": [
+      "New York City residents, 10 and older",
+      "Any immigration status"
+    ],
+    "blurb": "Free NYC photo ID card",
+    "summary": "The city's ID card. Free if you apply by December 31, 2026.",
+    "howToClaim": [
+      "Check the documents IDNYC accepts",
+      "Apply with proof of identity and NYC residency"
+    ],
+    "sourceUrl": "https://www.nyc.gov/site/idnyc/frequently-asked-questions/frequently-asked-questions.page",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
+  },
+  {
+    "id": "culture-pass",
+    "name": "Culture Pass",
+    "category": "Museums & culture",
+    "colleges": "all",
+    "cost": "free",
+    "value": "Free passes",
+    "emoji": "🎫",
+    "openToAll": true,
+    "keywords": "museum, library, free",
+    "tag": "Library card, 13+",
+    "eligibility": [
+      "13 or older",
+      "Full library card; e-cards do not count",
+      "One pass per place per year, four active at a time",
+      "School in NYC counts for getting a card"
+    ],
+    "blurb": "Free passes with a library card",
+    "summary": "Reserve free admission to NYC cultural institutions with your library card.",
+    "howToClaim": [
+      "Get a full NYPL, Brooklyn or Queens library card",
+      "Reserve a pass on the Culture Pass site"
+    ],
+    "sourceUrl": "https://www.culturepass.nyc/faq",
+    "addedOn": "2026-12-28",
+    "lastVerified": "2026-12-28"
   }
 ];
