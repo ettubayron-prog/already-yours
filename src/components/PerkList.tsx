@@ -1,11 +1,12 @@
 "use client";
 
-import { startTransition, useRef, useState, type ReactNode } from "react";
+import { startTransition, useEffect, useRef, useState, type ReactNode } from "react";
 import { PERKS } from "@/data/perks";
 import { current } from "@/lib/dates";
 import { sortPerks } from "@/lib/filter";
 import { headlinePerks, NEEDS, type NeedId } from "@/lib/needs";
 import { available, yearlyTotal } from "@/lib/personal";
+import { countNoResults } from "@/lib/count";
 import { closestNeeds, searchPerks, withTranslation } from "@/lib/search";
 import BoxHint from "./BoxHint";
 import CollegePrompt from "./CollegePrompt";
@@ -23,6 +24,8 @@ const SORTED = sortPerks(PERKS);
 
 // The two things a hungry or broke student came for: on the first screen.
 const URGENT = NEEDS.filter((n) => n.id === "food" || n.id === "money");
+
+const counted = new Set<string>();
 
 export default function PerkList({ children }: { children: ReactNode }) {
   const [start] = useState(startingView);
@@ -46,6 +49,17 @@ export default function PerkList({ children }: { children: ReactNode }) {
   // Hungry comes before thrifty: free food ahead of discounts.
   if (need === "food") results.sort((a, b) => Number(a.cost !== "free") - Number(b.cost !== "free"));
   const closed = matches.filter((p) => p.closed);
+
+  // A search that found nothing is counted once it stops changing. The words are not sent.
+  const nothing = text.trim().length > 2 && results.length === 0 ? text.trim().toLowerCase() : "";
+  useEffect(() => {
+    if (!nothing || counted.has(nothing)) return;
+    const timer = setTimeout(() => {
+      counted.add(nothing);
+      countNoResults();
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [nothing]);
   const mine = available(current(PERKS, today), choice);
   const [first, ...others] = headlinePerks(PERKS);
 

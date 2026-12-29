@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/next";
+import Count from "@/components/Count";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { SITE_URL } from "@/lib/config";
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />
-        <Analytics />
+        <Count />
       </body>
     </html>
   );

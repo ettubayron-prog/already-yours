@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { COLLEGES, type CollegeId } from "@/data/colleges";
+import { countPick } from "@/lib/count";
 import { collegeLabel, write } from "@/lib/personal";
 import { useCollege } from "./usePersonal";
 import { useT } from "./Lang";
@@ -17,6 +18,7 @@ export default function CollegePrompt() {
   // The chooser disappears on choice, so keyboard focus moves to "Change".
   function choose(value: string) {
     write("college", value);
+    countPick(value);
     setEditing(false);
     setOther(false);
     requestAnimationFrame(() => document.getElementById("college-change")?.focus());

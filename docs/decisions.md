@@ -45,3 +45,10 @@ One line per choice made without asking, newest section last.
 - Nobody is sent to Spanish. After choosing it, `/` and `/app` open in Spanish on that device (`localStorage`, never sent).
 - One root layout, plus a 5-line build step (`scripts/lang.mjs`) that marks the Spanish pages `lang="es"`. Two root layouts would have renamed every share image and left the 404 page unstyled.
 - Official program names and the button names on official pages stay in English.
+
+## Analytics (Phase 5)
+
+- Stayed on the free plan. It has page views only, so "college picked", "no results" and official links tapped are sent as page views of addresses nobody visits (`/picked/...`, `/no-results`, `/out/...`).
+- The college name is sent as that marker when a student taps it. Nothing links it to a person. This replaces the old rule that the college never leaves the phone.
+- The query string is removed before sending, so search words never leave the phone.
+- The owner opts a device out with `?count=off`. No setting on the page for students.
