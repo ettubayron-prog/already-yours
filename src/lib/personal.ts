@@ -16,6 +16,12 @@ export function read(key: string): string {
   }
 }
 
+// For this visit only: a shared link shows its college without replacing the reader's saved one.
+export function preview(key: string, value: string): void {
+  memory.set(key, value);
+  listeners.forEach((f) => f());
+}
+
 export function write(key: string, value: string): void {
   memory.set(key, value);
   try {

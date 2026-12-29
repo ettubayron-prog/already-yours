@@ -28,3 +28,12 @@ One line per choice made without asking, newest section last.
 - Opening hours moved out of "Who can get it" into the hours line for El Museo, Intrepid and the Museum of the City of New York.
 - The LaGuardia basic needs grant mixed the rules of two funds. The amount and "not tuition" belong to the Petrie grant, so the page now lists both funds.
 - Where no official page says how to claim, the step stays "Check the website" and the entry is listed in `docs/needs-check.md`.
+
+## Search and links (Phase 3)
+
+- Results are ranked: a match in the name or keywords beats one in the summary, and your college's own perks come first.
+- A word that matches nothing is corrected to the closest word the list uses. If no open perk has every word, the ones with the most of them are shown.
+- `src/lib/search-queries.ts` holds what students type. The first list passed at 71% before this work. A second, unseen batch of 24 found only 11 on its first run, so those searches were added to the list.
+- Need, search and college are in the address. A shared link shows its college for that visit and does not replace the reader's saved one.
+- Back leaves a filtered view in one step: typing does not add a history entry per letter.
+- A search with no results offers three need buttons and "Suggest a perk", not newspaper tickets.

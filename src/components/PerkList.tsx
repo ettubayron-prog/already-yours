@@ -3,9 +3,10 @@
 import { startTransition, useRef, useState, type ReactNode } from "react";
 import { PERKS } from "@/data/perks";
 import { current } from "@/lib/dates";
-import { filterPerks, sortPerks } from "@/lib/filter";
-import { headlinePerks, NEEDS, topPicks, type NeedId } from "@/lib/needs";
+import { sortPerks } from "@/lib/filter";
+import { headlinePerks, NEEDS, type NeedId } from "@/lib/needs";
 import { available, yearlyTotal } from "@/lib/personal";
+import { closestNeeds, searchPerks } from "@/lib/search";
 import BoxHint from "./BoxHint";
 import CollegePrompt from "./CollegePrompt";
 import Deadlines from "./Deadlines";
@@ -15,6 +16,7 @@ import Progress from "./Progress";
 import SuggestButton from "./SuggestButton";
 import WinterNotice from "./WinterNotice";
 import { useCollege, useDay } from "./usePersonal";
+import useView, { startingView } from "./useView";
 
 const SORTED = sortPerks(PERKS);
 
@@ -22,16 +24,21 @@ const SORTED = sortPerks(PERKS);
 const URGENT = NEEDS.filter((n) => n.id === "food" || n.id === "money");
 
 export default function PerkList({ children }: { children: ReactNode }) {
-  const [text, setText] = useState("");
-  const [need, setNeed] = useState<NeedId | "">("");
+  const [start] = useState(startingView);
+  const [text, setText] = useState(start.q);
+  const [need, setNeed] = useState<NeedId | "">(start.need);
   const search = useRef<HTMLInputElement>(null);
   const choice = useCollege();
   const college = choice === "all" ? "" : choice;
+  useView({ q: text, need, college: choice }, (view) => {
+    setText(view.q);
+    setNeed(view.need);
+  });
   const filtering = !!(text.trim() || need);
   const today = useDay();
   const perks = current(SORTED, today);
   const wanted = NEEDS.find((n) => n.id === need);
-  const matches = filterPerks(perks, { text: text, category: "", college }).filter((p) => !wanted || wanted.match(p));
+  const matches = searchPerks(perks, text, college).filter((p) => !wanted || wanted.match(p));
   const results = matches.filter((p) => !p.closed);
   // Hungry comes before thrifty: free food ahead of discounts.
   if (need === "food") results.sort((a, b) => Number(a.cost !== "free") - Number(b.cost !== "free"));
@@ -71,7 +78,7 @@ export default function PerkList({ children }: { children: ReactNode }) {
 
       {!filtering && <Deadlines />}
 
-      <div className="block column space-y-4">
+      <div id="find" className="block column space-y-4">
         <section aria-labelledby="need-q" className="space-y-4">
           <h2 id="need-q" className="section-title text-center">What do you need?</h2>
           <div className="needs">
@@ -124,13 +131,15 @@ export default function PerkList({ children }: { children: ReactNode }) {
             {need === "food" && <WinterNotice />}
             {matches.length === 0 ? (
               <>
-                <p>{text.trim() ? `Nothing for '${text.trim()}' yet.` : "Nothing here yet."} Try one word, like food or laptop. Or start with these:</p>
-                <ul className="tickets">
-                  {topPicks(perks).map((p) => (
-                    <PerkCard key={p.id} perk={p} />
+                <p>{text.trim() ? `Nothing for '${text.trim()}' yet.` : "Nothing here yet."} These may help:</p>
+                <div className="needs">
+                  {closestNeeds(text).map((n) => (
+                    <button key={n.id} type="button" className="chip" onClick={() => jump(n.id)}>
+                      {n.label}
+                    </button>
                   ))}
-                </ul>
-                <SuggestButton label="Suggest it" />
+                </div>
+                <SuggestButton label="Suggest a perk" />
               </>
             ) : (
               <ul className="tickets">

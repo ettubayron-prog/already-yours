@@ -5,7 +5,7 @@ import { CATEGORIES, type Category, type CollegeId, type Perk } from "./types";
 // A match starts at the start of a word. Spaces and hyphens don't count ("metro card" = "metrocard").
 const split = (s: string) => s.toLowerCase().split(/[\s-]+/).filter(Boolean);
 const FILLER = new Set(["for", "at", "in", "the", "a", "and", "of", "to", "my", "i", "need", "near", "me"]);
-const queryWords = (text: string) => {
+export const queryWords = (text: string) => {
   const words = split(text);
   const rest = words.filter((w) => !FILLER.has(w));
   return rest.length ? rest : words;

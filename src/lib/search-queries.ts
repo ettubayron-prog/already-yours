@@ -164,4 +164,17 @@ export const QUERIES: Query[] = [
   ["culture pass", ["culture-pass"]],
   ["tutoring", ["bmcc-supplemental-instruction"], "bmcc"],
   ["tutoria", ["bmcc-supplemental-instruction"], "bmcc"],
+
+  // Found nothing or the wrong thing when first tried, after the list above was already passing.
+  ["starving", FOOD],
+  ["where can i eat", FOOD],
+  ["comida para hoy", FOOD],
+  ["cheap train tickets", [...FARES, "baruch-nj-transit-discount"]],
+  ["mta discount", FARES],
+  ["necesito una computadora", LAPTOPS],
+  ["talk to someone", THERAPY],
+  ["help with taxes", ["nyc-free-tax-prep"]],
+  ["pay my bills", [...GRANTS, "cuny-resource-centers"]],
+  ["kids care while i study", CARE],
+  ["paid internship", JOBS],
 ];

@@ -132,7 +132,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "📰",
-    "keywords": "news, newspaper",
+    "keywords": "news, newspaper, nyt",
     "blurb": "NYT subscription",
     "eligibility": [
       "Students, faculty and staff with a cuny.edu or cuny.tv email"
@@ -711,7 +711,7 @@ export const PERKS: Perk[] = [
     "cost": "discount",
     "value": "$20/year",
     "emoji": "🎭",
-    "keywords": "date, things to do, weekend",
+    "keywords": "date, things to do, weekend, broadway, theater, shows",
     "blurb": "Discounted theater tickets",
     "eligibility": [
       "The entire CUNY community"
