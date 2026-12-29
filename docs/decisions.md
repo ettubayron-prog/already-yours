@@ -22,3 +22,9 @@ One line per choice made without asking, newest section last.
 - A ticket's checkbox is still named "Got it? <perk>", because a list of 95 boxes called "Got it?" would be useless with a screen reader. The category and the loose second copy of the name are gone.
 - The hero fills the screen only on phones. On wide screens that left a blank screen above Deadlines.
 - The transfer fee waiver ticket reads "$70 crossed out, No fee".
+
+## Thin entries (Phase 2)
+
+- Opening hours moved out of "Who can get it" into the hours line for El Museo, Intrepid and the Museum of the City of New York.
+- The LaGuardia basic needs grant mixed the rules of two funds. The amount and "not tuition" belong to the Petrie grant, so the page now lists both funds.
+- Where no official page says how to claim, the step stays "Check the website" and the entry is listed in `docs/needs-check.md`.
