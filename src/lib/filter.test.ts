@@ -184,7 +184,7 @@ describe("v2 data", () => {
   });
   it("has the Market room and the grant limit", () => {
     expect(get("bcc-hope-market").howToClaim.join(" ")).toContain("Nichols Hall, Room 103");
-    expect(get("bcc-petrie-emergency-grant").eligibility!.join(" ")).toContain("only once");
+    expect(get("bcc-petrie-emergency-grant").gets!.join(" ")).toContain("only once");
   });
   it.each(["laguardia-clothing-boutique", "laguardia-basic-needs-grant", "guttman-hot-meals", "wsj-academic-pass",
     "bmcc-lunch-discounts", "hunter-laptop-loan", "csi-emergency-grant", "csi-health-center"])("lists %s", (id) => expect(get(id)).toBeDefined());

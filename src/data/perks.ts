@@ -149,7 +149,11 @@ export const PERKS: Perk[] = [
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-28",
     "gets": [
-      "Lasts 52 weeks, renewable"
+      "364 days of full New York Times access",
+      "Not included: print delivery, Premium Crosswords, the Games app; some 1923–1980 articles are limited"
+    ],
+    "keep": [
+      "Renew on the New York Times registration page when the pass ends"
     ]
   },
   {
@@ -274,7 +278,17 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.nyc.gov/site/fairfares/index.page",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "50% off subway and eligible bus fares, Staten Island Railway, Roosevelt Island Tram and Hudson Rail Link",
+      "50% off Access-A-Ride once the two accounts are linked"
+    ],
+    "keep": [
+      "The page states no renewal rule"
+    ],
+    "ends": [
+      "Lost or stolen card: report it in your ACCESS HRA account"
+    ]
   },
   {
     "id": "baruch-nj-transit-discount",
@@ -696,7 +710,7 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "discount",
-    "value": "Discount",
+    "value": "$20/year",
     "emoji": "🎭",
     "keywords": "date, things to do, weekend",
     "blurb": "Discounted theater tickets",
@@ -709,7 +723,14 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "TDF membership for $20 a year with code CUNYArts",
+      "Broadway and Off-Broadway tickets from $11 to $59"
+    ],
+    "ends": [
+      "The membership costs $20 a year"
+    ]
   },
   {
     "id": "kaufman-music-center-cuny-tickets",
@@ -717,7 +738,7 @@ export const PERKS: Perk[] = [
     "category": "Museums & culture",
     "colleges": "all",
     "cost": "discount",
-    "value": "Discount",
+    "value": "Free tickets",
     "emoji": "🎻",
     "keywords": "date, things to do, weekend",
     "blurb": "Free and discounted concerts",
@@ -732,7 +753,10 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "Free concert tickets, first come, first served, and discounted tickets"
+    ]
   },
   {
     "id": "new-42-free-tickets-cuny",
@@ -934,7 +958,14 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/about/administration/offices/student-affairs/programs-services/snap/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "Help applying for SNAP (food stamps)",
+      "If approved: money for food on an EBT card every month. The page does not state an amount"
+    ],
+    "keep": [
+      "Recertify (renew) through ACCESS HRA when asked. The page does not state how often"
+    ]
   },
   {
     "id": "cuny-resource-centers",
@@ -1252,8 +1283,13 @@ export const PERKS: Perk[] = [
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-28",
     "gets": [
-      "Petrie: up to $1,250 per semester plus OMNY card; Student Affairs: up to $950",
-      "Not tuition, fees, housing hall costs, mortgage, car loan, insurance or card bills"
+      "Petrie grant: up to $1,250 per semester plus an OMNY card",
+      "Student Affairs grant: up to $950 per semester",
+      "Not cash: the money does not come to you directly, and it cannot be more than your unmet financial need",
+      "Not covered: tuition, fees, residence hall costs, mortgage, car loan, insurance or credit card bills"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
     ]
   },
   {
@@ -1270,8 +1306,7 @@ export const PERKS: Perk[] = [
     "blurb": "Up to $1,500 cash grant",
     "tag": "York only",
     "eligibility": [
-      "Degree student, 2.0+ GPA, immediate financial hardship",
-      "One award ever"
+      "Degree student, 2.0+ GPA, immediate financial hardship"
     ],
     "summary": "One-time cash for emergencies like eviction or shut-off notices.",
     "howToClaim": [
@@ -1283,7 +1318,12 @@ export const PERKS: Perk[] = [
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-28",
     "gets": [
-      "Not for tuition, fees or student loans"
+      "Cash grant up to $1,500, once in your time at York",
+      "Covers utilities, housing, transit, childcare and lost income",
+      "Not covered: tuition, fees, car costs, credit card debt, elective medical care, legal fees or old loans"
+    ],
+    "keep": [
+      "Send a follow-up statement saying how the grant helped you stay in school"
     ]
   },
   {
@@ -1301,8 +1341,7 @@ export const PERKS: Perk[] = [
     "tag": "Queens College only",
     "eligibility": [
       "Matriculated (in a degree program), good academic standing",
-      "Pursue other financial aid first",
-      "$3,000 lifetime maximum"
+      "Pursue other financial aid first"
     ],
     "summary": "Pays overdue rent, utilities, medical, transport or childcare directly.",
     "howToClaim": [
@@ -1314,10 +1353,15 @@ export const PERKS: Perk[] = [
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-28",
     "gets": [
-      "Not tuition, fees, personal debt or legal fees"
+      "Up to $3,000 over your whole time at Queens College",
+      "You do not repay it",
+      "Not covered: tuition, fees, personal debt, advance or monthly payments, or legal fees for criminal or CUNY disciplinary cases"
     ],
     "ends": [
       "May be taxable"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
     ]
   },
   {
@@ -1337,8 +1381,7 @@ export const PERKS: Perk[] = [
       "Matriculated (in a degree program), 2.0+ GPA, good conduct standing",
       "No e-Permit or visiting students",
       "Used other resources first; no refund this semester",
-      "No prior Petrie or Helping Hands grant",
-      "Not tuition, vehicle, card debt or textbooks"
+      "No prior Petrie or Helping Hands grant"
     ],
     "summary": "One-time grant paid straight to who you owe.",
     "howToClaim": [
@@ -1348,7 +1391,15 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.mec.cuny.edu/student-success/carroll-and-milton-petrie-emergency-fund/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "One-time help up to $3,000",
+      "Not covered: tuition",
+      "Also not covered: vehicle costs, card debt or textbooks"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ]
   },
   {
     "id": "cuny-law-emergency-grants",
@@ -1365,7 +1416,6 @@ export const PERKS: Perk[] = [
     "tag": "CUNY Law only",
     "eligibility": [
       "Currently enrolled CUNY Law students",
-      "Up to $3,000 a year, one award per emergency",
       "Limited funds, rolling review"
     ],
     "summary": "Short-term grants for unexpected expenses.",
@@ -1377,7 +1427,12 @@ export const PERKS: Perk[] = [
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-28",
     "gets": [
-      "Not tuition, fees, old college debt or long-term needs"
+      "Up to $3,000 per calendar year, one award per emergency",
+      "You do not repay it",
+      "Not covered: old college debt, tuition or fees, legal representation in criminal or disciplinary cases, or long-term needs"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
     ]
   },
   {
@@ -1409,7 +1464,14 @@ export const PERKS: Perk[] = [
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-28",
     "keep": [
-      "NYS: 6+ credits a semester, 12+ a year, Satisfactory Academic Progress, finish in 10 semesters"
+      "NYS: 6+ credits a semester, 12+ a year, Satisfactory Academic Progress, finish in 10 semesters",
+      "NYS: file FAFSA (the federal financial aid form) and apply for TAP (state aid) if eligible",
+      "NYC Reconnect: the page states no rule to keep it once you get it"
+    ],
+    "gets": [
+      "NYS Reconnect: covers tuition, fees and books at CUNY community and comprehensive colleges",
+      "NYC Reconnect (senior colleges): completion, debt forgiveness or retention grants. The page does not state an amount; grants are limited",
+      "A Navigator, an advisor who helps you re-enroll"
     ]
   },
   {
@@ -1439,7 +1501,14 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.qc.cuny.edu/academics/ee/?p=17832",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "$20 an hour before taxes",
+      "19 hours a week for 8 weeks, early July to mid August, including one week of training"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ]
   },
   {
     "id": "cuny-spring-forward",
@@ -1464,7 +1533,14 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.qc.cuny.edu/academics/ee/cuny-spring-forward",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "$20 an hour",
+      "15 hours a week for 9 weeks in the spring"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ]
   },
   {
     "id": "york-handshake-career-platform",
@@ -1624,7 +1700,15 @@ export const PERKS: Perk[] = [
     "addedOn": "2026-12-18",
     "lastVerified": "2026-12-28",
     "keep": [
-      "Return at semester end or if you leave BMCC"
+      "Return at semester end or if you leave BMCC",
+      "Renew in person with proof of registration"
+    ],
+    "gets": [
+      "A laptop for the semester, one per student, while supplies last",
+      "The page states no fee"
+    ],
+    "ends": [
+      "A reservation not picked up in 5 business days is cancelled"
     ]
   },
   {
@@ -1643,7 +1727,6 @@ export const PERKS: Perk[] = [
     "eligibility": [
       "Enrolled City Tech students without a computer or internet",
       "City Tech ID for pickup",
-      "Unpaid costs put a hold on your account",
       "Laptops and MacBooks: only for students in specialized technology courses"
     ],
     "summary": "Keep it while enrolled; Chromebook and hotspot guides too.",
@@ -1657,7 +1740,14 @@ export const PERKS: Perk[] = [
     "lastVerified": "2026-12-28",
     "ends": [
       "Lost device: you pay its original price",
-      "Damage: you pay the repair cost"
+      "Damage: you pay the repair cost",
+      "Unpaid costs put a hold on your account"
+    ],
+    "gets": [
+      "An iPad for as long as you are enrolled"
+    ],
+    "keep": [
+      "Report a lost or stolen device to IT right away"
     ]
   },
   {
@@ -1687,6 +1777,12 @@ export const PERKS: Perk[] = [
     "lastVerified": "2026-12-28",
     "ends": [
       "Late fees per day: $15 laptops and cameras, $5 graphing calculators and headphones, $1 other"
+    ],
+    "gets": [
+      "Laptops, chargers and calculators, from same-day to semester loans"
+    ],
+    "keep": [
+      "Return each item by its due date"
     ]
   },
   {
@@ -1885,11 +1981,14 @@ export const PERKS: Perk[] = [
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-28",
     "gets": [
-      "7 days maximum, no renewals"
+      "A laptop or iPad for 7 days maximum, no renewals"
     ],
     "ends": [
       "$15 per day late fee",
       "You pay for loss or damage"
+    ],
+    "keep": [
+      "Return it within 7 days with the case and power supply"
     ]
   },
   {
@@ -1916,7 +2015,10 @@ export const PERKS: Perk[] = [
     "addedOn": "2026-12-23",
     "lastVerified": "2026-12-28",
     "gets": [
-      "Loaned per semester, as available"
+      "A Chromebook, iPad or laptop for the semester, as available"
+    ],
+    "keep": [
+      "The page does not state return rules: ask the Technology Service Center"
     ]
   },
   {
@@ -1935,9 +2037,7 @@ export const PERKS: Perk[] = [
     "eligibility": [
       "Currently enrolled this semester",
       "Tried financial aid and other options first",
-      "Unexpected, urgent expense",
-      "Not tuition, regular rent or laptops",
-      "Finish a budgeting session before payment"
+      "Unexpected, urgent expense"
     ],
     "summary": "One-time help with an unexpected emergency that could keep you from staying in school.",
     "howToClaim": [
@@ -1947,7 +2047,19 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.jjay.cuny.edu/student-life/wellness-center/emergency-funding",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "One-time grant. The page does not state an amount",
+      "You do not repay it. Money for most expenses is paid straight to the company you owe",
+      "Not covered: planned moves, regular rent, routine bills, credit card debt, legal fees or laptops",
+      "Also not covered: tuition"
+    ],
+    "keep": [
+      "Finish a Financial Wellness and Budgeting session, or the money is not released"
+    ],
+    "ends": [
+      "May be taxable income"
+    ]
   },
   {
     "id": "bcc-petrie-emergency-grant",
@@ -1965,8 +2077,7 @@ export const PERKS: Perk[] = [
     "eligibility": [
       "Enrolled in courses for a degree program (matriculated)",
       "Registered with BCC HOPE",
-      "Typed statement and documents",
-      "Students may receive it only once, depending on the emergency and need"
+      "Typed statement and documents"
     ],
     "summary": "Carroll & Milton Petrie grant for rent, medical, childcare and other emergencies.",
     "howToClaim": [
@@ -1975,7 +2086,15 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.bcc.cuny.edu/campus-resources/bcc-hope/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "Emergency grant. The page does not state an amount",
+      "Can help with rent, utilities, childcare, medical costs, lost income, food, transportation and more",
+      "You may receive it only once, depending on the emergency"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ]
   },
   {
     "id": "guttman-emergency-grant",
@@ -2000,7 +2119,14 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://guttman.cuny.edu/students/connect-center/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "Emergency grant. The page does not state an amount",
+      "You do not repay it. Most of the time it is paid straight to the company you owe"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ]
   },
   {
     "id": "laguardia-clothing-boutique",
@@ -2035,7 +2161,7 @@ export const PERKS: Perk[] = [
       "laguardia"
     ],
     "cost": "grant",
-    "value": "Grant",
+    "value": "Up to $3,000",
     "emoji": "🤲",
     "keywords": "rent, money, emergency",
     "blurb": "Help with rent and bills",
@@ -2043,8 +2169,7 @@ export const PERKS: Perk[] = [
     "eligibility": [
       "LaGuardia degree or continuing education students, full or part time",
       "Any citizenship status",
-      "Apply for Fall or Spring",
-      "Not after two academic years in a row of awards"
+      "Apply for Fall or Spring"
     ],
     "summary": "Money for rent, transit, childcare, books, bills or medical costs.",
     "howToClaim": [
@@ -2053,7 +2178,17 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.laguardia.edu/cares/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "Petrie emergency help from $100 to $3,000",
+      "Not covered: tuition"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ],
+    "ends": [
+      "No award after two academic years in a row of awards"
+    ]
   },
   {
     "id": "guttman-hot-meals",
@@ -2169,6 +2304,14 @@ export const PERKS: Perk[] = [
       "Late iPad: $50 per day",
       "Lost or damaged laptop: $1,000 to $2,000",
       "Lost or damaged iPad: $500"
+    ],
+    "gets": [
+      "Short loans: laptops for 3 hours or all day, iPads for 3 days",
+      "Some laptops and iPads for the whole semester, while they last"
+    ],
+    "keep": [
+      "Return short loans 1 hour before the library closes",
+      "Semester loans are due the last day of the semester (Fall 2026: Dec 21 by noon)"
     ]
   },
   {
@@ -2179,7 +2322,7 @@ export const PERKS: Perk[] = [
       "csi"
     ],
     "cost": "grant",
-    "value": "Grant",
+    "value": "$500–$2,000 avg",
     "emoji": "🐬",
     "keywords": "rent, money, emergency",
     "blurb": "Help with a sudden crisis",
@@ -2187,8 +2330,7 @@ export const PERKS: Perk[] = [
     "eligibility": [
       "Matriculated CSI student (in a degree program)",
       "Good academic and financial standing",
-      "Sudden, documented emergency",
-      "One application per academic year"
+      "Sudden, documented emergency"
     ],
     "summary": "Carroll and Milton Petrie grant. The page says the average award is $500–$2,000.",
     "howToClaim": [
@@ -2197,7 +2339,15 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.csi.cuny.edu/campus-life/student-services/emergency-funding",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "Average award $500 to $2,000, based on need and funds",
+      "One application per academic year",
+      "Not covered: tuition, fees, campus housing, debts to CSI, credit cards, legal costs, child support or problems from before the emergency"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ]
   },
   {
     "id": "csi-health-center",
@@ -2239,8 +2389,7 @@ export const PERKS: Perk[] = [
     "tag": "City College only",
     "eligibility": [
       "Matriculated (in a degree program), 2.0+ GPA (3.0 for graduate students)",
-      "You do not owe City College tuition",
-      "One grant during your time at City College"
+      "You do not owe City College tuition"
     ],
     "blurb": "Help in a money emergency",
     "summary": "One-time help with a sudden, short-term money crisis.",
@@ -2252,7 +2401,12 @@ export const PERKS: Perk[] = [
     "addedOn": "2026-12-28",
     "lastVerified": "2026-12-28",
     "gets": [
-      "Not tuition, fees or old college debt"
+      "One grant in your time at City College, with a lifetime maximum. The page does not state an amount",
+      "Can cover rent, bills, groceries, childcare, a winter coat or interview suit, travel for family illness or death, and stolen belongings",
+      "Not covered: tuition, fees, old college debt or non-emergency travel"
+    ],
+    "keep": [
+      "Be enrolled both when you apply and when the grant is paid"
     ]
   },
   {
@@ -2269,9 +2423,7 @@ export const PERKS: Perk[] = [
     "tag": "Brooklyn College only",
     "eligibility": [
       "Enrolled, tuition paid, good conduct record",
-      "2.0+ GPA (3.0 for graduate students)",
-      "One grant during your time at the college",
-      "Not tuition, college debts or legal help"
+      "2.0+ GPA (3.0 for graduate students)"
     ],
     "blurb": "Help in a money emergency",
     "summary": "One-time grant for an unexpected emergency.",
@@ -2281,7 +2433,15 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.brooklyn.edu/dosa/student-support-services/student-emergency-grant/",
     "addedOn": "2026-12-28",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "Up to $1,500",
+      "One grant in your time at Brooklyn College",
+      "Not covered: tuition, college debts or legal help"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ]
   },
   {
     "id": "sps-emergency-grant",
@@ -2298,8 +2458,7 @@ export const PERKS: Perk[] = [
     "eligibility": [
       "Registered this semester in a bachelor's or master's program",
       "Certificate and non-degree students cannot apply",
-      "Hardship within the past 3 months, living in the U.S.",
-      "One award every 12 months, while funds last"
+      "Hardship within the past 3 months, living in the U.S."
     ],
     "blurb": "Help in a money emergency",
     "summary": "Help with a sudden money emergency.",
@@ -2309,7 +2468,14 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://sps.cuny.edu/financial-aid-and-tuition/short-term-assistance/student-emergency-grant",
     "addedOn": "2026-12-28",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "Up to $3,000, no more than one award every 12 months",
+      "Not covered: tuition, old school debt, textbooks, credit cards, loans, legal help, electronics, transportation or upcoming expenses"
+    ],
+    "keep": [
+      "Take part in follow-up questionnaires and interviews"
+    ]
   },
   {
     "id": "bmcc-emergency-grant",
@@ -2325,8 +2491,7 @@ export const PERKS: Perk[] = [
     "keywords": "money, emergency, rent",
     "tag": "BMCC only",
     "eligibility": [
-      "Currently enrolled, matriculated (in a degree program)",
-      "Not tuition"
+      "Currently enrolled, matriculated (in a degree program)"
     ],
     "blurb": "Help in a money emergency",
     "summary": "Help with rent, utilities, textbooks and other emergencies.",
@@ -2337,7 +2502,15 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.bmcc.cuny.edu/student-affairs/arc/",
     "addedOn": "2026-12-28",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "Emergency grant. The page does not state an amount",
+      "Can help with rent, utilities, textbooks and other emergencies",
+      "Not covered: tuition"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ]
   },
   {
     "id": "baruch-emergency-fund",
@@ -2355,8 +2528,7 @@ export const PERKS: Perk[] = [
     "tag": "Baruch only",
     "eligibility": [
       "Enrolled this semester, good conduct record",
-      "2.0+ GPA (3.0 for graduate students)",
-      "Not tuition or college debts"
+      "2.0+ GPA (3.0 for graduate students)"
     ],
     "blurb": "Help in a money emergency",
     "summary": "One-time grant for a short-term emergency.",
@@ -2367,7 +2539,14 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://studentaffairs.baruch.cuny.edu/dean-of-students/emergencyfunds/",
     "addedOn": "2026-12-28",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "Emergency grant. The page does not state an amount",
+      "Not covered: tuition or college debts"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ]
   },
   {
     "id": "city-tech-emergency-grant",
@@ -2382,8 +2561,7 @@ export const PERKS: Perk[] = [
     "keywords": "money, emergency, rent",
     "tag": "City Tech only",
     "eligibility": [
-      "Enrolled this semester, 2.0+ GPA, good conduct",
-      "Not tuition or college debts"
+      "Enrolled this semester, 2.0+ GPA, good conduct"
     ],
     "blurb": "Help in a money emergency",
     "summary": "Petrie grant for an unexpected hardship.",
@@ -2393,7 +2571,15 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.citytech.cuny.edu/relief/",
     "addedOn": "2026-12-28",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "Emergency grant. The page does not state an amount",
+      "Can help with lost work, fire, overdue bills, family illness or death travel, housing, childcare, food and transportation",
+      "Not covered: tuition or other college debts"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ]
   },
   {
     "id": "hunter-emergency-funding",
@@ -2419,7 +2605,13 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.hunter.cuny.edu/students/health-wellness/emergency-support-resources/",
     "addedOn": "2026-12-28",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "Emergency money for a short-term crisis. The page does not state an amount"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ]
   },
   {
     "id": "hostos-emergency-grant",
@@ -2444,7 +2636,13 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.hostos.cuny.edu/Programs/Single-Stop-USA-Resource-Center/Hostos-Supplemental-Resources",
     "addedOn": "2026-12-28",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "Petrie and Gerstner emergency grants. The page does not state an amount"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ]
   },
   {
     "id": "kingsborough-emergency-fund",
@@ -2472,13 +2670,17 @@ export const PERKS: Perk[] = [
     "addedOn": "2026-12-28",
     "lastVerified": "2026-12-28",
     "gets": [
-      "Not tuition, college debts or legal fees"
+      "One-time grant. The page does not state an amount",
+      "Can help with job loss, disasters, theft, dental or vision care, family death travel, homelessness, childcare, work clothing, meals and transportation",
+      "Not covered: tuition, college debts or legal fees"
     ],
     "keep": [
-      "Thank-you letter due in 30 days, or you cannot register"
+      "Thank-you letter due in 30 days, or you cannot register",
+      "Send a thank-you letter within 30 days, or you cannot register"
     ],
     "ends": [
-      "$600 or more may be reported on a tax form"
+      "$600 or more may be reported on a tax form",
+      "Awards of $600 or more may be reported on a tax form"
     ]
   },
   {
@@ -2506,7 +2708,11 @@ export const PERKS: Perk[] = [
     "addedOn": "2026-12-28",
     "lastVerified": "2026-12-28",
     "gets": [
-      "Not tuition, fees, old debt or legal help"
+      "One-time Petrie emergency grant. The page does not state an amount",
+      "Not covered: tuition, fees, old debt or legal help"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
     ]
   },
   {
@@ -2534,8 +2740,15 @@ export const PERKS: Perk[] = [
     "addedOn": "2026-12-28",
     "lastVerified": "2026-12-28",
     "gets": [
-      "Up to $1,500 a semester, two awards a year at most",
-      "Not tuition or fees"
+      "Up to $1,500 a semester, two awards per academic year at most",
+      "Two funds: YLB and Petrie",
+      "The YLB fund does not cover tuition, fees, old school debt, textbooks, credit cards or loans"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ],
+    "ends": [
+      "The school can reduce or cancel a grant if funds require it or you stop being eligible"
     ]
   },
   {
@@ -2551,9 +2764,7 @@ export const PERKS: Perk[] = [
     "keywords": "money, emergency, rent",
     "tag": "Grad Center only",
     "eligibility": [
-      "Graduate Center students",
-      "One application per emergency",
-      "Not tuition, books, card debt, or phone and internet bills"
+      "Graduate Center students"
     ],
     "blurb": "Help in a money emergency",
     "summary": "Quick-response funds for unexpected emergencies.",
@@ -2563,7 +2774,15 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.gc.cuny.edu/fellowships-and-financial-aid/student-emergency-grants",
     "addedOn": "2026-12-28",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "Up to $3,000",
+      "One application per emergency",
+      "Not covered: credit card debt, cable, phone or internet, computers (unless replacing a broken or stolen one), legal help, tuition, books, job training, immigration fees, CUNY Housing or CUNY payment delays"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ]
   },
   {
     "id": "cuny-asap",
@@ -2818,7 +3037,14 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/office-of-early-childhood-initiatives/childhood/",
     "addedOn": "2026-12-28",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "gets": [
+      "Child care at CUNY campus centers (17 centers). The page does not state an amount for the price",
+      "Some centers open evenings and weekends, some take children from 3 months, some serve school-age children up to 12"
+    ],
+    "keep": [
+      "The page states no rule to keep it once you get it"
+    ]
   },
   {
     "id": "idnyc",

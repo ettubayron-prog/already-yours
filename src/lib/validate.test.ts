@@ -80,8 +80,13 @@ describe("validatePerks", () => {
   });
   it("accepts a perk with eligibility and a future expires", () =>
     expect(v([ok({ eligibility: ["Full-time only."], expires: "2027-01-01" })])).toEqual([]));
+  const detail = { gets: ["x"], keep: ["x"] };
   it("accepts paid and grant costs", () =>
-    expect(v([ok({ cost: "paid" }), ok({ id: "b", cost: "grant", emoji: "💵" })])).toEqual([]));
+    expect(v([ok({ cost: "paid", ...detail }), ok({ id: "b", cost: "grant", emoji: "💵", ...detail })])).toEqual([]));
+  it("wants what you get and how to keep it on grants and loans", () => {
+    expect(v([ok({ cost: "grant" })]).join()).toContain("gets and keep");
+    expect(v([ok({ value: "Free loan", gets: ["x"] })]).join()).toContain("gets and keep");
+  });
   it("rejects an unknown cost", () => expect(v([bad({ cost: "cheap" })])[0]).toContain("cost"));
   it("rejects a shared emoji and an empty value", () => {
     expect(v([ok(), ok({ id: "b" })]).join()).toContain("emoji");

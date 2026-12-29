@@ -7,6 +7,8 @@ const isDate = (d: unknown): d is string =>
   typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d)) && new Date(d).toISOString().startsWith(d);
 const blank = (s: unknown) => typeof s !== "string" || s.trim() === "";
 
+const PROGRAMS = ["cuny-asap", "cuny-ace", "fair-fares-half-price-transit", "cuny-snap-help", "cuny-child-care"];
+
 export function validatePerks(
   perks: Perk[],
   portfolioUrl: string,
@@ -45,6 +47,8 @@ export function validatePerks(
     if (p.phone !== undefined && !/^\d{3}-\d{3}-\d{4}$/.test(p.phone)) e(`phone "${p.phone}" must look like 212-555-0100`);
     if (p.freeUntil !== undefined && !(p.cost === "unlisted" && isDate(p.freeUntil))) e("freeUntil must be a YYYY-MM-DD date on an unlisted perk");
     for (const c of p.also ?? []) if (c === p.category || !(CATEGORIES as readonly string[]).includes(c)) e(`bad extra category "${c}"`);
+    // Money, loans and programs must say what you get and how to keep it (or that nothing is stated).
+    if ((p.cost === "grant" || p.cost === "paid" || /loan/i.test(p.value) || PROGRAMS.includes(p.id)) && !(p.gets && p.keep)) e("needs gets and keep");
     for (const list of [p.gets, p.keep, p.ends]) if (list && (!list.length || list.some(blank))) e("gets, keep and ends need text (omit them instead)");
     for (const u of p.moreSources ?? []) if (!u.startsWith("https://")) e("moreSources must be https");
     if (p.reopens !== undefined && !(p.closed && isDate(p.reopens))) e("reopens must be a YYYY-MM-DD date on a closed perk");
