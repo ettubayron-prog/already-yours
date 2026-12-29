@@ -76,10 +76,6 @@ export function savingsText({ perYear, once }: ReturnType<typeof unlockedUsd>): 
   return parts.length ? `${parts.join(" + ")} you don't pay` : "Tap Got it? on what you already use";
 }
 
-// What we send for a search with no results: no digits or emails, 40 characters at most.
-export const cleanQuery = (q: string): string =>
-  q.toLowerCase().replace(/\S*@\S*/g, "").replace(/\d+/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
-
 export function shareText(p: Perk): string {
   const school = collegeLabel(p.colleges === "all" || p.anyCuny ? "all" : p.colleges[0]);
   if (p.cost === "free" && !p.closed) return `You can get ${p.name} free as a ${school} student`;

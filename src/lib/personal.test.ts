@@ -1,6 +1,6 @@
 import { PERKS } from "../data/perks";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanQuery, collegeLabel, moreLikeThis, parseClaimed, parseCollege, progress, read, savingsText, shareText, toggleClaimed, unlockedUsd, write, yearlyTotal } from "./personal";
+import { collegeLabel, moreLikeThis, parseClaimed, parseCollege, progress, read, savingsText, shareText, toggleClaimed, unlockedUsd, write, yearlyTotal } from "./personal";
 import type { Perk } from "./types";
 
 const p = (id: string, o: Partial<Perk> = {}): Perk => ({
@@ -44,13 +44,6 @@ describe("sharing", () => {
     const ids = (c: "" | "bmcc") => moreLikeThis([...perks, p("e")], p("a"), c).map((x) => x.id);
     expect(ids("")).toEqual(["e"]);
     expect(ids("bmcc")).toEqual(["b", "e"]);
-  });
-});
-
-describe("search_no_results query", () => {
-  it("drops emails and numbers and caps the length", () => {
-    expect(cleanQuery("  Me@x.com  EMPLID 12345678 skate ")).toBe("emplid skate");
-    expect(cleanQuery("a".repeat(99))).toHaveLength(40);
   });
 });
 

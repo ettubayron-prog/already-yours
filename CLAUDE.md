@@ -11,7 +11,7 @@
 - Every perk needs a `value` (from its source) and its own `emoji`.
 - Visitor state (college, claimed) lives only in `localStorage` through `src/lib/personal.ts`. It is never sent anywhere.
 - Static export writes `opengraph-image` with no extension; `vercel.json` must set its Content-Type. Check it after the next deploy with `curl -I`.
-- Analytics events (`perk_open`, `get_it_click`, `share_click`, `search_no_results`) need Vercel Pro to show up. Claimed state is never tracked.
+- Analytics is page views only (free plan): no `track()` calls, no utm links. "Get mine" is counted as `/go/<id>`; sources as `/from/<name>` (`src/lib/sources.ts`). Claimed state is never tracked.
 - A local Lighthouse run loses Best Practices points because `/_vercel/insights` only exists on Vercel.
 - The five "New to CUNY?" picks (`PICKS` in `src/lib/needs.ts`) must be open to every student. The home page headline and tickets use the first two.
 - The headline total is computed from sourced prices (`yearlyTotal`): never type a dollar total by hand.

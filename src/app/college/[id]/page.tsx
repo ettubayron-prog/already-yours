@@ -58,7 +58,7 @@ export default async function CollegePage({ params }: PageProps<"/college/[id]">
         <GroupedPerks perks={cuny} />
       </section>
       <div className="max-w-sm">
-        <ShareButton perk={`college-${college.id}`} text={`Perks and discounts for ${short} students`} url={`${SITE_URL}/college/${college.id}`} />
+        <ShareButton text={`Perks and discounts for ${short} students`} url={`${SITE_URL}/college/${college.id}`} />
       </div>
     </main>
   );

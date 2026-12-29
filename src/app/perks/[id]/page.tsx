@@ -101,7 +101,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
           Checked {shortDate(perk.lastVerified)}.{perk.expires && <> Expires {shortDate(perk.expires)}.</>}
         </p>
       </section>
-      <ShareButton perk={perk.id} text={shareText(perk)} url={`${SITE_URL}/perks/${perk.id}`} />
+      <ShareButton text={shareText(perk)} url={`${SITE_URL}/perks/${perk.id}`} />
       {perk.remind && (
         <div className="space-y-1">
           <a href={`/remind/${perk.id}.ics`} download className="btn-line">
