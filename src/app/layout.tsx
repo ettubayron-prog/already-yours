@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Count from "@/components/Count";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import Offline from "@/components/Offline";
 import { SITE_URL } from "@/lib/config";
 import "./globals.css";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">{children}</div>
         <Footer />
         <Count />
+        <Offline />
       </body>
     </html>
   );
