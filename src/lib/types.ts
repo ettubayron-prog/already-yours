@@ -49,7 +49,8 @@ export type Perk = {
   winterNote?: string; // what the source says changes in winter session
   gets?: string[]; // exactly what the student receives
   keep?: string[]; // what the source says you must do to keep it
-  keepUrl?: string; // https page that states keep, when it is not sourceUrl
+  ends?: string[]; // what ends it or costs you: lost benefits, fees, holds, taxes
+  moreSources?: string[]; // other official https pages the text comes from
   howToClaim: string[];
   sourceUrl: string; // https only
   addedOn: string; // YYYY-MM-DD, the day the perk entered this list

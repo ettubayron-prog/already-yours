@@ -72,7 +72,8 @@ describe("final fixes", () => {
     expect(ids).not.toContain("adobe-express");
   });
   it("states Hunter's real fines", () => {
-    const text = get("hunter-laptop-loan").eligibility!.join(" ");
+    const { eligibility = [], ends = [] } = get("hunter-laptop-loan");
+    const text = [...eligibility, ...ends].join(" ");
     for (const part of ["$40 per hour", "$10 per 15 minutes", "$50 per day", "$1,000 to $2,000", "degree program"]) expect(text).toContain(part);
   });
   it("keeps opening hours out of the numbered steps", () => {
