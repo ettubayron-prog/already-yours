@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classify, report, overdue } from "./links";
+import { classify, overdue, reopening, report } from "./links";
 
 describe("classify", () => {
   it("calls only 404, 410 and DNS failures broken", () => {
@@ -35,5 +35,19 @@ describe("overdue", () => {
     const r = report([], overdue(perks, "2027-01-05"));
     expect(r).toMatchObject({ broken: 0, overdue: 1 });
     expect(r.body).toContain("- at-36 (last checked 2026-11-30)");
+  });
+});
+describe("reopening", () => {
+  const perks = [
+    { id: "in-7", closed: true, reopens: "2027-01-11" },
+    { id: "in-8", closed: true, reopens: "2027-01-12" },
+    { id: "past", closed: true, reopens: "2026-12-01" },
+    { id: "open", reopens: "2027-01-05" },
+    { id: "no-date", closed: true },
+  ];
+  it("lists closed perks due within 7 days or past, even with no broken link", () => {
+    const r = report([], [], reopening(perks, "2027-01-04"));
+    expect(r).toMatchObject({ broken: 0, reopening: 2 });
+    expect(r.body).toContain("- in-7 (2027-01-11)\n- past (2026-12-01)");
   });
 });

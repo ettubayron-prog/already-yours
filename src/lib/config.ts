@@ -8,7 +8,8 @@ export const REPO_URL = "https://github.com/ettubayron-prog/already-yours";
 
 export const isRealUrl = (u: string): boolean => u.startsWith("https://");
 
-export const suggestHref = (form: string, email: string, subject: string): string => {
-  if (isRealUrl(form)) return form;
+// entry.825795380 is the form's "Which perk is this about?" question.
+export const suggestHref = (form: string, email: string, subject: string, about?: string): string => {
+  if (isRealUrl(form)) return about ? `${form}?usp=pp_url&entry.825795380=${encodeURIComponent(about)}` : form;
   return email ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : "";
 };

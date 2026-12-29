@@ -978,6 +978,7 @@ export const PERKS: Perk[] = [
   {
     "id": "baruch-bearcat-food-pantry",
     "closed": true,
+    "reopens": "2027-01-26",
     "name": "Bearcat Food Pantry",
     "category": "Food",
     "colleges": [
@@ -1387,6 +1388,7 @@ export const PERKS: Perk[] = [
     "emoji": "☀️",
     "keywords": "job, internship",
     "closed": true,
+    "reopens": "2027-01-11",
     "blurb": "$20/hour paid summer internship",
     "tag": "Applications open Jan 11",
     "eligibility": [

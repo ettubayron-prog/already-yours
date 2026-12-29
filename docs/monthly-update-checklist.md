@@ -15,6 +15,7 @@
 - [ ] NYC Free Tax Prep and campus VITA sites open in January.
 - [ ] Career Launch and Spring Forward application windows.
 - [ ] Food pantry hours for the current term.
+- [ ] Closed perks with a `reopens` date: the weekly issue lists them a week before. Check the official page, then remove `closed` and `reopens` by hand.
 - [ ] Food pantry and counseling pages that name a semester.
 
 ## Suggestions

@@ -62,6 +62,11 @@ describe("validatePerks", () => {
     expect(v([ok({ lastVerified: "12/18/2026" })]).length).toBe(1);
     expect(v([ok({ lastVerified: "2026-02-31" })]).length).toBe(1);
   });
+  it("allows reopens only as a real date on a closed perk", () => {
+    expect(v([ok({ closed: true, reopens: "2026-01-01" })])).toEqual([]);
+    expect(v([ok({ closed: true, reopens: "2027-02-30" })])).toHaveLength(1);
+    expect(v([ok({ reopens: "2027-01-26" })])).toHaveLength(1);
+  });
   it("rejects empty summary or howToClaim", () => {
     expect(v([ok({ summary: " " })]).length).toBe(1);
     expect(v([ok({ howToClaim: [] })]).length).toBe(1);
