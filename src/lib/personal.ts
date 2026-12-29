@@ -110,3 +110,7 @@ export const moreLikeThis = (perks: Perk[], perk: Perk, college: Choice): Perk[]
 
 export const collegeLabel = (college: Choice): string =>
   COLLEGES.find((c) => c.id === college)?.short ?? "CUNY";
+
+// Is this line of a one-per-college list ("Hostos: ...") about the visitor's college?
+export const aboutCollege = (line: string, college: Choice): boolean =>
+  !!college && college !== "all" && [":", " ("].some((end) => line.startsWith(collegeLabel(college) + end));

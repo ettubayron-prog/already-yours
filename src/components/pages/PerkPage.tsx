@@ -3,6 +3,7 @@ import { ViewTransition } from "react";
 import BoxHint from "@/components/BoxHint";
 import ClaimedCheckbox from "@/components/ClaimedCheckbox";
 import { Breadcrumbs } from "@/components/JsonLd";
+import WhoCanGet from "@/components/WhoCanGet";
 import CollegeRules from "@/components/CollegeRules";
 import FreeUntil from "@/components/FreeUntil";
 import GetIt from "@/components/GetIt";
@@ -90,7 +91,7 @@ export default function PerkPage({ perk, lang }: { perk: Perk; lang: Lang }) {
       </div>
       {perk.pantry && <WinterNotice extra={perk.winterNote} />}
       {perk.gets && <Bullets title={t("What you get")} items={perk.gets.map((i) => t(i))} />}
-      {who.length > 0 && <Bullets title={t("Who can get it")} items={who.map((i) => t(i))} />}
+      {who.length > 0 && <WhoCanGet title={t("Who can get it")} items={who.map((i) => t(i))} />}
       <section>
         <h2 className="group-title mb-2">{t("How to get it")}</h2>
         <ol className="list-decimal space-y-2 pl-6 wrap-break-word">

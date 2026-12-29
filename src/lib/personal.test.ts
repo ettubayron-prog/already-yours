@@ -1,7 +1,8 @@
 import vercel from "../../vercel.json";
+import { ES } from "../data/es";
 import { PERKS } from "../data/perks";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { collegeLabel, moreLikeThis, parseClaimed, parseCollege, progress, read, savingsText, shareText, toggleClaimed, unlockedUsd, write, yearlyTotal } from "./personal";
+import { aboutCollege, collegeLabel, moreLikeThis, parseClaimed, parseCollege, progress, read, savingsText, shareText, toggleClaimed, unlockedUsd, write, yearlyTotal } from "./personal";
 import type { Perk } from "./types";
 
 const p = (id: string, o: Partial<Perk> = {}): Perk => ({
@@ -32,6 +33,16 @@ describe("college memory", () => {
     expect(parseCollege("all")).toBe("all");
     expect(collegeLabel("bmcc")).toBe("BMCC");
     expect(collegeLabel("all")).toBe("CUNY");
+  });
+});
+
+describe("a list with one line per college", () => {
+  it("finds the visitor's line, in both languages", () => {
+    const lines = PERKS.find((p) => p.id === "cuny-child-care")!.eligibility!;
+    expect(lines.filter((l) => aboutCollege(l, "hostos"))).toEqual(["Hostos: 6 weeks to 5 years"]);
+    expect(lines.map((l) => ES[l]).filter((l) => aboutCollege(l, "hostos"))).toEqual(["Hostos: de 6 semanas a 5 años"]);
+    expect(lines.filter((l) => aboutCollege(l, ""))).toEqual([]);
+    expect(lines.filter((l) => aboutCollege(l, "all"))).toEqual([]);
   });
 });
 

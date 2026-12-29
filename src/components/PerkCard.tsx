@@ -30,7 +30,7 @@ export default function PerkCard({ perk, hidden, morph }: { perk: Perk; hidden?:
             </>
           )}
           {t(perk.value)}
-          {showLabel && <span className="ticket-cost"> · {t(label)}</span>}
+          {showLabel && <span className="ticket-cost"> ·{"\u00a0"}{t(label)}</span>}
           {perk.price && <span className="sr-only">{t(", normally {price}", { price: t(perk.price) })}</span>}
         </span>
         {perk.tag && <span className="ticket-tag">{t(perk.tag)}</span>}
