@@ -28,7 +28,7 @@ export function validatePerks(
     }
     if (blank(p.summary)) e("summary is empty");
     if (blank(p.blurb) || p.blurb.trim().split(/\s+/).length > 6) e("blurb must be 1 to 6 words");
-    if (!["free", "discount", "paid", "grant"].includes(p.cost)) e("cost must be free, discount, paid or grant");
+    if (!["free", "discount", "paid", "grant", "unlisted"].includes(p.cost)) e("cost must be free, discount, paid, grant or unlisted");
     if (p.replaces && !perks.some((o) => o.id === p.replaces)) e(`replaces unknown perk "${p.replaces}"`);
     if (blank(p.value) || p.value.length > 16) e("value must be 1 to 16 characters");
     if (blank(p.emoji) || perks.some((o) => o !== p && o.emoji === p.emoji)) e("emoji must be set and unique");
@@ -43,6 +43,8 @@ export function validatePerks(
     if (!isDate(p.addedOn)) e(`addedOn "${p.addedOn}" is not a valid YYYY-MM-DD date`);
     if (p.remind !== undefined && !isDate(p.remind)) e(`remind "${p.remind}" is not a valid YYYY-MM-DD date`);
     if (p.phone !== undefined && !/^\d{3}-\d{3}-\d{4}$/.test(p.phone)) e(`phone "${p.phone}" must look like 212-555-0100`);
+    if (p.freeUntil !== undefined && !(p.cost === "unlisted" && isDate(p.freeUntil))) e("freeUntil must be a YYYY-MM-DD date on an unlisted perk");
+    for (const c of p.also ?? []) if (c === p.category || !(CATEGORIES as readonly string[]).includes(c)) e(`bad extra category "${c}"`);
     if (p.reopens !== undefined && !(p.closed && isDate(p.reopens))) e("reopens must be a YYYY-MM-DD date on a closed perk");
     if (!isDate(p.lastVerified)) e(`lastVerified "${p.lastVerified}" is not a valid YYYY-MM-DD date`);
     if (p.expires !== undefined) {

@@ -63,7 +63,7 @@ describe("BMCC selected (real data)", () => {
 
 describe("sortPerks and checkedSince", () => {
   it("puts perks open to all CUNY students before college-specific ones", () => {
-    const pantry: Perk = { ...ba, id: "pantry", name: "Pantry", category: "Other", anyCuny: true };
+    const pantry: Perk = { ...ba, id: "pantry", name: "Pantry", category: "Laptops", anyCuny: true };
     expect(sortPerks([bm, ba, pantry, all]).map((p) => p.id)).toEqual(["adobe", "pantry", "gym", "metro"]);
   });
   it("puts limited perks after the ones anyone can use, still before campus perks", () => {

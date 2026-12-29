@@ -16,14 +16,16 @@ export const NEEDS = [
 export type NeedId = (typeof NEEDS)[number]["id"];
 
 // Food and money first so museums never bury them.
-const ORDER: Category[] = ["Food", "Money & careers", "Software", "Health", "Transit", "Research & academic", "Other", "Museums & culture"];
-export const groupName = (c: Category): string => (c === "Other" ? "Laptops and more" : c);
+const ORDER: Category[] = ["Food", "Money & careers", "Software", "Health", "Transit", "Research & academic", "Laptops", "Family, ID and legal help", "Museums & culture"];
 
 // A group of 6 or fewer is shown whole; a longer one starts with 4.
 export const shownCount = (total: number): number => (total <= 6 ? total : 4);
 
 export const byCategory = (perks: Perk[]) =>
-  ORDER.map((category) => ({ category, perks: perks.filter((p) => p.category === category) })).filter((g) => g.perks.length);
+  ORDER.map((category) => ({
+    category,
+    perks: perks.filter((p) => p.category === category || p.also?.includes(category)).sort((a, b) => Number(!!b.top) - Number(!!a.top)),
+  })).filter((g) => g.perks.length);
 
 const PICKS = ["wsj-academic-pass", "nyt-digital-pass", "cuny-library-databases", "linkedin-learning", "911-museum-free-cuny"];
 export const topPicks = (perks: Perk[]): Perk[] => PICKS.flatMap((id) => perks.filter((p) => p.id === id));

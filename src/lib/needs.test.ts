@@ -27,7 +27,7 @@ describe("grouped list", () => {
     const groups = byCategory(mine);
     expect(groups.slice(0, 2).map((g) => g.category)).toEqual(["Food", "Money & careers"]);
     expect(groups.at(-1)!.category).toBe("Museums & culture");
-    expect(groups.flatMap((g) => g.perks)).toHaveLength(mine.length);
+    expect(new Set(groups.flatMap((g) => g.perks)).size).toBe(mine.length);
   });
   it("has five first picks, open to every student", () => {
     const picks = topPicks(PERKS);
@@ -59,6 +59,12 @@ describe("plain English", () => {
 
 describe("final fixes", () => {
   const get = (id: string) => PERKS.find((p) => p.id === id)!;
+  it("opens Money & careers with both ASAP perks and lists them under Transit too", () => {
+    const groups = byCategory(PERKS);
+    const of = (c: string) => groups.find((g) => g.category === c)!.perks.map((p) => p.id);
+    expect(of("Money & careers").slice(0, 2).sort()).toEqual(["cuny-ace", "cuny-asap"]);
+    expect(of("Transit")).toEqual(expect.arrayContaining(["cuny-ace", "cuny-asap"]));
+  });
   it("shows a group of 6 or fewer whole", () => expect([shownCount(3), shownCount(6), shownCount(7)]).toEqual([3, 6, 4]));
   it("picks the Wall Street Journal instead of Adobe Express", () => {
     const ids = topPicks(PERKS).map((p) => p.id);

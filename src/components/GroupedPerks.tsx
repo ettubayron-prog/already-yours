@@ -1,7 +1,7 @@
 "use client";
 
 import { startTransition, useState } from "react";
-import { byCategory, groupName, shownCount } from "@/lib/needs";
+import { byCategory, shownCount } from "@/lib/needs";
 import type { Category, Perk } from "@/lib/types";
 import PerkCard from "./PerkCard";
 
@@ -15,17 +15,17 @@ export default function GroupedPerks({ perks }: { perks: Perk[] }) {
         return (
           <section key={category} className="space-y-3">
             <h3 className="group-title">
-              {groupName(category)} <span className="count">({group.length})</span>
+              {category} <span className="count">({group.length})</span>
             </h3>
             <ul className="tickets">
               {group.map((p, i) => (
-                <PerkCard key={p.id} perk={p} morph hidden={!all && i >= shownCount(group.length)} />
+                <PerkCard key={p.id} perk={p} morph={p.category === category} hidden={!all && i >= shownCount(group.length)} />
               ))}
             </ul>
             {group.length > shownCount(group.length) && (
               <button type="button" className="btn-text" aria-expanded={all} onClick={() => startTransition(() => setOpen(all ? open.filter((c) => c !== category) : [...open, category]))}>
                 {all ? "Show fewer" : `Show all ${group.length}`}
-                <span className="sr-only"> in {groupName(category)}</span>
+                <span className="sr-only"> in {category}</span>
               </button>
             )}
           </section>

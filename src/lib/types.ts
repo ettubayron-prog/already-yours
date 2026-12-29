@@ -9,7 +9,8 @@ export const CATEGORIES = [
   "Transit",
   "Research & academic",
   "Museums & culture",
-  "Other",
+  "Laptops",
+  "Family, ID and legal help",
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];
@@ -23,7 +24,10 @@ export type Perk = {
   limited?: boolean; // only some students qualify (age, income, returning adults): sorts after the rest
   anyCuny?: boolean; // based at one campus but open to any CUNY student
   replaces?: string; // id of a general perk hidden when this college is selected
-  cost: "free" | "discount" | "paid" | "grant";
+  cost: "free" | "discount" | "paid" | "grant" | "unlisted"; // unlisted: no price claim
+  freeUntil?: string; // YYYY-MM-DD, last day the source says it is free; shown only until then
+  top?: boolean; // first in its group
+  also?: Category[]; // listed in these groups too
   closed?: boolean; // closed or reopening later: listed under "Coming back soon"
   reopens?: string; // YYYY-MM-DD the official page gives for a closed perk; a person reopens it
   value: string; // shown large on the card, taken from the verified description

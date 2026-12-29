@@ -1552,7 +1552,7 @@ export const PERKS: Perk[] = [
   {
     "id": "cuny-citizenship-now",
     "name": "CUNY Citizenship Now!",
-    "category": "Other",
+    "category": "Family, ID and legal help",
     "colleges": "all",
     "cost": "free",
     "value": "Free",
@@ -1576,7 +1576,7 @@ export const PERKS: Perk[] = [
   {
     "id": "bmcc-student-laptop-loaner",
     "name": "Laptop loaner",
-    "category": "Other",
+    "category": "Laptops",
     "colleges": [
       "bmcc"
     ],
@@ -1606,7 +1606,7 @@ export const PERKS: Perk[] = [
   {
     "id": "city-tech-device-loan",
     "name": "City Tech device loan",
-    "category": "Other",
+    "category": "Laptops",
     "colleges": [
       "city-tech"
     ],
@@ -1637,7 +1637,7 @@ export const PERKS: Perk[] = [
   {
     "id": "baruch-technology-loan",
     "name": "Technology loan desk",
-    "category": "Other",
+    "category": "Laptops",
     "colleges": [
       "baruch",
       "professional-studies"
@@ -1831,7 +1831,7 @@ export const PERKS: Perk[] = [
   {
     "id": "laguardia-laptop-loan",
     "name": "LaGuardia laptop loan",
-    "category": "Other",
+    "category": "Laptops",
     "colleges": [
       "laguardia"
     ],
@@ -1861,7 +1861,7 @@ export const PERKS: Perk[] = [
   {
     "id": "bcc-device-loan",
     "name": "BCC device loaners",
-    "category": "Other",
+    "category": "Laptops",
     "colleges": [
       "bronx"
     ],
@@ -1969,7 +1969,7 @@ export const PERKS: Perk[] = [
   {
     "id": "laguardia-clothing-boutique",
     "name": "LaGuardia clothing boutique",
-    "category": "Other",
+    "category": "Family, ID and legal help",
     "colleges": [
       "laguardia"
     ],
@@ -2102,7 +2102,7 @@ export const PERKS: Perk[] = [
   {
     "id": "hunter-laptop-loan",
     "name": "Hunter laptop loan",
-    "category": "Other",
+    "category": "Laptops",
     "colleges": [
       "hunter"
     ],
@@ -2279,6 +2279,7 @@ export const PERKS: Perk[] = [
       "bmcc"
     ],
     "cost": "grant",
+    "closed": true,
     "value": "Grant",
     "emoji": "🫂",
     "keywords": "money, emergency, rent",
@@ -2306,6 +2307,8 @@ export const PERKS: Perk[] = [
       "baruch"
     ],
     "cost": "grant",
+    "closed": true,
+    "reopens": "2027-01-27",
     "value": "Grant",
     "emoji": "🕰️",
     "keywords": "money, emergency, rent",
@@ -2528,6 +2531,10 @@ export const PERKS: Perk[] = [
       "csi"
     ],
     "cost": "free",
+    "top": true,
+    "also": [
+      "Transit"
+    ],
     "value": "Free OMNY",
     "emoji": "🎒",
     "limited": true,
@@ -2567,6 +2574,10 @@ export const PERKS: Perk[] = [
       "york"
     ],
     "cost": "free",
+    "top": true,
+    "also": [
+      "Transit"
+    ],
     "value": "Free OMNY",
     "emoji": "🏅",
     "limited": true,
@@ -2642,7 +2653,7 @@ export const PERKS: Perk[] = [
   {
     "id": "cuny-child-care",
     "name": "Campus child care",
-    "category": "Other",
+    "category": "Family, ID and legal help",
     "colleges": [
       "baruch",
       "bmcc",
@@ -2702,20 +2713,20 @@ export const PERKS: Perk[] = [
   {
     "id": "idnyc",
     "name": "IDNYC",
-    "category": "Other",
+    "category": "Family, ID and legal help",
     "colleges": "all",
-    "cost": "free",
+    "cost": "unlisted",
+    "freeUntil": "2026-12-31",
     "value": "City ID",
     "emoji": "🪪",
     "openToAll": true,
     "keywords": "id, identification, memberships",
-    "tag": "Free by Dec 31, 2026",
     "eligibility": [
       "New York City residents, 10 and older",
       "Any immigration status"
     ],
-    "blurb": "Free NYC photo ID card",
-    "summary": "The city's ID card. Free if you apply by December 31, 2026.",
+    "blurb": "NYC photo ID card",
+    "summary": "New York City's photo ID card.",
     "howToClaim": [
       "Check the documents IDNYC accepts",
       "Apply with proof of identity and NYC residency"

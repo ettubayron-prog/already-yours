@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import ClaimedCheckbox from "@/components/ClaimedCheckbox";
+import FreeUntil from "@/components/FreeUntil";
 import GetIt from "@/components/GetIt";
 import MoreLikeThis from "@/components/MoreLikeThis";
 import NewBadge from "@/components/NewBadge";
@@ -69,6 +70,7 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       </ViewTransition>
       <div className="space-y-2">
         <p className="text-xl leading-snug">{perk.summary}</p>
+        {perk.freeUntil && <FreeUntil date={perk.freeUntil} className="flex font-bold" />}
         {perk.period === "month" && <p className="muted">That&apos;s ${yearlyTotal([perk])} a year you don&apos;t pay.</p>}
         {perk.closed && (
           <p className="font-bold">{perk.reopens ? `Opens ${shortDate(perk.reopens)}. Check the official page before you go.` : "Not open right now."}</p>
