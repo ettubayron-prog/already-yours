@@ -2478,7 +2478,7 @@ export const PERKS: Perk[] = [
     "addedOn": "2026-12-28",
     "lastVerified": "2026-12-28",
     "gets": [
-      "Up to $3,000, no more than one award every 12 months",
+      "Up to $3,000, based on need; no more than one award every 12 months",
       "Not covered: tuition, old school debt, textbooks, credit cards, loans, legal help, electronics, transportation or upcoming expenses"
     ],
     "keep": [
@@ -2717,7 +2717,7 @@ export const PERKS: Perk[] = [
     "lastVerified": "2026-12-28",
     "gets": [
       "One-time Petrie emergency grant. The page does not state an amount",
-      "Not covered: tuition, fees, old debt or legal help"
+      "Not covered: tuition, fees, old debt, legal help or program licensing costs"
     ],
     "keep": [
       "The page states no rule to keep it once you get it"
