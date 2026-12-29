@@ -1,5 +1,6 @@
 import { COLLEGES, type CollegeId } from "../data/colleges";
 import { filterPerks, openToAllCuny, sortPerks } from "./filter";
+import { english, type T } from "./i18n";
 import type { Perk } from "./types";
 
 // Saved only in this browser. The in-memory copy keeps the site working when storage is blocked.
@@ -76,16 +77,17 @@ export function unlockedUsd(perks: Perk[], claimed: string[]) {
   return { perYear: Math.round(perYear), once: Math.round(once) };
 }
 
-export function savingsText({ perYear, once }: ReturnType<typeof unlockedUsd>): string {
-  const parts = [perYear && `$${perYear} a year`, once && `$${once} one-time`].filter(Boolean);
+export function savingsText({ perYear, once }: ReturnType<typeof unlockedUsd>, t: T = english): string {
+  const parts = [perYear && t("${usd} a year", { usd: perYear }), once && t("${usd} one-time", { usd: once })].filter(Boolean);
   // Always one line of text, so claiming the first perk doesn't move the page.
-  return parts.length ? `${parts.join(" + ")} you don't pay` : "Tap Got it? on what you already use";
+  return parts.length ? t("{amounts} you don't pay", { amounts: parts.join(" + ") }) : t("Tap Got it? on what you already use");
 }
 
-export function shareText(p: Perk): string {
+export function shareText(p: Perk, t: T = english): string {
   const school = collegeLabel(p.colleges === "all" || p.anyCuny ? "all" : p.colleges[0]);
-  if (p.cost === "free" && !p.closed) return `You can get ${p.name} free as a ${school} student`;
-  return `${p.name} (${p.value}) for ${school} students`;
+  const name = t(p.name);
+  if (p.cost === "free" && !p.closed) return t("You can get {name} free as a {school} student", { name, school });
+  return t("{name} ({value}) for {school} students", { name, value: t(p.value), school });
 }
 
 // Same category, only perks this visitor can get.

@@ -37,3 +37,11 @@ One line per choice made without asking, newest section last.
 - Need, search and college are in the address. A shared link shows its college for that visit and does not replace the reader's saved one.
 - Back leaves a filtered view in one step: typing does not add a history entry per letter.
 - A search with no results offers three need buttons and "Suggest a perk", not newspaper tickets.
+
+## Spanish (Phase 4)
+
+- The English sentence is the translation key (`src/data/es.ts`). One file to review, and a changed English sentence fails a test.
+- Spanish pages live under `/es` with the same paths, so the switch keeps the student on the same page and search.
+- Nobody is sent to Spanish. After choosing it, `/` and `/app` open in Spanish on that device (`localStorage`, never sent).
+- One root layout, plus a 5-line build step (`scripts/lang.mjs`) that marks the Spanish pages `lang="es"`. Two root layouts would have renamed every share image and left the 404 page unstyled.
+- Official program names and the button names on official pages stay in English.

@@ -5,14 +5,16 @@ import { PERKS } from "@/data/perks";
 import { isSensitive } from "@/lib/needs";
 import { read, toggleClaimed, parseClaimed, write } from "@/lib/personal";
 import { useClaimedRaw } from "./usePersonal";
+import { useT } from "./Lang";
 
 export default function ClaimedCheckbox({ id, name, compact }: { id: string; name: string; compact?: boolean }) {
   const checked = parseClaimed(useClaimedRaw()).includes(id);
   const [fresh, setFresh] = useState(false);
+  const { t } = useT();
   // Counseling, crisis and emergency help: no stamp, only the plain check.
   const quiet = PERKS.some((p) => p.id === id && isSensitive(p));
 
-  const ask = compact ? "Got it?" : "I got this";
+  const ask = t(compact ? "Got it?" : "I got this");
 
   function toggle() {
     write("claimed", toggleClaimed(read("claimed"), id));
@@ -28,7 +30,7 @@ export default function ClaimedCheckbox({ id, name, compact }: { id: string; nam
           <path d="M5 13l4 4L19 7" pathLength="1" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
-      <span aria-hidden="true">{checked ? "Got it" : ask}</span>
+      <span aria-hidden="true">{checked ? t("Got it") : ask}</span>
     </label>
   );
 }
