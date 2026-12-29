@@ -1,3 +1,4 @@
+import vercel from "../../vercel.json";
 import { PERKS } from "../data/perks";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { collegeLabel, moreLikeThis, parseClaimed, parseCollege, progress, read, savingsText, shareText, toggleClaimed, unlockedUsd, write, yearlyTotal } from "./personal";
@@ -34,11 +35,38 @@ describe("college memory", () => {
   });
 });
 
+describe("saved Got it? marks", () => {
+  // The stored form on students' phones today: ids in one comma-separated string. Changing it needs a migration.
+  it("still reads what phones have saved", () => {
+    expect(parseClaimed("nyt-digital-pass,wsj-academic-pass")).toEqual(["nyt-digital-pass", "wsj-academic-pass"]);
+  });
+
+  it("follows every renamed perk, so a mark is never lost by an update", () => {
+    const moved = vercel.redirects.filter((r) => r.source.startsWith("/perks/"));
+    expect(moved.length).toBeGreaterThan(0);
+    for (const { source, destination } of moved) {
+      expect(parseClaimed(source.replace("/perks/", ""))).toEqual([destination.replace("/perks/", "")]);
+    }
+  });
+});
+
 describe("sharing", () => {
   it("says who can get it", () => {
     expect(shareText(p("Microsoft 365"))).toBe("You can get Microsoft 365 free as a CUNY student");
     expect(shareText(p("Pantry", { colleges: ["lehman"] }))).toBe("You can get Pantry free as a Lehman student");
     expect(shareText(p("Fair Fares", { cost: "discount", value: "Half price" }))).toBe("Fair Fares (Half price) for CUNY students");
+  });
+  it("does not name one college for a perk several colleges share", () => {
+    expect(shareText(p("ASAP", { colleges: ["bmcc", "york"], value: "Free OMNY" }))).toBe("ASAP: Free OMNY, at some CUNY colleges");
+  });
+  it("keeps the condition a friend needs to know", () => {
+    expect(shareText(p("Tax Prep", { tag: "Income limits" }))).toBe("You can get Tax Prep free as a CUNY student (Income limits)");
+    expect(shareText(p("Pantry", { colleges: ["lehman"], tag: "Lehman only" }))).toBe("You can get Pantry free as a Lehman student");
+  });
+  it("says money has to be applied for, and when something is closed", () => {
+    expect(shareText(p("Emergency grant", { cost: "grant", value: "Grant", colleges: ["york"] }))).toBe("Emergency grant: money York students can apply for");
+    expect(shareText(p("Emergency grant", { cost: "grant", value: "Up to $3,000", colleges: ["york"] }))).toBe("Emergency grant (Up to $3,000): money York students can apply for");
+    expect(shareText(p("Spring Forward", { cost: "paid", value: "$20/hr", closed: true }))).toBe("Spring Forward is closed right now (for CUNY students)");
   });
   it("suggests only same-category perks the visitor can get", () => {
     const ids = (c: "" | "bmcc") => moreLikeThis([...perks, p("e")], p("a"), c).map((x) => x.id);

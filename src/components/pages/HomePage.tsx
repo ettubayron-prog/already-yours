@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteData } from "@/components/JsonLd";
 import InstallTip from "@/components/InstallTip";
 import PerkList from "@/components/PerkList";
 import { COLLEGES } from "@/data/colleges";
@@ -15,6 +16,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
   const oldest = checkedSince(PERKS);
   return (
     <main className="page">
+      <SiteData lang={lang} />
       <PerkList>
         <h1 className="promise">
           <span><s className="was">{t("${n} a year.", { n: yearlyTotal(top) })}</s></span> <span>{t("$0 with your CUNY ID.")}</span>

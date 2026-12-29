@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import BoxHint from "@/components/BoxHint";
 import ClaimedCheckbox from "@/components/ClaimedCheckbox";
+import { Breadcrumbs } from "@/components/JsonLd";
 import CollegeRules from "@/components/CollegeRules";
 import FreeUntil from "@/components/FreeUntil";
 import GetIt from "@/components/GetIt";
@@ -30,6 +31,7 @@ export default function PerkPage({ perk, lang }: { perk: Perk; lang: Lang }) {
   const day = (iso: string) => shortDate(iso, lang);
   return (
     <main className="page perk-page space-y-8">
+      <Breadcrumbs lang={lang} name={t(perk.name)} path={`/perks/${perk.id}`} />
       <Link href={to("/")} className="link">
         {t("Back to all perks")}
       </Link>

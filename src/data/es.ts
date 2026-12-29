@@ -51,7 +51,6 @@ export const ES: Record<string, string> = {
   "Copied": "Copiado",
   "Send to a friend": "Enviar a un amigo",
   "Back to all perks": "Volver a todos los beneficios",
-  "Perks and discounts for {short} students": "Beneficios y descuentos para estudiantes de {short}",
   "Opening the official page…": "Abriendo la página oficial…",
   "Tap here if nothing happens": "Toca aquí si no pasa nada",
   "${n} a year.": "${n} al año.",
@@ -1041,4 +1040,10 @@ export const ES: Record<string, string> = {
   "School in NYC counts for getting a card": "Estudiar en NYC cuenta para sacar la tarjeta",
   "Get a full NYPL, Brooklyn or Queens library card": "Saca una tarjeta completa de la biblioteca NYPL, Brooklyn o Queens",
   "Reserve a pass on the Culture Pass site": "Reserva un pase en el sitio de Culture Pass",
+  "{name} is closed right now (for {school} students)": "{name} está cerrado por ahora (es para estudiantes de {school})",
+  "{name}: {value}, at some CUNY colleges": "{name}: {value}, en algunas universidades de CUNY",
+  "{name}: money {school} students can apply for": "{name}: dinero que estudiantes de {school} pueden solicitar",
+  "{name} ({value}): money {school} students can apply for": "{name} ({value}): dinero que estudiantes de {school} pueden solicitar",
+  "{n} perks": "{n} beneficios",
+  "for {name} students": "para estudiantes de {name}",
 };

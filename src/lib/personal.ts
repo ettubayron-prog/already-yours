@@ -41,7 +41,9 @@ export type Choice = CollegeId | "all" | "";
 export const parseCollege = (raw: string): Choice =>
   raw === "all" || COLLEGES.some((c) => c.id === raw) ? (raw as Choice) : "";
 
-export const parseClaimed = (raw: string): string[] => raw.split(",").filter(Boolean);
+// Perks that changed their id. A test fails if a rename in vercel.json is missing here.
+const RENAMED: Record<string, string> = { "microsoft-365-bmcc": "microsoft-365" };
+export const parseClaimed = (raw: string): string[] => [...new Set(raw.split(",").filter(Boolean).map((id) => RENAMED[id] ?? id))];
 export const toggleClaimed = (raw: string, id: string): string => {
   const ids = parseClaimed(raw);
   return (ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id]).join(",");
@@ -83,11 +85,21 @@ export function savingsText({ perYear, once }: ReturnType<typeof unlockedUsd>, t
   return parts.length ? t("{amounts} you don't pay", { amounts: parts.join(" + ") }) : t("Tap Got it? on what you already use");
 }
 
+// The message has to make sense to a friend who has never seen the site.
 export function shareText(p: Perk, t: T = english): string {
-  const school = collegeLabel(p.colleges === "all" || p.anyCuny ? "all" : p.colleges[0]);
+  const one = p.colleges !== "all" && !p.anyCuny ? (p.colleges.length === 1 ? p.colleges[0] : null) : "all";
   const name = t(p.name);
-  if (p.cost === "free" && !p.closed) return t("You can get {name} free as a {school} student", { name, school });
-  return t("{name} ({value}) for {school} students", { name, value: t(p.value), school });
+  const value = t(p.value);
+  const school = collegeLabel(one ?? "all");
+  if (p.closed) return t("{name} is closed right now (for {school} students)", { name, school });
+  if (!one) return t("{name}: {value}, at some CUNY colleges", { name, value });
+  if (p.cost === "grant")
+    return p.value === "Grant"
+      ? t("{name}: money {school} students can apply for", { name, school })
+      : t("{name} ({value}): money {school} students can apply for", { name, value, school });
+  const text = p.cost === "free" ? t("You can get {name} free as a {school} student", { name, school }) : t("{name} ({value}) for {school} students", { name, value, school });
+  // A condition that only repeats the college adds nothing.
+  return p.tag && !p.tag.includes(school) && p.tag !== "Any CUNY student" ? `${text} (${t(p.tag)})` : text;
 }
 
 // Same category, only perks this visitor can get.

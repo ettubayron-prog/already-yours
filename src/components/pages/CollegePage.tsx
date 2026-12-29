@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/JsonLd";
 import CollegeLists from "@/components/CollegeLists";
 import RememberCollege from "@/components/RememberCollege";
 import ShareButton from "@/components/ShareButton";
@@ -11,16 +12,17 @@ import { serverT } from "@/lib/server-t";
 
 export default function CollegePage({ id, lang }: { id: CollegeId; lang: Lang }) {
   const t = serverT(lang);
-  const { short } = collegeMeta(PERKS, id);
+  const { h1, short } = collegeMeta(PERKS, id, t);
   return (
     <main className="page space-y-10">
+      <Breadcrumbs lang={lang} name={short} path={`/college/${id}`} />
       <RememberCollege id={id} />
       <Link href={localePath(lang, "/")} className="link">
         {t("Back to all perks")}
       </Link>
       <CollegeLists id={id} />
       <div className="max-w-sm">
-        <ShareButton text={t("Perks and discounts for {short} students", { short })} url={`${SITE_URL}${localePath(lang, `/college/${id}`)}`} />
+        <ShareButton text={h1} url={`${SITE_URL}${localePath(lang, `/college/${id}`)}`} />
       </div>
     </main>
   );
