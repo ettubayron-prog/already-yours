@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import ClaimedCheckbox from "@/components/ClaimedCheckbox";
+import CollegeRules from "@/components/CollegeRules";
 import FreeUntil from "@/components/FreeUntil";
 import GetIt from "@/components/GetIt";
 import MoreLikeThis from "@/components/MoreLikeThis";
@@ -37,7 +38,7 @@ const keepRooms = (text: string) =>
 export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
   const perk = find((await params).id);
   if (!perk) notFound();
-  const who = perk.eligibility ?? [perk.tag ?? "CUNY students. The official page lists no other rules."];
+  const who = perk.eligibility ?? [perk.tag ?? "CUNY students"];
   return (
     <main className="page perk-page space-y-8">
       <Link href="/" className="link">
@@ -114,22 +115,18 @@ export default async function PerkPage({ params }: PageProps<"/perks/[id]">) {
       </section>
       {perk.keep && <Bullets title="How to keep it" items={perk.keep} />}
       {perk.ends && <Bullets title="What ends it or costs you" items={perk.ends} />}
+      {perk.atCollege && <CollegeRules rules={perk.atCollege} />}
       <section>
         <h2 className="group-title mb-2">Official source</h2>
-        <a href={perk.sourceUrl} className="link wrap-anywhere">
-          {new URL(perk.sourceUrl).hostname.replace(/^www\./, "")}
-        </a>
-        {perk.moreSources && (
-          <ul>
-            {perk.moreSources.map((u) => (
-              <li key={u}>
-                <a href={u} className="link wrap-anywhere">
-                  {u.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+        <ul>
+          {[perk.sourceUrl, ...(perk.moreSources ?? [])].map((u) => (
+            <li key={u}>
+              <a href={u} className="link wrap-anywhere">
+                {perk.moreSources ? u.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "") : new URL(u).hostname.replace(/^www\./, "")}
+              </a>
+            </li>
+          ))}
+        </ul>
         <p className="muted">
           Checked {shortDate(perk.lastVerified)}.{perk.expires && <> Expires {shortDate(perk.expires)}.</>}
         </p>

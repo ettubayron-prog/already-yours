@@ -50,6 +50,8 @@ export type Perk = {
   gets?: string[]; // exactly what the student receives
   keep?: string[]; // what the source says you must do to keep it
   ends?: string[]; // what ends it or costs you: lost benefits, fees, holds, taxes
+  nothingToKeep?: boolean; // internal: no rule exists, so the section stays hidden
+  atCollege?: Partial<Record<CollegeId, string[]>>; // rules that differ by college
   moreSources?: string[]; // other official https pages the text comes from
   howToClaim: string[];
   sourceUrl: string; // https only

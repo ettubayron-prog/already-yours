@@ -84,8 +84,9 @@ describe("validatePerks", () => {
   it("accepts paid and grant costs", () =>
     expect(v([ok({ cost: "paid", ...detail }), ok({ id: "b", cost: "grant", emoji: "💵", ...detail })])).toEqual([]));
   it("wants what you get and how to keep it on grants and loans", () => {
-    expect(v([ok({ cost: "grant" })]).join()).toContain("gets and keep");
-    expect(v([ok({ value: "Free loan", gets: ["x"] })]).join()).toContain("gets and keep");
+    expect(v([ok({ cost: "grant" })]).join()).toContain("needs gets");
+    expect(v([ok({ value: "Free loan", gets: ["x"] })]).join()).toContain("needs gets");
+    expect(v([ok({ cost: "grant", gets: ["x"], nothingToKeep: true })])).toEqual([]);
   });
   it("rejects an unknown cost", () => expect(v([bad({ cost: "cheap" })])[0]).toContain("cost"));
   it("rejects a shared emoji and an empty value", () => {

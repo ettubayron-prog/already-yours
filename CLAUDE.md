@@ -29,3 +29,4 @@
 - A list stub is gray until "Got it?"; marigold means "yours". The home hero stays marigold; health and emergency stubs stay gray. The "New" pill is only on the perk page. A filtered list is headed "Food 16" (gray count, sr-only ", 16 perks"). Read it before touching UI.
 - A list ticket has no blurb; the perk page shows it. A condition a student must know goes in `tag`, not only in `blurb`.
 - A perk page says what you get (`gets`) and what you must do to keep it (`keep`), from an official page. Leave `keep` out when no page states it.
+- Perk text is for a student: never "the page states". No amount: "Amount not published. Ask the office.", once per page. No rule to keep: set `nothingToKeep` (never shown). A fact goes in one section. College-only rules go in `atCollege`.

@@ -48,9 +48,13 @@ export function validatePerks(
     if (p.freeUntil !== undefined && !(p.cost === "unlisted" && isDate(p.freeUntil))) e("freeUntil must be a YYYY-MM-DD date on an unlisted perk");
     for (const c of p.also ?? []) if (c === p.category || !(CATEGORIES as readonly string[]).includes(c)) e(`bad extra category "${c}"`);
     // Money, loans and programs must say what you get and how to keep it (or that nothing is stated).
-    if ((p.cost === "grant" || p.cost === "paid" || /loan/i.test(p.value) || PROGRAMS.includes(p.id)) && !(p.gets && p.keep)) e("needs gets and keep");
+    if ((p.cost === "grant" || p.cost === "paid" || /loan/i.test(p.value) || PROGRAMS.includes(p.id)) && !(p.gets && (p.keep || p.nothingToKeep))) e("needs gets, and keep or nothingToKeep");
+    if (p.keep && p.nothingToKeep) e("has both keep and nothingToKeep");
     for (const list of [p.gets, p.keep, p.ends]) if (list && (!list.length || list.some(blank))) e("gets, keep and ends need text (omit them instead)");
     for (const u of p.moreSources ?? []) if (!u.startsWith("https://")) e("moreSources must be https");
+    const links = [p.sourceUrl, ...(p.moreSources ?? [])].map((u) => u.replace(/\/$/, ""));
+    if (new Set(links).size !== links.length) e("lists a source link twice");
+    for (const [c, lines] of Object.entries(p.atCollege ?? {})) if (!(p.colleges as string[]).includes(c) || !lines.length || lines.some(blank)) e(`bad college rules for "${c}"`);
     if (p.reopens !== undefined && !(p.closed && isDate(p.reopens))) e("reopens must be a YYYY-MM-DD date on a closed perk");
     if (!isDate(p.lastVerified)) e(`lastVerified "${p.lastVerified}" is not a valid YYYY-MM-DD date`);
     if (p.expires !== undefined) {
