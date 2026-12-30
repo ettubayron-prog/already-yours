@@ -9,11 +9,8 @@ const blank = (s: unknown) => typeof s !== "string" || s.trim() === "";
 
 const PROGRAMS = ["cuny-asap", "cuny-ace", "fair-fares-half-price-transit", "cuny-snap-help", "cuny-child-care"];
 
-export function validatePerks(
-  perks: Perk[],
-  portfolioUrl: string,
-  today: string = new Date().toISOString().slice(0, 10),
-): string[] {
+// Nothing here depends on the clock, so no date passing can stop a deploy.
+export function validatePerks(perks: Perk[], portfolioUrl: string): string[] {
   const errors: string[] = [];
   const seen = new Set<string>();
   const collegeIds = new Set<string>(COLLEGES.map((c) => c.id));
@@ -57,10 +54,7 @@ export function validatePerks(
     for (const [c, lines] of Object.entries(p.atCollege ?? {})) if (!(p.colleges as string[]).includes(c) || !lines.length || lines.some(blank)) e(`bad college rules for "${c}"`);
     if (p.reopens !== undefined && !(p.closed && isDate(p.reopens))) e("reopens must be a YYYY-MM-DD date on a closed perk");
     if (!isDate(p.lastVerified)) e(`lastVerified "${p.lastVerified}" is not a valid YYYY-MM-DD date`);
-    if (p.expires !== undefined) {
-      if (!isDate(p.expires)) e(`expires "${p.expires}" is not a valid YYYY-MM-DD date`);
-      else if (p.expires < today) e(`expired on ${p.expires}`);
-    }
+    if (p.expires !== undefined && !isDate(p.expires)) e(`expires "${p.expires}" is not a valid YYYY-MM-DD date`);
   }
   if (!isRealUrl(portfolioUrl)) errors.push("PORTFOLIO_URL is still a placeholder; set a real https:// URL in src/lib/config.ts");
   return errors;

@@ -1,5 +1,6 @@
 import { COLLEGES, type CollegeId } from "../data/colleges";
 import { filterPerks, openToAllCuny, sortPerks } from "./filter";
+import { english, type T } from "./i18n";
 import type { Perk } from "./types";
 
 // Saved only in this browser. The in-memory copy keeps the site working when storage is blocked.
@@ -14,6 +15,12 @@ export function read(key: string): string {
   } catch {
     return "";
   }
+}
+
+// For this visit only: a shared link shows its college without replacing the reader's saved one.
+export function preview(key: string, value: string): void {
+  memory.set(key, value);
+  listeners.forEach((f) => f());
 }
 
 export function write(key: string, value: string): void {
@@ -34,7 +41,9 @@ export type Choice = CollegeId | "all" | "";
 export const parseCollege = (raw: string): Choice =>
   raw === "all" || COLLEGES.some((c) => c.id === raw) ? (raw as Choice) : "";
 
-export const parseClaimed = (raw: string): string[] => raw.split(",").filter(Boolean);
+// Perks that changed their id. A test fails if a rename in vercel.json is missing here.
+const RENAMED: Record<string, string> = { "microsoft-365-bmcc": "microsoft-365" };
+export const parseClaimed = (raw: string): string[] => [...new Set(raw.split(",").filter(Boolean).map((id) => RENAMED[id] ?? id))];
 export const toggleClaimed = (raw: string, id: string): string => {
   const ids = parseClaimed(raw);
   return (ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id]).join(",");
@@ -70,16 +79,27 @@ export function unlockedUsd(perks: Perk[], claimed: string[]) {
   return { perYear: Math.round(perYear), once: Math.round(once) };
 }
 
-export function savingsText({ perYear, once }: ReturnType<typeof unlockedUsd>): string {
-  const parts = [perYear && `$${perYear} a year`, once && `$${once} one-time`].filter(Boolean);
+export function savingsText({ perYear, once }: ReturnType<typeof unlockedUsd>, t: T = english): string {
+  const parts = [perYear && t("${usd} a year", { usd: perYear }), once && t("${usd} one-time", { usd: once })].filter(Boolean);
   // Always one line of text, so claiming the first perk doesn't move the page.
-  return parts.length ? `${parts.join(" + ")} you don't pay` : "Tap Got it? on what you already use";
+  return parts.length ? t("{amounts} you don't pay", { amounts: parts.join(" + ") }) : t("Tap Got it? on what you already use");
 }
 
-export function shareText(p: Perk): string {
-  const school = collegeLabel(p.colleges === "all" || p.anyCuny ? "all" : p.colleges[0]);
-  if (p.cost === "free" && !p.closed) return `You can get ${p.name} free as a ${school} student`;
-  return `${p.name} (${p.value}) for ${school} students`;
+// The message has to make sense to a friend who has never seen the site.
+export function shareText(p: Perk, t: T = english): string {
+  const one = p.colleges !== "all" && !p.anyCuny ? (p.colleges.length === 1 ? p.colleges[0] : null) : "all";
+  const name = t(p.name);
+  const value = t(p.value);
+  const school = collegeLabel(one ?? "all");
+  if (p.closed) return t("{name} is closed right now (for {school} students)", { name, school });
+  if (!one) return t("{name}: {value}, at some CUNY colleges", { name, value });
+  if (p.cost === "grant")
+    return p.value === "Grant"
+      ? t("{name}: money {school} students can apply for", { name, school })
+      : t("{name} ({value}): money {school} students can apply for", { name, value, school });
+  const text = p.cost === "free" ? t("You can get {name} free as a {school} student", { name, school }) : t("{name} ({value}) for {school} students", { name, value, school });
+  // A condition that only repeats the college adds nothing.
+  return p.tag && !p.tag.includes(school) && p.tag !== "Any CUNY student" ? `${text} (${t(p.tag)})` : text;
 }
 
 // Same category, only perks this visitor can get.
@@ -90,3 +110,7 @@ export const moreLikeThis = (perks: Perk[], perk: Perk, college: Choice): Perk[]
 
 export const collegeLabel = (college: Choice): string =>
   COLLEGES.find((c) => c.id === college)?.short ?? "CUNY";
+
+// Is this line of a one-per-college list ("Hostos: ...") about the visitor's college?
+export const aboutCollege = (line: string, college: Choice): boolean =>
+  !!college && college !== "all" && [":", " ("].some((end) => line.startsWith(collegeLabel(college) + end));

@@ -113,7 +113,8 @@ export const PERKS: Perk[] = [
     ],
     "summary": "Review sessions for hard courses, led by a student who did well.",
     "howToClaim": [
-      "Call (212) 220-1383 or email lrc@bmcc.cuny.edu"
+      "Call (212) 220-1383 or email lrc@bmcc.cuny.edu",
+      "Or ask in person at the Learning Resource Center, 199 Chambers Street, Room S-510"
     ],
     "sourceUrl": "https://www.bmcc.cuny.edu/students/lrc/si/",
     "addedOn": "2026-12-18",
@@ -131,7 +132,7 @@ export const PERKS: Perk[] = [
     "cost": "free",
     "value": "Free",
     "emoji": "📰",
-    "keywords": "news, newspaper",
+    "keywords": "news, newspaper, nyt",
     "blurb": "NYT subscription",
     "eligibility": [
       "Students, faculty and staff with a cuny.edu or cuny.tv email"
@@ -354,13 +355,13 @@ export const PERKS: Perk[] = [
     "eligibility": [
       "CUNY students, faculty and staff"
     ],
-    "summary": "Free admission for CUNY.",
+    "summary": "A museum of American art at 99 Gansevoort Street.",
     "howToClaim": [
-      "Check whitney.org before you go"
+      "Book a ticket ahead at whitney.org (recommended)"
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28",
+    "lastVerified": "2026-12-29",
     "hours": "Closed Tuesdays"
   },
   {
@@ -456,16 +457,16 @@ export const PERKS: Perk[] = [
     "keywords": "date, things to do, weekend",
     "blurb": "Free museum entry",
     "eligibility": [
-      "CUNY students, faculty and staff",
-      "Thursday–Sunday, 11 am–5 pm"
+      "CUNY students, faculty and staff"
     ],
-    "summary": "Free admission in East Harlem.",
+    "summary": "Latin American and Caribbean art in East Harlem, with a focus on Puerto Rico.",
     "howToClaim": [
       "Check elmuseo.org before you go"
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-29",
+    "hours": "Thursday–Sunday, 11 a.m.–5 p.m."
   },
   {
     "id": "intrepid-free-cuny",
@@ -482,16 +483,16 @@ export const PERKS: Perk[] = [
     "keywords": "date, things to do, weekend",
     "blurb": "Sea, air, space museum",
     "eligibility": [
-      "CUNY students, faculty and staff",
-      "Daily, 10 am–5 pm"
+      "CUNY students, faculty and staff"
     ],
-    "summary": "Free admission for CUNY.",
+    "summary": "Sea, air and space museum at Pier 86 on West 46th Street.",
     "howToClaim": [
-      "Check intrepidmuseum.org before you go"
+      "Show your CUNY ID at the museum. The card must say Student or Faculty"
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-29",
+    "hours": "Daily 10 a.m.–5 p.m.; weekends to 6 p.m. April–September"
   },
   {
     "id": "jewish-museum-free-cuny",
@@ -506,13 +507,13 @@ export const PERKS: Perk[] = [
     "eligibility": [
       "CUNY students"
     ],
-    "summary": "Free entry to the Jewish Museum.",
+    "summary": "Art and Jewish culture, at 5th Avenue and 92nd Street.",
     "howToClaim": [
-      "Check thejewishmuseum.org before you go"
+      "Call 212-423-3200 to confirm it is free with your CUNY ID"
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28",
+    "lastVerified": "2026-12-29",
     "hours": "Closed Tuesday and Wednesday",
     "gets": [
       "Free for everyone Saturdays and select holidays"
@@ -529,16 +530,16 @@ export const PERKS: Perk[] = [
     "keywords": "date, things to do, weekend",
     "blurb": "Free museum entry",
     "eligibility": [
-      "CUNY students, faculty and staff",
-      "Open daily"
+      "CUNY students, faculty and staff"
     ],
-    "summary": "Free admission for CUNY.",
+    "summary": "Exhibits about New York City, at 5th Avenue and 103rd Street.",
     "howToClaim": [
       "Check mcny.org before you go"
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-29",
+    "hours": "Mon–Fri 10–5 (Wednesday to 9), weekends 10–6"
   },
   {
     "id": "museum-jewish-heritage-free-cuny",
@@ -553,13 +554,13 @@ export const PERKS: Perk[] = [
     "eligibility": [
       "CUNY students"
     ],
-    "summary": "Free admission in Battery Park City.",
+    "summary": "Jewish life before, during and after the Holocaust, in Battery Park City.",
     "howToClaim": [
-      "Check mjhnyc.org before you go"
+      "Bring a valid student ID"
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28",
+    "lastVerified": "2026-12-29",
     "hours": "Open Wednesday–Friday and Sunday; closed Monday and Tuesday"
   },
   {
@@ -598,13 +599,13 @@ export const PERKS: Perk[] = [
     "eligibility": [
       "CUNY students"
     ],
-    "summary": "Free entry to Poster House.",
+    "summary": "A museum of posters at 119 West 23rd Street.",
     "howToClaim": [
-      "Check posterhouse.org before you go"
+      "Show your CUNY ID at the Info Desk"
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28",
+    "lastVerified": "2026-12-29",
     "hours": "Closed Monday–Wednesday",
     "gets": [
       "Free for everyone Fridays and third Sunday of the month"
@@ -647,13 +648,13 @@ export const PERKS: Perk[] = [
     "eligibility": [
       "CUNY students plus one guest"
     ],
-    "summary": "Free admission to this SoHo art museum.",
+    "summary": "Art from queer perspectives, in SoHo.",
     "howToClaim": [
       "Check leslielohman.org before you go"
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28",
+    "lastVerified": "2026-12-29",
     "hours": "Wednesday–Sunday, noon–6 pm; closed major holidays"
   },
   {
@@ -710,7 +711,7 @@ export const PERKS: Perk[] = [
     "cost": "discount",
     "value": "$20/year",
     "emoji": "🎭",
-    "keywords": "date, things to do, weekend",
+    "keywords": "date, things to do, weekend, broadway, theater, shows",
     "blurb": "Discounted theater tickets",
     "eligibility": [
       "The entire CUNY community"
@@ -1024,14 +1025,14 @@ export const PERKS: Perk[] = [
     "emoji": "🥫",
     "keywords": "groceries, free food, hungry, pantry",
     "blurb": "Free groceries at Baruch",
-    "tag": "Reopens Jan 26",
+    "tag": "Any CUNY student",
     "eligibility": [
       "Currently enrolled CUNY students with valid CUNY ID",
       "While supplies last, per-student limits"
     ],
     "summary": "Free groceries for students from any CUNY college.",
     "howToClaim": [
-      "Closed for winter 2027 while it moves; reopens Tuesday, January 26",
+      "Closed for winter 2027 while it moves. Reopening is set for Tuesday, January 26",
       "New location and hours: @baruch_foodpantry on Instagram",
       "Then fill out the online appointment form and bring your CUNY ID"
     ],
@@ -1039,7 +1040,7 @@ export const PERKS: Perk[] = [
     "phone": "646-312-4570",
     "sourceUrl": "https://studentaffairs.baruch.cuny.edu/dean-of-students/bearcat-food-pantry/",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28",
+    "lastVerified": "2026-12-29",
     "hours": "Appointment only; closed on college holidays and closures"
   },
   {
@@ -1467,7 +1468,7 @@ export const PERKS: Perk[] = [
     "closed": true,
     "reopens": "2027-01-11",
     "blurb": "$20/hour paid summer internship",
-    "tag": "Applications open Jan 11",
+    "tag": "Ages 18–24",
     "eligibility": [
       "Ages 18–24, enrolled undergraduate, 2.0+ GPA",
       "No prior paid internship in college",
@@ -1475,12 +1476,13 @@ export const PERKS: Perk[] = [
     ],
     "summary": "A paid summer internship at NYC nonprofits or government.",
     "howToClaim": [
+      "Fill out the interest form to get the application link by email",
       "Apply from January 11, 2027 for Summer 2027",
       "Questions: css.careerlaunch@qc.cuny.edu, 718-570-0566"
     ],
     "sourceUrl": "https://www.qc.cuny.edu/academics/ee/?p=17832",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28",
+    "lastVerified": "2026-12-29",
     "gets": [
       "$20 an hour before taxes",
       "19 hours a week for 8 weeks, early July to mid August, including one week of training"
@@ -1616,11 +1618,11 @@ export const PERKS: Perk[] = [
     ],
     "summary": "Budgeting, credit, savings, debt and bank accounts.",
     "howToClaim": [
-      "Ask Hostos One Stop Resource Center for an appointment"
+      "Ask the Hostos One Stop Resource Center to book you with a financial counselor"
     ],
     "sourceUrl": "https://hostos.cuny.edu/Programs/One-Stop-Resource-Center/FREE-Financial-Info",
     "addedOn": "2026-12-18",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-29"
   },
   {
     "id": "cuny-citizenship-now",
@@ -2086,14 +2088,14 @@ export const PERKS: Perk[] = [
     "eligibility": [
       "Currently enrolled, any immigration status"
     ],
-    "summary": "Emergency help at Guttman.",
+    "summary": "A grant for rent, utilities and other costs you cannot cover.",
     "howToClaim": [
       "Complete the Online Universal Student Application",
       "Send the documents they email you"
     ],
     "sourceUrl": "https://guttman.cuny.edu/students/connect-center/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-28",
+    "lastVerified": "2026-12-29",
     "gets": [
       "Can help with rent, utilities, childcare, medical bills and books. Amount not published. Ask the office.",
       "You do not repay it. Most of the time it is paid straight to whoever you owe"
@@ -2143,20 +2145,22 @@ export const PERKS: Perk[] = [
       "Any citizenship status",
       "Apply for Fall or Spring"
     ],
-    "summary": "Emergency help at LaGuardia.",
+    "summary": "Grants for rent and other costs you cannot cover.",
     "howToClaim": [
       "Open the Basic Needs Grant Application on the LaGuardia CARES page",
+      "For the Petrie grant, use the Petrie Emergency Assistance Application on the same page",
       "Send the documents listed for your expense"
     ],
     "sourceUrl": "https://www.laguardia.edu/cares/",
     "addedOn": "2026-12-23",
-    "lastVerified": "2026-12-28",
+    "lastVerified": "2026-12-29",
     "gets": [
-      "$100 to $3,000 for rent, transit, childcare, books, bills or medical costs",
-      "Not covered: tuition"
+      "Basic Needs Grant: rent, transit, childcare, tuition, books, fees, uniforms, utilities, phone, internet and medical costs. Amount not published. Ask the office.",
+      "Petrie grant: $100 to $3,000 for a personal emergency, not for tuition. You need to be in good academic standing"
     ],
     "ends": [
-      "If you got awards two academic years in a row, you cannot get another"
+      "If you got awards two academic years in a row, you cannot get another",
+      "You must be registered for classes when the committee reviews your application"
     ],
     "nothingToKeep": true
   },
@@ -2495,11 +2499,11 @@ export const PERKS: Perk[] = [
     "howToClaim": [
       "Meet the requirements on the Student Emergency Fund page",
       "Apply there, then meet with the Dean of Students office",
-      "Not reviewed in Winter 2027; reopens Jan 27, 2027"
+      "Requests are not reviewed in Winter 2027. Reopening is set for Jan 27, 2027"
     ],
     "sourceUrl": "https://studentaffairs.baruch.cuny.edu/dean-of-students/emergencyfunds/",
     "addedOn": "2026-12-28",
-    "lastVerified": "2026-12-28",
+    "lastVerified": "2026-12-29",
     "gets": [
       "Amount not published. Ask the office.",
       "Not covered: tuition or college debts"
@@ -2911,7 +2915,10 @@ export const PERKS: Perk[] = [
     ],
     "sourceUrl": "https://globalsearch.cuny.edu/CFGlobalSearchTool/search.jsp",
     "addedOn": "2026-12-28",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-28",
+    "eligibility": [
+      "CUNY students registering for classes"
+    ]
   },
   {
     "id": "cuny-transfer-fee-waiver",
@@ -2919,7 +2926,7 @@ export const PERKS: Perk[] = [
     "category": "Money & careers",
     "colleges": "all",
     "cost": "free",
-    "value": "$70 waived",
+    "value": "No fee",
     "emoji": "🔀",
     "keywords": "transfer, application, money",
     "tag": "Transfer with no gap",
@@ -3026,11 +3033,15 @@ export const PERKS: Perk[] = [
     "summary": "New York City's photo ID card.",
     "howToClaim": [
       "Check the documents IDNYC accepts",
+      "Book an appointment online or call 311; some centers take walk-ins",
       "Apply with proof of identity and NYC residency"
+    ],
+    "ends": [
+      "Replacing a lost or stolen card costs $10; ask for a hardship waiver if you cannot pay"
     ],
     "sourceUrl": "https://www.nyc.gov/site/idnyc/frequently-asked-questions/frequently-asked-questions.page",
     "addedOn": "2026-12-28",
-    "lastVerified": "2026-12-28"
+    "lastVerified": "2026-12-29"
   },
   {
     "id": "culture-pass",

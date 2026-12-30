@@ -14,7 +14,11 @@ export const overdue = (perks: { id: string; lastVerified: string }[], today: st
 export const reopening = (perks: { id: string; closed?: boolean; reopens?: string }[], today: string) =>
   perks.filter((p) => p.closed && p.reopens && (Date.parse(p.reopens) - Date.parse(today)) / 86_400_000 <= 7);
 
-export function report(results: (Result & { url: string; ids: string[] })[], late: { id: string; lastVerified: string }[] = [], soon: { id: string; reopens?: string }[] = []) {
+// Offers and deadlines that ran out, or will within two weeks: a person updates or removes them.
+export const ending = <T extends { last: string }>(items: T[], today: string): T[] =>
+  items.filter((x) => (Date.parse(x.last) - Date.parse(today)) / 86_400_000 <= 14);
+
+export function report(results: (Result & { url: string; ids: string[] })[], late: { id: string; lastVerified: string }[] = [], soon: { id: string; reopens?: string }[] = [], over: { id: string; last: string }[] = [], today = "") {
   const lines = (kind: "broken" | "check") =>
     results.filter((r) => classify(r) === kind).map((r) => `- ${r.url} (${r.status ?? r.error}): ${r.ids.join(", ")}`);
   const broken = lines("broken");
@@ -24,6 +28,7 @@ export function report(results: (Result & { url: string; ids: string[] })[], lat
     check.length ? `## Check by hand\nThese blocked the checker or timed out.\n${check.join("\n")}` : "",
     late.length ? `## Overdue\nNot checked by a person in over 35 days.\n${late.map((p) => `- ${p.id} (last checked ${p.lastVerified})`).join("\n")}` : "",
     soon.length ? `## Reopening\nOpen the official page. If it is open again, remove \`closed\` and \`reopens\`.\n${soon.map((p) => `- ${p.id} (${p.reopens})`).join("\n")}` : "",
+    over.length ? `## Expired or ending within 14 days\nThe site hides these by itself. Update or remove them.\n${over.map((x) => `- ${x.id} (${x.last < today ? "ended" : "ends"} ${x.last})`).join("\n")}` : "",
   ].filter(Boolean).join("\n\n");
-  return { broken: broken.length, overdue: late.length, reopening: soon.length, body };
+  return { broken: broken.length, overdue: late.length, reopening: soon.length, ending: over.length, body };
 }

@@ -101,8 +101,9 @@ h2[tabindex="-1"]:focus { outline: none; }
 
   @media (min-width: 40rem) {
     .tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .hero { gap: 1.75rem; padding-block: 2.5rem 2rem; }
-    .block { margin-top: 8rem; }
+    /* A wide screen has no fold to fill: stretched to full height, the hero left a blank screen under it. */
+    .hero { min-height: 0; gap: 1.75rem; padding-block: 4rem 0; }
+    .block { margin-top: 6rem; }
   }
   @media (min-width: 64rem) {
     .tickets { grid-template-columns: repeat(3, minmax(0, 1fr)); }

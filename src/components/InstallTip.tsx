@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { useT } from "./Lang";
 
 const KEY = "install-tip-dismissed";
 
@@ -19,16 +20,17 @@ const subscribe = () => () => {};
 export default function InstallTip() {
   const wanted = useSyncExternalStore(subscribe, wantsTip, () => false);
   const [dismissed, setDismissed] = useState(false);
+  const { t } = useT();
 
   if (!wanted || dismissed) return null;
   return (
     <div className="column mt-10 flex items-center gap-2 rounded-2xl bg-(--gray) pl-4">
       <p className="flex-1 py-2">
-        <b>Add to your home screen:</b> Share → Add to Home Screen
+        <b>{t("Add to your home screen:")}</b> {t("Share → Add to Home Screen")}
       </p>
       <button
         type="button"
-        aria-label="Dismiss"
+        aria-label={t("Dismiss")}
         onClick={() => {
           setDismissed(true);
           try {

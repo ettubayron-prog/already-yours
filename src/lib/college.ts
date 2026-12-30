@@ -1,5 +1,6 @@
 import { COLLEGES, type CollegeId } from "../data/colleges";
 import { openToAllCuny } from "./filter";
+import { english, type T } from "./i18n";
 import { available } from "./personal";
 import type { Perk } from "./types";
 
@@ -10,16 +11,18 @@ export function collegePerks(perks: Perk[], id: CollegeId) {
   return { own: all.filter(isOwn), cuny: all.filter((p) => !isOwn(p)) };
 }
 
-export function collegeMeta(perks: Perk[], id: CollegeId) {
+export function collegeMeta(perks: Perk[], id: CollegeId, t: T = english) {
   const { name, short } = COLLEGES.find((c) => c.id === id)!;
   const { own, cuny } = collegePerks(perks, id);
-  const h1 = `${own.length + cuny.length} perks and discounts for ${short} students`;
-  const split = own.length ? `${own.length} from ${short} and ${cuny.length} CUNY-wide` : `no ${short}-only perks listed yet, all ${cuny.length} are CUNY-wide`;
+  const h1 = t("{n} perks and discounts for {short} students", { n: own.length + cuny.length, short });
+  const split = own.length
+    ? t("{own} from {short} and {cuny} CUNY-wide", { own: own.length, short, cuny: cuny.length })
+    : t("no {short}-only perks listed yet, all {cuny} are CUNY-wide", { short, cuny: cuny.length });
   return {
     name,
     short,
     h1,
-    title: `${short} student perks and discounts | Already Yours`,
+    title: t("{short} student perks and discounts | Already Yours", { short }),
     description: `${h1} (${name}): ${split}.`,
   };
 }

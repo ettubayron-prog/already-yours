@@ -11,8 +11,10 @@ permissions:
 
 jobs:
   screenshots:
-    runs-on: macos-latest
-    timeout-minutes: 10
+    # Not macOS: hosted macOS runners queue for 5 to 10 minutes and sometimes never start (Dec 25 and 26, 2026).
+    # The work itself takes under a minute, so anything past the timeout is stuck.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,8 +24,18 @@ jobs:
       - run: npm ci
       - run: npm install --no-save playwright@1.56.1
       - run: npx playwright install --with-deps chromium
+      # Stands in for Apple's font, which Linux does not have.
+      - run: sudo apt-get install -y fonts-inter
       - run: node scripts/screenshots.mjs
+      # On a branch, keep the pictures to look at instead of committing them.
+      - if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: press
+          path: public/press
+          retention-days: 7
       - name: Commit only if a screenshot changed
+        if: github.ref == 'refs/heads/main'
         run: |
           git add public/press
           if git diff --cached --quiet; then echo "No change"; exit 0; fi

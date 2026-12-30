@@ -4,10 +4,12 @@ import { startTransition, useState } from "react";
 import { byCategory, shownCount } from "@/lib/needs";
 import type { Category, Perk } from "@/lib/types";
 import PerkCard from "./PerkCard";
+import { useT } from "./Lang";
 
 // Extra tickets stay in the page (hidden), so their links are still in the static HTML.
 export default function GroupedPerks({ perks }: { perks: Perk[] }) {
   const [open, setOpen] = useState<Category[]>([]);
+  const { t } = useT();
   return (
     <>
       {byCategory(perks).map(({ category, perks: group }) => {
@@ -15,7 +17,7 @@ export default function GroupedPerks({ perks }: { perks: Perk[] }) {
         return (
           <section key={category} className="space-y-3">
             <h3 className="group-title">
-              {category} <span className="count">({group.length})</span>
+              {t(category)} <span className="count">({group.length})</span>
             </h3>
             <ul className="tickets">
               {group.map((p, i) => (
@@ -24,8 +26,8 @@ export default function GroupedPerks({ perks }: { perks: Perk[] }) {
             </ul>
             {group.length > shownCount(group.length) && (
               <button type="button" className="btn-text" aria-expanded={all} onClick={() => startTransition(() => setOpen(all ? open.filter((c) => c !== category) : [...open, category]))}>
-                {all ? "Show fewer" : `Show all ${group.length}`}
-                <span className="sr-only"> in {category}</span>
+                {all ? t("Show fewer") : t("Show all {n}", { n: group.length })}
+                <span className="sr-only"> {t("in {category}", { category: t(category) })}</span>
               </button>
             )}
           </section>

@@ -3,9 +3,9 @@ import { noAccents, SPANISH } from "./spanish";
 import { CATEGORIES, type Category, type CollegeId, type Perk } from "./types";
 
 // A match starts at the start of a word. Spaces and hyphens don't count ("metro card" = "metrocard").
-const split = (s: string) => s.toLowerCase().split(/[\s-]+/).filter(Boolean);
+const split = (s: string) => noAccents(s.toLowerCase()).split(/[\s-]+/).filter(Boolean);
 const FILLER = new Set(["for", "at", "in", "the", "a", "and", "of", "to", "my", "i", "need", "near", "me"]);
-const queryWords = (text: string) => {
+export const queryWords = (text: string) => {
   const words = split(text);
   const rest = words.filter((w) => !FILLER.has(w));
   return rest.length ? rest : words;
@@ -68,9 +68,7 @@ export const isNew = (p: Perk, today: string): boolean => {
   return p.addedOn > LAUNCH && days >= 0 && days <= 30;
 };
 
-// "2026-12-19" -> "Dec 19"
-export const shortDate = (iso: string): string =>
-  new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+export { shortDate } from "./dates";
 
 // The oldest date, so "checked since" is true for every perk.
 export const checkedSince = (perks: Perk[]): string => perks.map((p) => p.lastVerified).sort()[0] ?? "";

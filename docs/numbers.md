@@ -2,6 +2,8 @@
 
 Fill in one row on the 1st of each month, for the month that just ended. Vercel > already-yours > Analytics. The free plan only guarantees one month of data.
 
+What each number means, and what you may claim from it: [metrics.md](metrics.md).
+
 - **Visitors, page views:** the totals at the top.
 - **Top 5 perks:** the five `/go/...` paths with the most views ("Get mine" taps).
 - **Top sources:** the `/from/...` paths and the referrers.
