@@ -1,5 +1,7 @@
-import { COLLEGES, type CollegeId } from "@/data/colleges";
-import { collegeImage } from "@/lib/og";
+import { COLLEGES } from "@/data/colleges";
+import { PERKS } from "@/data/perks";
+import { ogImage } from "@/lib/og";
+import { available } from "@/lib/personal";
 
 export const dynamic = "force-static";
 export const alt = "Perks and discounts for students at this CUNY college";
@@ -11,5 +13,7 @@ export function generateStaticParams() {
 }
 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
-  return collegeImage((await params).id as CollegeId, "en");
+  const { id } = await params;
+  const college = COLLEGES.find((c) => c.id === id)!;
+  return ogImage(`${available(PERKS, college.id).length} perks`, `for ${college.name} students`);
 }

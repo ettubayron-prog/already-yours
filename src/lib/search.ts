@@ -4,7 +4,6 @@ import { filterPerks, queryWords } from "./filter";
 import { NEEDS } from "./needs";
 import { noAccents, SPANISH } from "./spanish";
 import type { Perk } from "./types";
-import type { T } from "./i18n";
 
 // Slang, phrases and other languages, turned into words the list uses. Longer phrases come first.
 const SAY: [RegExp, string][] = [
@@ -152,7 +151,3 @@ export function closestNeeds(text: string) {
     .slice(0, 3)
     .map(([n]) => n);
 }
-
-// Searching in Spanish reads the Spanish text as well as the English. Cards show none of the fields changed here.
-export const withTranslation = (perks: Perk[], t: T): Perk[] =>
-  perks.map((p) => ({ ...p, blurb: `${p.blurb} ${t(p.blurb)}`, summary: `${p.summary} ${t(p.summary)}`, keywords: `${p.keywords ?? ""}, ${t(p.name)}, ${t(p.category)}` }));

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import GoPage from "@/components/pages/GoPage";
+import Redirect from "@/components/Redirect";
 import { PERKS } from "@/data/perks";
 
 export const dynamicParams = false;
@@ -14,5 +14,16 @@ export default async function Go({ params }: PageProps<"/go/[id]">) {
   const { id } = await params;
   const perk = PERKS.find((p) => p.id === id);
   if (!perk) notFound();
-  return <GoPage to={perk.sourceUrl} lang="en" />;
+  return (
+    <main className="px-4 py-10 text-center">
+      <Redirect to={perk.sourceUrl} />
+      <noscript>
+        <meta httpEquiv="refresh" content={`0;url=${perk.sourceUrl}`} />
+      </noscript>
+      <p>Opening the official page…</p>
+      <a href={perk.sourceUrl} className="link">
+        Tap here if nothing happens
+      </a>
+    </main>
+  );
 }

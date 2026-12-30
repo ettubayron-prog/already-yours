@@ -1,6 +1,5 @@
 import { COLLEGES, type CollegeId } from "../data/colleges";
 import { filterPerks, openToAllCuny, sortPerks } from "./filter";
-import { english, type T } from "./i18n";
 import type { Perk } from "./types";
 
 // Saved only in this browser. The in-memory copy keeps the site working when storage is blocked.
@@ -79,27 +78,22 @@ export function unlockedUsd(perks: Perk[], claimed: string[]) {
   return { perYear: Math.round(perYear), once: Math.round(once) };
 }
 
-export function savingsText({ perYear, once }: ReturnType<typeof unlockedUsd>, t: T = english): string {
-  const parts = [perYear && t("${usd} a year", { usd: perYear }), once && t("${usd} one-time", { usd: once })].filter(Boolean);
+export function savingsText({ perYear, once }: ReturnType<typeof unlockedUsd>): string {
+  const parts = [perYear && `$${perYear} a year`, once && `$${once} one-time`].filter(Boolean);
   // Always one line of text, so claiming the first perk doesn't move the page.
-  return parts.length ? t("{amounts} you don't pay", { amounts: parts.join(" + ") }) : t("Tap Got it? on what you already use");
+  return parts.length ? `${parts.join(" + ")} you don't pay` : "Tap Got it? on what you already use";
 }
 
 // The message has to make sense to a friend who has never seen the site.
-export function shareText(p: Perk, t: T = english): string {
+export function shareText(p: Perk): string {
   const one = p.colleges !== "all" && !p.anyCuny ? (p.colleges.length === 1 ? p.colleges[0] : null) : "all";
-  const name = t(p.name);
-  const value = t(p.value);
   const school = collegeLabel(one ?? "all");
-  if (p.closed) return t("{name} is closed right now (for {school} students)", { name, school });
-  if (!one) return t("{name}: {value}, at some CUNY colleges", { name, value });
-  if (p.cost === "grant")
-    return p.value === "Grant"
-      ? t("{name}: money {school} students can apply for", { name, school })
-      : t("{name} ({value}): money {school} students can apply for", { name, value, school });
-  const text = p.cost === "free" ? t("You can get {name} free as a {school} student", { name, school }) : t("{name} ({value}) for {school} students", { name, value, school });
+  if (p.closed) return `${p.name} is closed right now (for ${school} students)`;
+  if (!one) return `${p.name}: ${p.value}, at some CUNY colleges`;
+  if (p.cost === "grant") return `${p.name}${p.value === "Grant" ? "" : ` (${p.value})`}: money ${school} students can apply for`;
+  const text = p.cost === "free" ? `You can get ${p.name} free as a ${school} student` : `${p.name} (${p.value}) for ${school} students`;
   // A condition that only repeats the college adds nothing.
-  return p.tag && !p.tag.includes(school) && p.tag !== "Any CUNY student" ? `${text} (${t(p.tag)})` : text;
+  return p.tag && !p.tag.includes(school) && p.tag !== "Any CUNY student" ? `${text} (${p.tag})` : text;
 }
 
 // Same category, only perks this visitor can get.

@@ -23,6 +23,21 @@
       "permanent": true
     },
     {
+      "source": "/es",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/es/:path*",
+      "destination": "/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/remind/:name.es.ics",
+      "destination": "/remind/:name.ics",
+      "permanent": false
+    },
+    {
       "source": "/perks/microsoft-365-bmcc",
       "destination": "/perks/microsoft-365",
       "permanent": true

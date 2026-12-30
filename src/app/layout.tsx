@@ -21,8 +21,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Runs before first paint, so a saved college never flashes the chooser. */}
         <script dangerouslySetInnerHTML={{ __html: `try{localStorage.getItem("college")&&(document.documentElement.dataset.college="saved")}catch{}` }} />
-        {/* A student who chose Spanish opens the app in Spanish. Nobody is moved there without choosing it. */}
-        <script dangerouslySetInnerHTML={{ __html: `try{var p=location.pathname;(p==="/"||p==="/app")&&localStorage.getItem("lang")==="es"&&location.replace("/es"+(p==="/"?"":p)+location.search)}catch{}` }} />
       </head>
       <body className="flex min-h-screen flex-col">
         <Header />

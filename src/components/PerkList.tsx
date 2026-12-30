@@ -7,7 +7,7 @@ import { sortPerks } from "@/lib/filter";
 import { headlinePerks, NEEDS, type NeedId } from "@/lib/needs";
 import { available, yearlyTotal } from "@/lib/personal";
 import { countNoResults } from "@/lib/count";
-import { closestNeeds, searchPerks, withTranslation } from "@/lib/search";
+import { closestNeeds, searchPerks } from "@/lib/search";
 import BoxHint from "./BoxHint";
 import CollegePrompt from "./CollegePrompt";
 import Deadlines from "./Deadlines";
@@ -18,7 +18,6 @@ import SuggestButton from "./SuggestButton";
 import WinterNotice from "./WinterNotice";
 import { useCollege, useDay } from "./usePersonal";
 import useView, { startingView } from "./useView";
-import { useT } from "./Lang";
 
 const SORTED = sortPerks(PERKS);
 
@@ -29,7 +28,6 @@ const counted = new Set<string>();
 
 export default function PerkList({ children }: { children: ReactNode }) {
   const [start] = useState(startingView);
-  const { t, lang } = useT();
   const [text, setText] = useState(start.q);
   const [need, setNeed] = useState<NeedId | "">(start.need);
   const search = useRef<HTMLInputElement>(null);
@@ -43,8 +41,7 @@ export default function PerkList({ children }: { children: ReactNode }) {
   const today = useDay();
   const perks = current(SORTED, today);
   const wanted = NEEDS.find((n) => n.id === need);
-  const pool = lang === "es" ? withTranslation(perks, t) : perks;
-  const matches = searchPerks(pool, text, college).filter((p) => !wanted || wanted.match(p));
+  const matches = searchPerks(perks, text, college).filter((p) => !wanted || wanted.match(p));
   const results = matches.filter((p) => !p.closed);
   // Hungry comes before thrifty: free food ahead of discounts.
   if (need === "food") results.sort((a, b) => Number(a.cost !== "free") - Number(b.cost !== "free"));
@@ -81,7 +78,7 @@ export default function PerkList({ children }: { children: ReactNode }) {
         <div className="shortcuts">
           {URGENT.map((n) => (
             <button key={n.id} type="button" className="btn" onClick={() => jump(n.id)}>
-              {t(n.label)}
+              {n.label}
             </button>
           ))}
         </div>
@@ -97,11 +94,11 @@ export default function PerkList({ children }: { children: ReactNode }) {
 
       <div id="find" className="block column space-y-4">
         <section aria-labelledby="need-q" className="space-y-4">
-          <h2 id="need-q" className="section-title text-center">{t("What do you need?")}</h2>
+          <h2 id="need-q" className="section-title text-center">What do you need?</h2>
           <div className="needs">
             {NEEDS.map((n) => (
               <button key={n.id} type="button" className="chip" aria-pressed={need === n.id} onClick={() => startTransition(() => setNeed(need === n.id ? "" : n.id))}>
-                {t(n.label)}
+                {n.label}
               </button>
             ))}
           </div>
@@ -110,8 +107,8 @@ export default function PerkList({ children }: { children: ReactNode }) {
           <input
             ref={search}
             type="search"
-            aria-label={t("Search perks")}
-            placeholder={t("Try: laptop, food")}
+            aria-label="Search perks"
+            placeholder="Try: laptop, food"
             value={text}
             onChange={(e) => setText(e.target.value)}
             className="field pr-12 [&::-webkit-search-cancel-button]:appearance-none"
@@ -119,7 +116,7 @@ export default function PerkList({ children }: { children: ReactNode }) {
           {text && (
             <button
               type="button"
-              aria-label={t("Clear search")}
+              aria-label="Clear search"
               onClick={() => {
                 setText("");
                 search.current?.focus();
@@ -137,10 +134,10 @@ export default function PerkList({ children }: { children: ReactNode }) {
         {filtering ? (
           <section className="space-y-3">
             <h2 tabIndex={-1} aria-live="polite" aria-atomic="true" className="section-title">
-              {t(wanted?.label ?? "Results")}
+              {wanted?.label ?? "Results"}
               <span aria-hidden className="count"> {results.length}</span>
               <span className="sr-only">
-                {t(results.length === 1 ? ", {n} perk" : ", {n} perks", { n: results.length })}
+                , {results.length} {results.length === 1 ? "perk" : "perks"}
               </span>
             </h2>
             {/* Jumping to the results skips the question above, so it moves down here with them. */}
@@ -148,13 +145,11 @@ export default function PerkList({ children }: { children: ReactNode }) {
             {need === "food" && <WinterNotice />}
             {matches.length === 0 ? (
               <>
-                <p>
-                  {text.trim() ? t("Nothing for '{text}' yet.", { text: text.trim() }) : t("Nothing here yet.")} {t("These may help:")}
-                </p>
+                <p>{text.trim() ? `Nothing for '${text.trim()}' yet.` : "Nothing here yet."} These may help:</p>
                 <div className="needs">
                   {closestNeeds(text).map((n) => (
                     <button key={n.id} type="button" className="chip" onClick={() => jump(n.id)}>
-                      {t(n.label)}
+                      {n.label}
                     </button>
                   ))}
                 </div>
@@ -171,7 +166,7 @@ export default function PerkList({ children }: { children: ReactNode }) {
         ) : (
           <>
             <section className="space-y-3">
-              <h2 className="section-title text-center">{t("The rest of that ${n}", { n: yearlyTotal(headlinePerks(PERKS)) })}</h2>
+              <h2 className="section-title text-center">The rest of that ${yearlyTotal(headlinePerks(PERKS))}</h2>
               <ul className="tickets pair">
                 {others.map((p) => (
                   <PerkCard key={p.id} perk={p} />
@@ -180,14 +175,14 @@ export default function PerkList({ children }: { children: ReactNode }) {
             </section>
             <Progress />
             <section className="space-y-5">
-              <h2 className="section-title text-center">{t("All {n} perks", { n: mine.length })}</h2>
+              <h2 className="section-title text-center">All {mine.length} perks</h2>
               <GroupedPerks perks={mine} />
             </section>
           </>
         )}
         {closed.length > 0 && (
           <details>
-            <summary className="min-h-11 cursor-pointer content-center font-semibold">{t("Closed or reopening ({n})", { n: closed.length })}</summary>
+            <summary className="min-h-11 cursor-pointer content-center font-semibold">Closed or reopening ({closed.length})</summary>
             <ul className="tickets">
               {closed.map((p) => (
                 <PerkCard key={p.id} perk={p} morph />

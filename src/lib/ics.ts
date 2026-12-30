@@ -1,4 +1,3 @@
-import { english, type T } from "./i18n";
 import type { Perk } from "./types";
 
 const esc = (s: string) => s.replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n");
@@ -26,6 +25,6 @@ const event = (uid: string, stamp: string, date: string, summary: string, descri
   ].join("\r\n");
 
 // All-day calendar event. The source names no exact opening day, so it says "check", not "opens".
-export function reminderIcs(p: Perk & { remind: string }, url: string, t: T = english): string {
-  return event(`${p.id}-${p.remind}`, p.lastVerified, p.remind, t("Check if applications opened: {name}", { name: t(p.name) }), `${t(p.howToClaim[0])}. ${url}`);
+export function reminderIcs(p: Perk & { remind: string }, url: string): string {
+  return event(`${p.id}-${p.remind}`, p.lastVerified, p.remind, `Check if applications opened: ${p.name}`, `${p.howToClaim[0]}. ${url}`);
 }

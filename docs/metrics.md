@@ -14,7 +14,6 @@ Sources: [limits](https://vercel.com/docs/analytics/limits-and-pricing), [privac
 | Other official links | Pages, paths starting `/out/` | "Official source", "See official page" and deadline links that were tapped. |
 | Searches with no results | Pages, `/no-results` | How many searches found nothing. The words are never sent, so you cannot see what was searched. |
 | College picked | Pages, paths starting `/picked/` | Taps on a college in the chooser. `/picked/all` is "Skip" or "All colleges". One person can tap several. |
-| Spanish use | Pages, paths starting `/es` | How much the Spanish version is read. |
 | Home screen opens | Pages, `/app` | Opened from the icon on a phone's home screen. |
 | Where people came from | Referrers, and paths starting `/from/` | Sites that linked here, and the tagged links you shared. |
 

@@ -18,10 +18,10 @@
 
 ## Where things live
 
-- Perks `src/data/perks.ts`, Spanish `src/data/es.ts`, deadlines `src/data/deadlines.ts`.
-- Pages: `src/components/pages/` (shared), routes in `src/app/` and `src/app/es/`.
+- Perks `src/data/perks.ts`, deadlines `src/data/deadlines.ts`.
+- Pages in `src/app/`, shared pieces in `src/components/`.
 - Dates `src/lib/dates.ts` (New York day), search `src/lib/search.ts` + `search-queries.ts`, address `url.ts`, saved marks `personal.ts`, analytics `count.ts`, offline `public/sw.js`.
-- `docs/`: decisions, metrics, needs-check, spanish-review, monthly checklist.
+- `docs/`: decisions, metrics, needs-check, monthly checklist.
 
 ## Lessons
 - Eligibility labels ("X only") must cite a source: the perk's `sourceUrl` has to state the restriction.
@@ -53,8 +53,8 @@
 - A list ticket has no blurb; the perk page shows it. A condition a student must know goes in `tag`, not only in `blurb`.
 - A perk page says what you get (`gets`) and what you must do to keep it (`keep`), from an official page. Leave `keep` out when no page states it.
 - Perk text is for a student: never "the page states". No amount: "Amount not published. Ask the office.", once per page. No rule to keep: set `nothingToKeep` (never shown). A fact goes in one section. College-only rules go in `atCollege`.
-- Every new sentence on screen needs Spanish in `es.ts`, keyed by the English. Do not match translations by line number: adding sentences shifted every one once.
-- Keep one root layout. Two (route groups) broke share images and the 404; `scripts/lang.mjs` sets `lang="es"` instead.
+- The Spanish version is parked on the `spanish-version` branch and may return. Keep its old addresses as temporary redirects in `vercel.json`. Search still takes Spanish words (`src/lib/spanish.ts`).
+- Keep one root layout. Two (route groups) broke share images and the 404.
 - `ShareButton` adds a colon after `shareText`, so the message must not end with a period.
 - Check a perk's id in `perks.ts` before testing its page: a wrong id looks like a bug (React #418 on the 404).
 - The analytics script ignores automated browsers; to test what it sends, set `navigator.webdriver` to false.

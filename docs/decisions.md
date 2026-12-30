@@ -38,14 +38,6 @@ One line per choice made without asking, newest section last.
 - Back leaves a filtered view in one step: typing does not add a history entry per letter.
 - A search with no results offers three need buttons and "Suggest a perk", not newspaper tickets.
 
-## Spanish (Phase 4)
-
-- The English sentence is the translation key (`src/data/es.ts`). One file to review, and a changed English sentence fails a test.
-- Spanish pages live under `/es` with the same paths, so the switch keeps the student on the same page and search.
-- Nobody is sent to Spanish. After choosing it, `/` and `/app` open in Spanish on that device (`localStorage`, never sent).
-- One root layout, plus a 5-line build step (`scripts/lang.mjs`) that marks the Spanish pages `lang="es"`. Two root layouts would have renamed every share image and left the 404 page unstyled.
-- Official program names and the button names on official pages stay in English.
-
 ## Analytics (Phase 5)
 
 - Stayed on the free plan. It has page views only, so "college picked", "no results" and official links tapped are sent as page views of addresses nobody visits (`/picked/...`, `/no-results`, `/out/...`).
@@ -62,3 +54,9 @@ One line per choice made without asking, newest section last.
 ## Upkeep (Phase 7)
 
 - The monthly checklist is five steps, and the checking itself is one prompt to paste into Claude Code.
+
+## Spanish version taken off (Dec 29, 2026)
+
+- The owner parked it and may bring it back. It is whole on the `spanish-version` branch.
+- Its old addresses redirect to the English pages with temporary redirects, so search engines do not treat the move as permanent.
+- Search still understands Spanish words (`src/lib/spanish.ts`).

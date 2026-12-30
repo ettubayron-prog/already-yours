@@ -1,4 +1,3 @@
-import { current, nyDay } from "./dates";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import robots from "../app/robots";
 import sitemap from "../app/sitemap";
@@ -7,6 +6,7 @@ import { PERKS } from "../data/perks";
 import { collegeMeta, collegePerks } from "./college";
 import { SITE_URL } from "./config";
 import { available, read, saveCollegeIfUnset, write } from "./personal";
+import { current, nyDay } from "./dates";
 
 describe("college pages", () => {
   it("splits available() into own perks then CUNY-wide ones, in the same order", () => {
@@ -46,12 +46,10 @@ describe("saveCollegeIfUnset", () => {
 });
 
 describe("sitemap and robots", () => {
-  it("lists home, every current perk and every college in both languages, not /go", () => {
+  it("lists home, every current perk and every college, not /go", () => {
     const urls = sitemap().map((e) => e.url);
-    expect(urls).toHaveLength(2 * (1 + current(PERKS, nyDay(new Date())).length + COLLEGES.length));
+    expect(urls).toHaveLength(1 + current(PERKS, nyDay(new Date())).length + COLLEGES.length);
     expect(urls).toContain(`${SITE_URL}/college/bmcc`);
-    expect(urls).toContain(`${SITE_URL}/es/college/bmcc`);
-    expect(urls).toContain(`${SITE_URL}/es`);
     expect(urls.some((u) => u.includes("/go/"))).toBe(false);
     expect(robots()).toMatchObject({ rules: { disallow: "/go/" }, sitemap: `${SITE_URL}/sitemap.xml` });
   });

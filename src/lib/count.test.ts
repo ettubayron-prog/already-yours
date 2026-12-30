@@ -8,14 +8,14 @@ function visit(search: string, store = new Map<string, string>()) {
     setItem: (k: string, v: string) => store.set(k, v),
     removeItem: (k: string) => store.delete(k),
   });
-  return beforeSend({ type: "pageview", url: `https://alreadyyours.vercel.app/es${search}#find` });
+  return beforeSend({ type: "pageview", url: `https://alreadyyours.vercel.app/app${search}#find` });
 }
 
 afterEach(() => vi.unstubAllGlobals());
 
 describe("what analytics receives", () => {
   it("never gets what a student typed, their college or anything after the path", () => {
-    expect(visit("?college=bmcc&need=food&q=my+name+is+ana")?.url).toBe("https://alreadyyours.vercel.app/es");
+    expect(visit("?college=bmcc&need=food&q=my+name+is+ana")?.url).toBe("https://alreadyyours.vercel.app/app");
   });
 
   it("stops counting a device that opened ?count=off, until ?count=on", () => {

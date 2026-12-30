@@ -6,7 +6,7 @@ Do this on the 1st. Five steps.
 2. **Open the "Broken perk links" issue** on GitHub. It lists dead links, pages to check by hand, perks not checked in 35 days, programs about to reopen and offers ending soon.
 3. **Ask Claude Code to do the check.** Paste this:
 
-   > Do the monthly check: open the official page of every perk in the "Broken perk links" issue and of the `npm run spot-check:pick` sample, plus every item under "This month" in docs/monthly-update-checklist.md. Fix what changed, set lastVerified only on pages you opened, update src/data/es.ts to match, run lint, typecheck, validate, test and build, and push a branch. Do not push to main.
+   > Do the monthly check: open the official page of every perk in the "Broken perk links" issue and of the `npm run spot-check:pick` sample, plus every item under "This month" in docs/monthly-update-checklist.md. Fix what changed, set lastVerified only on pages you opened, run lint, typecheck, validate, test and build, and push a branch. Do not push to main.
 
 4. **Read your suggestions** and problem reports (`SUGGEST_FORM_URL` in `src/lib/config.ts`, or the site's email). A report counts only if an official page confirms it.
 5. **Look at the change and merge it.** Merging into `main` publishes the site.

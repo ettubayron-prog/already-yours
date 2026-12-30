@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ettubayron-prog/already-yours/actions/workflows/ci.yml/badge.svg)](https://github.com/ettubayron-prog/already-yours/actions/workflows/ci.yml)
 
-A mobile-first site that lists the free perks CUNY students can get (software, transit, museums, health, food, money help and more), with a college picker, search and "What do you need?" buttons, so students do not have to dig through dozens of college pages. Everything is in English and in Spanish (under `/es`).
+A mobile-first site that lists the free perks CUNY students can get (software, transit, museums, health, food, money help and more), with a college picker, search and "What do you need?" buttons, so students do not have to dig through dozens of college pages.
 
 Accuracy rule: a perk is listed only if an official page confirms it. Every entry links to that page and shows the day it was last checked. If no official page confirms a perk, it stays off the site.
 
@@ -33,10 +33,6 @@ npm run check-links   # open every sourceUrl and report dead ones
 - "Got it?" marks and the college stay in `localStorage`. Read and write them only through `src/lib/personal.ts`.
 - `node scripts/icons.mjs` redraws the app icons.
 
-## Spanish
-
-The English sentence is the key: `t("Send to a friend")` looks it up in `src/data/es.ts` and falls back to English. Each page is one component in `src/components/pages/`, used by both `src/app/` and `src/app/es/`. `scripts/lang.mjs` runs after the build and marks the Spanish pages `lang="es"`. A test fails when a shown sentence has no Spanish, or when a number, price, date, time, email or link differs. [docs/spanish-review.md](docs/spanish-review.md) lists the sentences to check.
-
 ## Analytics
 
 Vercel Web Analytics, free plan: page views only, no cookies. [docs/metrics.md](docs/metrics.md) says what each number means and how to stop counting your own visits.
@@ -63,7 +59,7 @@ FAKE_NOW=2027-02-02T12:00:00-05:00 NODE_OPTIONS="--require $PWD/scripts/fake-dat
 
 ## Add a perk
 
-Perks live in `src/data/perks.ts`, and their Spanish in `src/data/es.ts` (the tests list any sentence that is missing). Each entry has 13 required fields:
+Perks live in `src/data/perks.ts`. Each entry has 13 required fields:
 
 | Field | Notes |
 | --- | --- |

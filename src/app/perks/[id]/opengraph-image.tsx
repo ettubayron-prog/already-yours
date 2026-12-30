@@ -1,5 +1,5 @@
 import { PERKS } from "@/data/perks";
-import { perkImage } from "@/lib/og";
+import { ogImage } from "@/lib/og";
 
 export const dynamic = "force-static";
 export const alt = "A perk for CUNY students";
@@ -11,5 +11,7 @@ export function generateStaticParams() {
 }
 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
-  return perkImage((await params).id, "en");
+  const { id } = await params;
+  const perk = PERKS.find((p) => p.id === id);
+  return ogImage(perk?.value ?? "Already Yours", perk?.name ?? "");
 }

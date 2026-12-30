@@ -1,7 +1,7 @@
 // Keeps the site readable with no signal after one visit. "Got it?" marks live in localStorage, which this never touches.
-const CACHE = "site-v1";
+const CACHE = "site-v2";
 // "/app" is where the home screen icon opens.
-const START = ["/", "/app", "/es", "/es/app", "/offline.html"];
+const START = ["/", "/app", "/offline.html"];
 
 // The home pages, the page being read and the files they load are saved on the first visit.
 async function saveStart() {
@@ -9,7 +9,8 @@ async function saveStart() {
   const open = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
   for (const path of new Set([...START, ...open.map((c) => new URL(c.url).pathname)])) {
     const response = await fetch(path, { cache: "reload" });
-    if (!response.ok) continue;
+    // A missing page is skipped. So is one that redirects: a browser refuses a saved redirect.
+    if (!response.ok || response.redirected) continue;
     const html = await response.clone().text();
     await cache.put(path, response);
     await cache.addAll([...new Set(html.match(/\/_next\/static\/[^"'\\ )]+/g))]);

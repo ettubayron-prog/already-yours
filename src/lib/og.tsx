@@ -1,18 +1,11 @@
 import { ImageResponse } from "next/og";
-import type { CollegeId } from "@/data/colleges";
-import { COLLEGES } from "@/data/colleges";
-import { PERKS } from "@/data/perks";
-import type { Lang } from "./i18n";
-import { headlinePerks } from "./needs";
-import { available, yearlyTotal } from "./personal";
-import { serverT } from "./server-t";
 
-const size = { width: 1200, height: 630 };
+export const size = { width: 1200, height: 630 };
 
 const notch = { position: "absolute" as const, left: 858, width: 60, height: 60, borderRadius: 30, background: "#ffffff", display: "flex" };
 
 // Shared layout for the Open Graph and Twitter images: one big ticket on white.
-const ogImage = (big: string, small: string) =>
+export const ogImage = (big: string, small: string) =>
   new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#ffffff", padding: 60, color: "#1d1d1f" }}>
@@ -32,21 +25,3 @@ const ogImage = (big: string, small: string) =>
     ),
     size,
   );
-
-export function homeImage(lang: Lang) {
-  const t = serverT(lang);
-  const top = headlinePerks(PERKS);
-  return ogImage(`${t("${n} a year.", { n: yearlyTotal(top) })} ${t("$0 with your CUNY ID.")}`, top.map((p) => t(p.name)).join(", "));
-}
-
-export function collegeImage(id: CollegeId, lang: Lang) {
-  const t = serverT(lang);
-  const { name } = COLLEGES.find((c) => c.id === id)!;
-  return ogImage(t("{n} perks", { n: available(PERKS, id).length }), t("for {name} students", { name }));
-}
-
-export function perkImage(id: string, lang: Lang) {
-  const t = serverT(lang);
-  const perk = PERKS.find((p) => p.id === id);
-  return ogImage(perk ? t(perk.value) : "Already Yours", perk ? t(perk.name) : "");
-}
