@@ -274,7 +274,7 @@ export const ES: Record<string, string> = {
   "The Jewish Museum": "The Jewish Museum",
   "Art and Jewish culture, at 5th Avenue and 92nd Street.": "Arte y cultura judía, en 5th Avenue y 92nd Street.",
   "Closed Tuesday and Wednesday": "Cierra martes y miércoles",
-  "Check thejewishmuseum.org before you go": "Revisa thejewishmuseum.org antes de ir",
+  "Call 212-423-3200 to confirm it is free with your CUNY ID": "Llama al 212-423-3200 para confirmar que es gratis con tu ID de CUNY",
   "Free for everyone Saturdays and select holidays": "Gratis para todos los sábados y algunos días festivos",
   "Museum of the City of New York": "Museum of the City of New York",
   "Exhibits about New York City, at 5th Avenue and 103rd Street.": "Exposiciones sobre la ciudad de New York, en 5th Avenue y 103rd Street.",

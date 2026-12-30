@@ -509,7 +509,7 @@ export const PERKS: Perk[] = [
     ],
     "summary": "Art and Jewish culture, at 5th Avenue and 92nd Street.",
     "howToClaim": [
-      "Check thejewishmuseum.org before you go"
+      "Call 212-423-3200 to confirm it is free with your CUNY ID"
     ],
     "sourceUrl": "https://www.cuny.edu/academics/current-initiatives/cuny-arts/",
     "addedOn": "2026-12-18",
