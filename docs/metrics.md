@@ -9,8 +9,8 @@ Sources: [limits](https://vercel.com/docs/analytics/limits-and-pricing), [privac
 | --- | --- | --- |
 | Visitors | Top of the page | Browsers seen, counted again each day. Vercel forgets who is who after 24 hours, so one student who comes on five days is five visitors. |
 | Page views | Top of the page | Pages opened, plus the three markers below (`/picked`, `/no-results`, `/out`). Subtract those if you want real pages only. |
-| Perk pages opened | Pages, paths starting `/perks/` or `/es/perks/` | Which perks students read about. |
-| "Get mine" taps | Pages, paths starting `/go/` or `/es/go/` | The student asked to go to the official page. It does not mean they got the perk. |
+| Perk pages opened | Pages, paths starting `/perks/` | Which perks students read about. |
+| "Get mine" taps | Pages, paths starting `/go/` | The student asked to go to the official page. It does not mean they got the perk. |
 | Other official links | Pages, paths starting `/out/` | "Official source", "See official page" and deadline links that were tapped. |
 | Searches with no results | Pages, `/no-results` | How many searches found nothing. The words are never sent, so you cannot see what was searched. |
 | College picked | Pages, paths starting `/picked/` | Taps on a college in the chooser. `/picked/all` is "Skip" or "All colleges". One person can tap several. |
